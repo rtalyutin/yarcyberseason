@@ -1,4 +1,5 @@
-import { useState } from 'react';
+import { preparationHref } from '../lib/preparation.js';
+import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Copy, Crown, DownloadSimple, Play, Trophy, TwitchLogo } from '@phosphor-icons/react';
 import { community } from '../data/community.js';
 import { tournaments } from '../data/tournaments/index.js';
@@ -111,7 +112,9 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
   const gameArtwork = dota ? presentation === 'dota2' : presentation === 'cs2';
   const slots = getMatchMapSlots(match, dotaState?.snapshot);
   const [selection, setSelection] = useState(null);
-  const selected = slots.find((s) => s.key === selection) || slots.find((s) => s.state === 'available') || slots[0];
+  const [linkedMap, setLinkedMap] = useState(null);
+  useEffect(() => { setLinkedMap(Number(new URLSearchParams(window.location.search).get('map'))); }, [match.id]);
+  const selected = slots.find((s) => s.key === selection) || slots.find((s) => s.number === linkedMap) || slots.find((s) => s.state === 'available') || slots[0];
   const [copyState, setCopyState] = useState(''), [downloadState, setDownloadState] = useState('');
   const mvp = dota ? getDotaMapMvp({ tournament, match, mapId: selected?.state === 'not-played' ? null : selected?.mapId, ...dotaState }) : getPublishedMapStats(match, selected);
   const seriesMvp = dota ? getDotaSeriesMvp({ tournament, match, ...dotaState }) : null;
@@ -141,6 +144,7 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
     {selected?.state !== 'not-played' && !match.result.technical && <section className="mc-statistics" aria-labelledby="mc-stats-title"><div className="mc-section-heading"><h2 id="mc-stats-title">Составы и статистика{selected ? ` · Карта ${selected.number}` : ''}</h2>{slots.length > 1 && <label className="mc-map-select"><span className="mc-sr-only">Карта для статистики</span><select value={selected?.key || ''} onChange={(event) => setSelection(event.target.value)}>{slots.map((s) => <option key={s.key} value={s.key}>{mapHeading(s, dota)}{s.state === 'not-played' ? ' · Не игралась' : ''}</option>)}</select></label>}</div>
       <div className="mc-rosters"><RosterTable match={match} side={1} players={players} leaders={leaders} dota={dota} /><RosterTable match={match} side={2} players={players} leaders={leaders} dota={dota} /></div>
       <p className="mc-statistics-note">{players.length ? mvp?.estimatedMapIds?.length ? 'Баллы MVP рассчитаны по среднему турнира. Индивидуальная статистика не получена — вместо неё стоят прочерки.' : dota ? 'K / D / A — убийства / смерти / помощи. Урон — по героям. Баллы MVP рассчитаны для выбранной карты.' : 'Показатели относятся к выбранной карте.' : 'Статистика игроков выбранной карты пока не опубликована. Заявленный состав может отличаться от состава в игре.'}</p>
+      {match.status === 'completed' && match.result.confirmed && match.outcome !== 'series_forfeit' && <a className="mc-button" href={preparationHref('individual', { discipline: tournament.discipline, source: matchPath(match), map: selected?.number })}>Разобрать свою игру с тренером</a>}
     </section>}
     <div className={`mc-bottom${clips.length ? ' has-clips' : ''}`}>{clips.length > 0 && <section className="mc-clips" aria-label={`Моменты карты ${selected.number}`}><h2 id="mc-clips-title">Момент карты {selected.number}</h2>{clips.map((clip) => <ExternalLink key={clip.id} className="mc-clip" href={clip.href}><span className="mc-clip-play"><Play weight="fill" aria-hidden="true" /></span><span><strong>{clip.title || `Момент карты ${selected.number}`}</strong><small>{clip.kind === 'recording' ? `Запись · с ${durationText(clip.startSeconds || 0)}` : 'Смотреть клип'}</small></span></ExternalLink>)}</section>}<MatchContext match={match} tournament={tournament} slots={slots} /></div>
     <footer className="mc-footer"><InternalLink className="mc-button" href={`/tournaments/${tournament.slug}#matches`}>Все матчи турнира <ArrowRight aria-hidden="true" /></InternalLink><div className="mc-footer-links">{highlights.map(({ title, href }) => <ExternalLink key={href} href={href}>{title || 'Видео матча'}</ExternalLink>)}<button type="button" onClick={download} disabled={!match.result.canDownload || downloadState === 'loading'}><DownloadSimple aria-hidden="true" />{downloadState === 'loading' ? 'Готовим карточку…' : 'Скачать результат'}</button></div>{downloadState && downloadState !== 'loading' && <p role="status">{downloadState}</p>}</footer>

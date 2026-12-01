@@ -259,3 +259,5 @@ body:has(.site-shell--team) { min-width: 0; }
  [data-team-theme=corporate] .tp-discipline--first > .tp-statistics .community-stats > div { padding: 10px 12px; }
  [data-team-theme=corporate] .tp-discipline--first > .tp-statistics .community-stats > div:nth-child(odd) { padding-left: 0; }
 }
+
+.tp-training-links { display: flex; flex-wrap: wrap; gap: .8rem 1.5rem; margin-top: 1rem; }

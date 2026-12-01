@@ -1,3 +1,4 @@
+import { preparationHref } from '../lib/preparation.js';
 import { TeamLogo } from './TeamLogo.jsx';
 import { MatchMapLinks } from './MatchMapLinks.jsx';
 import { getMatchBroadcastLinks } from '../lib/broadcasts.js';
@@ -104,6 +105,10 @@ function DisciplineHistory({ sourceTeam, discipline, first, multiple }) {
           <TournamentRoster entry={entry} />
         </div>;
       })}</div>
+      <nav aria-label="Подготовка команды" className="tp-training-links">
+        <a className="tp-text-action" href={preparationHref('team-start', { discipline, source: teamPath(sourceTeam.id) })}>Подготовить команду к старту</a>
+        <a className="tp-text-action" href={preparationHref('season', { discipline, source: teamPath(sourceTeam.id) })}>Тренировки между турами</a>
+      </nav>
     </section>
     <section className="tp-panel tp-trophies"><div className="tp-section-heading"><h2><Trophy aria-hidden="true" />Трофеи</h2></div>{trophies.length ? trophies.map((entry) => <div className="community-trophy" key={entry.tournament.id}><strong>{entry.placement === 1 ? 'Чемпионы' : `${entry.placement} место`}</strong><InternalLink href={`/tournaments/${entry.tournament.slug}#results`}>{entry.tournament.title}</InternalLink><span>{[entry.division, entry.tournament.dates?.display].filter(Boolean).join(' · ')}</span></div>) : <p className="tp-empty">Призовые места пока не опубликованы.</p>}</section>
     <section className="tp-panel tp-opponents"><div className="tp-section-heading"><h2>История встреч</h2></div>{summary.opponents.length ? summary.opponents.map((opponent) => <details key={opponent.id} className="community-opponent"><summary><span>{community.teams.get(opponent.id)?.name}</span><span>{opponent.wins} В · {opponent.losses} П · {opponent.draws} Н · {opponent.technical} тех.</span></summary><InternalLink className="community-inline-action" href={teamPath(opponent.id)}>Страница соперника ↗</InternalLink>{opponent.matches.map((match) => <CommunityMatchRow key={match.key} match={match} profile />)}</details>) : <p className="tp-empty">Подтверждённые встречи с соперниками пока не опубликованы.</p>}</section>

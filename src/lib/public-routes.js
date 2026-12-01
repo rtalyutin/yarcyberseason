@@ -1,3 +1,4 @@
+import { preparationPath } from './preparation.js';
 import { community } from '../data/community.js';
 import { currentTournament, nextTournament, tournaments } from '../data/tournaments/index.js';
 import { PUBLIC_ORIGIN } from './public-origin.js';
@@ -14,6 +15,7 @@ export function listPublicRoutes() {
     route('/results'),
     route('/broadcasts'),
     route('/partners'),
+    route(preparationPath),
     route('/about'),
     route('/webmcp'),
     route('/player/profile', false),

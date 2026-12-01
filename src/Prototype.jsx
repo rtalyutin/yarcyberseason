@@ -23,6 +23,8 @@ import { matchDateLabel, normalizeResult, safeHttps } from './lib/community.js';
 import { TeamPage, MatchPage } from './components/CommunityPages.jsx';
 import { NavigationContext, TeamLink, MatchLink } from './components/CommunityLinks.jsx';
 import { AboutPage } from "./components/AboutPage.jsx";
+import { PreparationPage } from "./components/PreparationPage.jsx";
+import { preparationPath } from "./lib/preparation.js";
 import { PartnersPage } from "./components/PartnersPage.jsx";
 import { BroadcastLinks, MatchCasters } from "./components/BroadcastLinks.jsx";
 import { getTournamentBroadcasts, isClosedBroadcast } from "./lib/home-board.js";
@@ -747,6 +749,7 @@ export function Prototype({ initialPath = "/" }) {
     if (path === "/tournaments") return <TournamentDirectory key="all-tournaments" />;
     if (path === "/results") return <TournamentDirectory key="archived-tournaments" archivedOnly />;
     if (path === "/broadcasts") return <BroadcastsPage navigate={navigate} />;
+    if (path === preparationPath) return <PreparationPage />;
     if (path === "/partners") return <PartnersPage navigate={navigate} />;
     if (path.replace(/\/$/, "") === "/about") return <AboutPage />;
     if (path === "/tournaments/next") return <TournamentPage tournament={nextTournament || currentTournament} navigate={navigate} theme={theme} />;

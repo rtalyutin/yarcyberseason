@@ -12,7 +12,7 @@ function Registration({ tournament }) {
   return <a className="mt-register" href={tournament.primaryAction.target} target="_blank" rel="noopener noreferrer">{tournament.primaryAction.label}</a>;
 }
 
-export function TanksInfo({ tournament }) {
+export function TanksInfo({ tournament, regulation }) {
   return <section className="mt-info">
     <div className="mt-intro">
       <div><h2>О турнире</h2><p>{tournament.summary}</p></div>
@@ -21,14 +21,40 @@ export function TanksInfo({ tournament }) {
         <div><dt>Организатор</dt><dd><a className="mt-contact" href="https://t.me/evieer" target="_blank" rel="noopener noreferrer">Написать в Telegram</a></dd></div>
       </dl>
     </div>
+    <details className="mt-rules-detail">
+      <summary>Как выбирают карты и стороны</summary>
+      <p>В группе жребий определяет команды А и Б. Каждая по очереди исключает одну карту из пяти. Затем А выбирает карту первого боя, Б — второго. Оставшуюся карту играют, если нужен третий бой.</p>
+      <p>В плей-офф порядок карт объявляет судья. В BO5 каждую карту используют один раз, в гранд-финале BO7 возможны повторы. Стартовые позиции первого боя определяют отдельным онлайн-броском монеты, затем стороны меняются после каждого боя.</p>
+    </details>
     <h3>Призы турнира</h3>
     <div className="mt-rewards">
       <dl><div><dt>1-е место</dt><dd>Три клавиатуры AULA F87 3-in-1</dd></div>
         <div><dt>2-е место</dt><dd>Три игровые мыши AULA AM106</dd></div>
         <div><dt>Участникам</dt><dd>Лицензии Dr.Web. Количество и порядок выдачи организатор объявит отдельно.</dd></div></dl>
-      <div className="mt-mvp"><div><small>MVP турнира</small><strong>FragON GLHF<br />2X Rev 2.0</strong><p>Кресло лучшему игроку от FragStore</p></div><img src={assets + '/chair.webp'} alt="Игровое кресло FragON" /></div>
+      <div className="mt-mvp"><div><small>MVP турнира</small><strong>FragON GLHF<br />2X Rev 2.0</strong><p>Кресло лучшему игроку от FragStore. Доставка по России.</p></div><img src={assets + '/chair.webp'} alt="Игровое кресло FragON" /></div>
     </div>
+    <details className="mt-rules-detail">
+      <summary>Как определяют MVP</summary>
+      <p>ЯКС учитывает статистику командных боёв по API. В предложенной методике сравнивают средние баллы за бой среди игроков, сыгравших не менее половины боёв своей команды. Баллы дают за урон, помощь союзникам, захват и защиту базы, а также за победу в бою.</p>
+      <p>ЯКС утвердит методику до первого матча. <a className="mt-contact" href={regulation.url + '#page=6'} target="_blank" rel="noopener noreferrer">Формула и пример расчёта в регламенте</a></p>
+    </details>
     <h3>Партнёры турнира</h3><div className="mt-partners">{partners.map(([key, name]) => <div key={key}><img src={assets + '/' + key + '.png'} alt={name} loading="lazy" /></div>)}</div>
+  </section>;
+}
+
+export function TanksSectionPreview({ section, tournament }) {
+  const stage = section.stage;
+  return <section className="mt-section-preview">
+    <h2>{section.title}</h2>
+    {section.id === 'matches' && <><p>{tournament.matchdayNotice}</p><p className="mt-empty">Расписание ещё не опубликовано. ЯКС сообщит пары, игровые дни и матчи трансляции.</p></>}
+    {section.id === 'participants' && <><p>Капитан регистрирует трёх основных игроков и одного запасного. Игроку должно быть больше 14 лет на день начала турнира. Замены разрешены между сериями.</p><p className="mt-empty">Составы появятся после подтверждения заявок организатором.</p></>}
+    {stage && <p>{stage.notice}</p>}
+    {stage?.sortRules && <><h3>Как определяют места</h3><ol>{stage.sortRules.map(rule => <li key={rule}>{rule}</li>)}</ol></>}
+    {stage?.formatNotes && <table>
+      <caption>Выход из группы</caption>
+      <thead><tr><th scope="col">Участников в группе</th><th scope="col">Мест в плей-офф</th></tr></thead>
+      <tbody>{stage.formatNotes.map(({label, value}) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody>
+    </table>}
   </section>;
 }
 

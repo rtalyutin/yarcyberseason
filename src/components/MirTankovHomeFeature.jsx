@@ -4,7 +4,7 @@ import './mir-tankov-home.css';
 
 export const tanks = getTournament('mir-tankov-3x3-2026');
 export const tanksInfo = `/tournaments/${tanks.slug}?section=info`;
-export const tanksConditions = 'Бесплатно · Техника X уровня · Пресс-аккаунты';
+export const tanksConditions = 'Бесплатно · Техника X уровня · Пресс-аккаунты · 2 тура в игровой день группы';
 
 export function TanksRegistration({ className, children }) {
   if (tanks.status !== 'registration_open') return null;

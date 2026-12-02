@@ -22,6 +22,17 @@
 .mt-intro,.mt-rewards{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(22px,4vw,55px)}.mt-intro p{margin-top:14px;max-width:500px}.mt-info dl>div{display:grid;grid-template-columns:minmax(85px,26%) 1fr;gap:12px;border-bottom:1px solid #393b3d;padding:9px 0}.mt-info dt{color:#bbbdc0}.mt-info h3{margin:28px 0 14px}.mt-info .mt-register{font-size:15px;min-height:36px}
 .mt-rewards{grid-template-columns:1fr 1fr}.mt-mvp{min-height:170px;display:flex;background:#eeeae5;color:#151515;align-items:center;justify-content:space-between;padding:18px 20px}.mt-mvp img{width:44%;height:155px;object-fit:contain;mix-blend-mode:multiply}.mt-mvp small{color:#7a350e}.mt-mvp strong{display:block;margin:5px 0;font:750 32px/1 MTEvent,Arial,sans-serif}.mt-mvp p{font-size:14px;color:#262626}
 .mt-tournament a.mt-contact{color:#ffaf87;text-underline-offset:3px}
+.mt-section-preview{max-width:76ch}
+.mt-section-preview h2,.mt-section-preview h3{margin-bottom:12px}
+.mt-section-preview h3,.mt-section-preview table{margin-top:24px}
+.mt-section-preview ol{padding-left:1.4em;color:#cccfd2}
+.mt-section-preview li+li,.mt-rules-detail p{margin-top:8px}
+.mt-section-preview table{border-collapse:collapse;width:min(100%,32rem);text-align:left}
+.mt-section-preview caption{text-align:left;margin-bottom:8px;font:700 24px MTEvent,Arial,sans-serif}
+.mt-section-preview :is(td,th){padding:8px 10px;border-bottom:1px solid #393b3d}
+.mt-section-preview tbody th{font-weight:400}
+.mt-rules-detail{margin-top:16px;max-width:76ch}
+.mt-rules-detail summary{color:#ffaf87;cursor:pointer}
 .mt-partners{display:grid;grid-template-columns:1fr 1fr 1fr 1.3fr 1.4fr;background:#101115;border:1px solid #34363a}.mt-partners div{display:grid;place-items:center;padding:8px 12px}.mt-partners div:nth-child(n+3){background:white}.mt-partners img{width:100%;height:50px;object-fit:contain}
 @media(max-width:700px){
 .mt-tournament{width:100%}.mt-crumb,.mt-body,.mt-tabs{padding-inline:16px}.mt-tabs{gap:18px}.mt-tabs a{font-size:16px}.mt-cover{min-height:274px;border-inline:0;align-items:flex-end}.mt-art{width:78%;height:83%;right:-3%;object-position:56% 65%;mask-image:linear-gradient(90deg,transparent,#000 37%),linear-gradient(0deg,transparent,#000 32%);mask-composite:intersect}

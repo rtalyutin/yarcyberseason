@@ -7,7 +7,7 @@ import { TournamentThanks } from './SeasonFinale.jsx';
 import { MatchMapLinks } from './MatchMapLinks.jsx';
 import { MatchBroadcastLinks } from './MatchBroadcastLinks.jsx';
 import { TournamentMatchCard, groupMatchDates } from './TournamentMatchCard.jsx';
-import { MirTankovTournament, TanksInfo } from './MirTankovTournament.jsx';
+import { MirTankovTournament, TanksInfo, TanksSectionPreview } from './MirTankovTournament.jsx';
 import { registrationCountLabel } from '../lib/tournament.js';
 import { normalizeResult, matchStates, safeHttps } from '../lib/community.js';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -148,7 +148,7 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
   if (tournament.eventCover === 'mir-tankov') {
     let content;
     if (active?.id === 'info') {
-      content = <TanksInfo tournament={tournament} />;
+      content = <TanksInfo tournament={tournament} regulation={regulation} />;
     } else if (active?.id === 'matches' && model.matches.length) {
       content = <MatchList arena={arena} tournament={tournament} model={model} view={view} changeView={changeView} />;
     } else if (active?.id === 'participants' && tournament.participants.length) {
@@ -158,9 +158,7 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
     } else if (active?.stage && (active.stage.groups?.length || active.stage.rounds?.length)) {
       content = renderStage(active.stage, String(model.stages.indexOf(active.stage) + 1).padStart(2, '0'));
     } else {
-      const notice = active?.id === 'participants' ? 'Составы появятся после подтверждения заявок организатором.'
-        : active?.stage?.notice || 'Расписание ещё не опубликовано. Пары и время матчей появятся после жеребьёвки.';
-      content = <section><h2>{active?.title}</h2><p className="mt-empty">{notice}</p></section>;
+      content = <TanksSectionPreview section={active} tournament={tournament} />;
     }
     return <MirTankovTournament {...{tournament, regulation, sections, view, changeView, sectionNav}}>{content}</MirTankovTournament>;
   }

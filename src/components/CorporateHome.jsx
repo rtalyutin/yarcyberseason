@@ -5,6 +5,7 @@ import { projectContent } from '../data/project-content.js';
 import { getTournament } from '../data/tournaments/index.js';
 import { getTournamentModel, getTournamentOutcome, participantCount } from '../lib/tournament.js';
 import { InternalLink } from './CommunityLinks.jsx';
+import { MirTankovHomeFeature } from './MirTankovHomeFeature.jsx';
 
 // Editorial selection. Dates, participants, fixtures and outcomes stay with the tournament.
 const cases = [
@@ -47,11 +48,12 @@ export function CorporateHome({ children }) {
   }
 
   return <main className="operator-home">
+    <MirTankovHomeFeature />
     <section className="operator-hero" aria-labelledby="home-title">
       <div className="operator-copy">
         <p className="operator-kicker">Турнирный оператор · Ярославль</p>
         <h1 id="home-title">Проводим<br />турниры<span>.</span></h1>
-        <p className="operator-intro">Организуем турниры по Dota 2 и CS2 для компаний и сообщества. Собираем команды, составляем расписание и ведём трансляции.</p>
+        <p className="operator-intro">Организуем турниры по Dota 2, CS2 и игре «Мир танков» для компаний и сообщества. Собираем команды, составляем расписание и ведём трансляции.</p>
         <div className="operator-actions">
           <a className="operator-primary" href={projectContent.contactTelegramUrl} onClick={openContact} aria-haspopup="dialog">Обсудить свой турнир</a>
           <InternalLink className="operator-link" href="/tournaments">Смотреть турниры</InternalLink>

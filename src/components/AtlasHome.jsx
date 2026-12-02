@@ -1,6 +1,7 @@
 import { PreparationLink } from './PreparationLink.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { loadHomeContent } from '../data/home-content.js';
+import { nextTournament } from '../data/tournaments/index.js';
 import { community } from '../data/community.js';
 import { getTournamentOutcome, hasScore, isFinished } from '../lib/tournament.js';
 import { safeHttps } from '../lib/community.js';
@@ -9,6 +10,7 @@ import { TeamLogo } from './TeamLogo.jsx';
 import { ClickHighlight } from './ClickHighlight.jsx';
 import { CorporateHome } from './CorporateHome.jsx';
 import { Cs2HomeCover } from './Cs2HomeCover.jsx';
+import { MirTankovHomeFeature } from './MirTankovHomeFeature.jsx';
 import { TechiesEgg } from './TechiesEgg.jsx';
 import { BroadcastLinks, MatchCasters } from './BroadcastLinks.jsx';
 import '../atlas-home.css';
@@ -80,6 +82,7 @@ export function AtlasHome({ theme = 'cs2' }) {
   const board = home.broadcast;
 
   return <main className="atlas-home container">
+    <MirTankovHomeFeature />
     {theme === 'cs2' ? <Cs2HomeCover /> : <><section className="atlas-home-intro" aria-labelledby="home-title">
       <div><p className="atlas-home-kicker">ЯрКиберСезон · Ярославль</p><h1 id="home-title">Твой город. Твоя лига.</h1><p>Турниры Ярославля. Команды, эфиры и история каждого сезона.</p>
         <PreparationLink source="/">Подготовка к турнирам</PreparationLink>
@@ -108,9 +111,12 @@ export function AtlasHome({ theme = 'cs2' }) {
     <section className="atlas-home-section" aria-labelledby="atlas-calendar-title">
       <SectionHeading number="03" title="Календарь и эфиры" id="atlas-calendar-title" />
       <div className="atlas-home-calendar atlas-home-panel">
-        {home.completed ? <><h3>Следующий сезон — после анонса</h3><p>Новые даты ещё не объявлены. {home.telegramUrl && <a href={home.telegramUrl} target="_blank" rel="noopener noreferrer">Следить за новостями в Telegram <span aria-hidden="true">↗</span></a>}</p></> : <><p className="atlas-home-kicker">{board.label}</p><h3>{board.match ? `${board.match.team1} — ${board.match.team2}` : tournament.title}</h3>{board.date && <p>{board.date} · {board.format}</p>}{board.note && <p>{board.note}</p>}<MatchCasters match={board.match} /><div className="atlas-home-card-actions">{board.state !== 'completed' && <BroadcastLinks match={board.match} className="atlas-home-button" />}<InternalLink className="atlas-home-text-link" href={tournament.matchday?.route || `${root}?section=matches`}>Расписание матчей →</InternalLink></div></>}
+        {home.completed ? <>
+          <h3>{nextTournament?.title || 'Следующий сезон — после анонса'}</h3>
+          <p>{nextTournament ? <>{nextTournament.dates.display} · {nextTournament.statusLabel}. </> : 'Новые даты ещё не объявлены. '}{home.telegramUrl && <a href={home.telegramUrl} target="_blank" rel="noopener noreferrer">Следить за новостями в Telegram <span aria-hidden="true">↗</span></a>}</p>
+        </> : <><p className="atlas-home-kicker">{board.label}</p><h3>{board.match ? `${board.match.team1} — ${board.match.team2}` : tournament.title}</h3>{board.date && <p>{board.date} · {board.format}</p>}{board.note && <p>{board.note}</p>}<MatchCasters match={board.match} /><div className="atlas-home-card-actions">{board.state !== 'completed' && <BroadcastLinks match={board.match} className="atlas-home-button" />}<InternalLink className="atlas-home-text-link" href={tournament.matchday?.route || `${root}?section=matches`}>Расписание матчей →</InternalLink></div></>}
         {theme === 'cs2' && <div className="cs2-calendar-stage"><img ref={heroImageRef} src="/assets/home-team-stage.webp" width="1721" height="914" alt="" loading="lazy" /><ClickHighlight imageRef={heroImageRef} /></div>}
-        <div className="atlas-home-calendar-links"><InternalLink href={tournament.matchday?.route || `${root}?section=matches`}>Программа матчей →</InternalLink><InternalLink href="/broadcasts">Все эфиры →</InternalLink><InternalLink href="/results">Архив результатов →</InternalLink></div>
+        <div className="atlas-home-calendar-links"><InternalLink href={home.completed && nextTournament ? `/tournaments/${nextTournament.slug}?section=matches` : tournament.matchday?.route || `${root}?section=matches`}>Программа матчей →</InternalLink><InternalLink href="/broadcasts">Все эфиры →</InternalLink><InternalLink href="/results">Архив результатов →</InternalLink></div>
       </div>
     </section>
 

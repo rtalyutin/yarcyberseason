@@ -1,3 +1,4 @@
+import tanks from "./mir-tankov-3x3-2026.json" with { type: "json" };
 import registry from '../teams.json' with { type: 'json' };
 import lce from "./cs2-lce-november-2026.json" with { type: "json" };
 import currentCs2 from "./current-cs2-2026.json" with { type: "json" };
@@ -7,7 +8,7 @@ import cs2February from "./cs2-february-2026.json" with { type: "json" };
 import dota2Qual from "./dota2-qual-2026.json" with { type: "json" };
 import { isArchive } from '../../lib/tournament.js';
 
-export const tournaments = [currentCs2, currentDotaTournament, dota2Main, cs2February, dota2Qual, lce];
+export const tournaments = [currentCs2, currentDotaTournament, dota2Main, cs2February, dota2Qual, lce, tanks];
 
 export const tournamentBySlug = Object.fromEntries(
   tournaments.map((tournament) => [tournament.slug, tournament]),
@@ -23,7 +24,8 @@ function refreshCatalog() {
   const announced = tournaments.filter((tournament) => !isArchive(tournament) && !tournament.catalogOnly);
   currentTournament = announced.find((tournament) => tournament.id === currentDotaTournament.id)
     || announced[0] || archivedTournaments[0];
-  nextTournament = announced.find((tournament) => ['upcoming', 'registration_open'].includes(tournament.status)) || null;
+  nextTournament = announced.find((tournament) => ['upcoming', 'registration_open'].includes(tournament.status))
+    || tournaments.find((tournament) => tournament.status === 'registration_open') || null;
 }
 refreshCatalog();
 

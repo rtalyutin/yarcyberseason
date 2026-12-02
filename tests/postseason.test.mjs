@@ -81,7 +81,7 @@ test('catalog refresh keeps the latest completed season featured until a real an
   const baseline = currentTournament;
   const archiveBinding = archivedTournaments;
   assert.equal(currentTournament.id, tournament.id);
-  assert.equal(nextTournament, null);
+  assert.equal(nextTournament.id, 'mir-tankov-3x3-2026');
   assert.equal(archivedTournaments[0].id, tournament.id);
   const announced = { ...structuredClone(baseline), status: 'upcoming', results: undefined };
   try {
@@ -91,7 +91,7 @@ test('catalog refresh keeps the latest completed season featured until a real an
     updateDotaTournament(baseline);
     assert.equal(archivedTournaments, archiveBinding);
     assert.equal(archivedTournaments[0], baseline);
-    assert.equal(nextTournament, null);
+    assert.equal(nextTournament.id, 'mir-tankov-3x3-2026');
   } finally { updateDotaTournament(baseline); }
 });
 
@@ -115,8 +115,8 @@ test('completed Mini App opens results by default and explicit overview survives
   }
 });
 
-test('homepage metadata and the legacy next alias agree with the finished season', () => {
+test('homepage keeps the finished season and the next alias opens the registration tournament', () => {
   assert.match(getPageMetadata('/').title, /Team Leto — чемпион/);
   assert.match(getPageMetadata('/').description, /3:0/);
-  assert.equal(getPageMetadata('/tournaments/next').canonicalPath, '/tournaments/dota2-autumn-2026');
+  assert.equal(getPageMetadata('/tournaments/next').canonicalPath, '/tournaments/mir-tankov-3x3-2026');
 });

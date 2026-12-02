@@ -35,6 +35,7 @@ import { Cs2Rail } from "./components/Cs2Rail.jsx";
 import { SiteHeader } from "./components/SiteHeader.jsx";
 import { TournamentDirectory } from './components/TournamentDirectory.jsx';
 import { TournamentContext } from './components/TournamentContext.jsx';
+import { regulationsByTournament } from './data/regulations.js';
 import { getNavigationTournament } from './lib/site-navigation.js';
 import './site-ux.css';
 import PlayerIntakePage from './components/PlayerIntakePage.jsx';
@@ -122,13 +123,14 @@ function PageFrame({ children, navigate, path, theme, onThemeChange }) {
   const isMatchday = Boolean(matchdayPath && getTournament(matchdayPath[1])?.matchday);
   const isTournament = path.startsWith("/tournaments/") && !isMatchday;
   const contextTournament = getNavigationTournament(path);
+  const eventCover = isTournament && !path.includes('/matches/') ? contextTournament?.eventCover : undefined;
   const showTournamentContext = /\/matches\//.test(path) || path === '/broadcasts';
 
   return (
-    <div ref={frameRef} data-theme={theme} data-ycs-theme={theme} className={`site-shell${isHome ? " site-shell--home" : isAbout ? " site-shell--about" : isPlayerIntake ? " site-shell--player-league" : isMatchday ? " site-shell--matchday" : isTournament ? " site-shell--tournament" : isTeam ? " site-shell--team" : ""}`}>
+    <div ref={frameRef} data-event-cover={eventCover} data-theme={theme} data-ycs-theme={theme} className={`site-shell${isHome ? " site-shell--home" : isAbout ? " site-shell--about" : isPlayerIntake ? " site-shell--player-league" : isMatchday ? " site-shell--matchday" : isTournament ? " site-shell--tournament" : isTeam ? " site-shell--team" : ""}`}>
       <div className="site-background" aria-hidden="true" />
       <SiteHeader path={path} navigate={navigate} theme={theme} onThemeChange={onThemeChange} />
-      {theme === 'cs2' && <Cs2Rail />}
+      {theme === 'cs2' && !eventCover && <Cs2Rail />}
       {showTournamentContext && <TournamentContext tournament={contextTournament || (isHome || path === '/broadcasts' ? currentTournament : null)} home={isHome || path === '/broadcasts'} />}
       <div id="page-content" className="site-page-content" tabIndex={-1}>{children}</div>
       {isPlayerIntake ? <footer className="league-footer">
@@ -154,7 +156,7 @@ function Footer({ path = '/' }) {
         <a href="/about#requisites">Контакты и реквизиты</a>
         <a href="/webmcp">Данные для ИИ</a>
         <a href={projectLegal.privacyUrl} target="_blank" rel="noopener noreferrer">Политика обработки персональных данных <ArrowUpRight aria-hidden="true" /></a>
-        <a href={`/tournaments/${tournament.slug}#format`}>Регламент турнира</a>
+        <a href={(tournament.eventCover && regulationsByTournament[tournament.id]?.url) || `/tournaments/${tournament.slug}#format`}>Регламент турнира</a>
       </nav>
     </div>
     <p className="legal-copyright">{projectLegal.copyright}</p>
@@ -761,7 +763,7 @@ export function Prototype({ initialPath = "/" }) {
     const matchRoute = path.match(/^\/tournaments\/([a-z0-9-]+)\/matches\/([a-z0-9-]+)\/?$/);
     if (matchRoute) return <MatchPage key={path} tournamentSlug={matchRoute[1]} matchId={matchRoute[2]} theme={theme} />;
     if (path.startsWith("/tournaments/")) {
-      const tournament = getTournament(path.replace("/tournaments/", ""));
+      const tournament = getTournament(path.slice("/tournaments/".length).replace(/\/+$/, ""));
       if (tournament) return <TournamentPage tournament={tournament} navigate={navigate} theme={theme} />;
     }
     return <NotFound navigate={navigate} />;

@@ -7,6 +7,7 @@ import { TournamentThanks } from './SeasonFinale.jsx';
 import { MatchMapLinks } from './MatchMapLinks.jsx';
 import { MatchBroadcastLinks } from './MatchBroadcastLinks.jsx';
 import { TournamentMatchCard, groupMatchDates } from './TournamentMatchCard.jsx';
+import { MirTankovTournament, TanksInfo } from './MirTankovTournament.jsx';
 import { registrationCountLabel } from '../lib/tournament.js';
 import { normalizeResult, matchStates, safeHttps } from '../lib/community.js';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -144,6 +145,25 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
     const rank = (section) => section.id === 'results' ? -1 : section.id === 'matches' ? 0 : section.id === 'participants' ? 1 : section.stage?.type === 'swiss' || section.stage?.type === 'round_robin' ? 2 : section.stage && isPlayoffStage(section.stage) ? 3 : section.id === 'mvp' ? 4 : section.id === 'info' ? 6 : 5;
     return rank(a) - rank(b);
   });
+  if (tournament.eventCover === 'mir-tankov') {
+    let content;
+    if (active?.id === 'info') {
+      content = <TanksInfo tournament={tournament} />;
+    } else if (active?.id === 'matches' && model.matches.length) {
+      content = <MatchList arena={arena} tournament={tournament} model={model} view={view} changeView={changeView} />;
+    } else if (active?.id === 'participants' && tournament.participants.length) {
+      content = <section><h2>{active.title}</h2><ul>{tournament.participants.map(team =>
+        <li key={team.teamId}><TeamLink tournamentId={tournament.id} name={team.displayName} /></li>
+      )}</ul></section>;
+    } else if (active?.stage && (active.stage.groups?.length || active.stage.rounds?.length)) {
+      content = renderStage(active.stage, String(model.stages.indexOf(active.stage) + 1).padStart(2, '0'));
+    } else {
+      const notice = active?.id === 'participants' ? 'Составы появятся после подтверждения заявок организатором.'
+        : active?.stage?.notice || 'Расписание ещё не опубликовано. Пары и время матчей появятся после жеребьёвки.';
+      content = <section><h2>{active?.title}</h2><p className="mt-empty">{notice}</p></section>;
+    }
+    return <MirTankovTournament {...{tournament, regulation, sections, view, changeView, sectionNav}}>{content}</MirTankovTournament>;
+  }
   return (
     <main className={`tn-page${arena ? ' tn-page--arena' : ''}${swiss ? ' tn-page--swiss' : ''}${playoffs ? ' tn-page--playoffs' : ''}`} data-section={view.section} data-tournament={tournament.slug} data-discipline={tournament.discipline}>
       {swiss || playoffs ? <header className="tn-heading"><nav className="tn-breadcrumb" aria-label="Путь к турниру"><InternalLink href="/tournaments">Турниры</InternalLink><span>/</span><span aria-current="page">{tournament.title}</span></nav>{tournament.matchday && <InternalLink className="tn-context-link" href={tournament.matchday.route}>Матчи по дням · Matchday<ArrowUpRight aria-hidden="true" /></InternalLink>}</header> : <header className="tn-heading">

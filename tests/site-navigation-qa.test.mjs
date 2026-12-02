@@ -70,10 +70,10 @@ test('catalogue filters, URL restoration and empty-state reset preserve the corr
   assert.equal(cards(f.renderer).length, 0);
   const reset = f.renderer.root.findAllByType('button').find((node) => text(node) === 'Сбросить фильтры');
   await act(async () => reset.props.onClick());
-  assert.equal(cards(f.renderer).length, 5);
+  assert.equal(cards(f.renderer).length, catalogue.tournaments.length);
   assert.equal(f.window.location.search, '');
   await f.back('/tournaments?game=Counter-Strike+2');
-  assert.equal(cards(f.renderer).length, 2);
+  assert.equal(cards(f.renderer).length, catalogue.tournaments.filter(t => t.discipline === 'Counter-Strike 2').length);
   assert.equal(f.renderer.root.findAllByType('select')[0].props.value, 'Counter-Strike 2');
 });
 

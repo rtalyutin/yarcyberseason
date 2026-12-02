@@ -82,7 +82,7 @@ function tournamentMetadata(tournament, canonicalPath) {
     title: `${tournament.title} — ЯрКиберСезон`,
     description: `${summary}${status}${datePart}`,
     canonicalPath,
-    image: defaultImage,
+    image: tournament.coverImage ? new URL(tournament.coverImage, PUBLIC_ORIGIN).href : defaultImage,
   };
 }
 

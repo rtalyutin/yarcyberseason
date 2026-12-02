@@ -55,6 +55,12 @@
       "sourceUrl": "https://github.com/rtalyutin/yarcyberseason",
       "status": "confirmed",
       "observedAt": "2026-11-14"
+    },
+    {
+      "path": "src/data/tournaments/mir-tankov-3x3-2026.json",
+      "sourceUrl": "https://github.com/rtalyutin/yarcyberseason/blob/main/public/docs/reglament-mir-tankov-3x3-2026.pdf",
+      "status": "confirmed",
+      "observedAt": "2026-12-02"
     }
   ],
   "confirmationPolicy": "recorded means inherited from the pinned repository version, not independently reconfirmed. Exception: the results.divisions of dota2-main-2026 were confirmed by the organizer on 2026-09-28; its archived matches and tables retain their recorded status. Match resultConfirmed and roster source records retain their original meaning. Missing rosters are unknown; historical rosters never populate another tournament."

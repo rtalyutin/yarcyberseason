@@ -107,3 +107,22 @@ test('opening Matches without a phase includes Swiss and playoffs; explicit link
   assert.ok(nodeText(selected()).includes('14'));
   assert.ok(nodeText(f.renderer.toJSON()).includes('14 матчей'));
 });
+
+test('tournament coaching buttons follow the active section and retain the discipline', async (t) => {
+  const { getTournament } = await vite.ssrLoadModule('/src/data/tournaments/index.js');
+  const tournament = getTournament('cs2-lce-november-2026');
+  const root = '/tournaments/' + tournament.slug;
+  const f = await fixture(t, tournament, '?section=participants');
+  const trainingLinks = () => f.renderer.root.findAllByType('a').filter(node => node.props.href?.startsWith('/training'));
+  for (const [section, program] of [['participants', 'team-start'], ['info', 'first-tournament']]) {
+    await f.pop(root + '?section=' + section);
+    const links = trainingLinks();
+    assert.equal(links.length, 1);
+    const url = new URL(links[0].props.href, 'https://example.test');
+    assert.equal(url.hash, '#' + program);
+    assert.equal(url.searchParams.get('game'), 'CS2');
+    assert.equal(url.searchParams.get('from'), root + '?section=' + section);
+  }
+  await f.pop(root + '?section=matches');
+  assert.equal(trainingLinks().length, 0);
+});

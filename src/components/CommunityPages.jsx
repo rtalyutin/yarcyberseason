@@ -1,3 +1,4 @@
+import { PreparationLink } from './PreparationLink.jsx';
 import { TeamLogo } from './TeamLogo.jsx';
 import { MatchMapLinks } from './MatchMapLinks.jsx';
 import { getMatchBroadcastLinks } from '../lib/broadcasts.js';
@@ -91,6 +92,7 @@ function DisciplineHistory({ sourceTeam, discipline, first, multiple }) {
       {matches.length ? <div className="tp-match-list">{matches.slice(0, visibleCount).map((match) => <CommunityMatchRow key={match.key} match={match} profile />)}</div> : <p className="tp-empty">Матчи пока не опубликованы.</p>}
       {visibleCount > 3 && matches.length > 3 && <button className="tp-text-action" type="button" onClick={() => setVisibleCount(3)}>Свернуть список матчей</button>}
       <section className="tp-next" aria-label="Ближайшая игра">{next ? <><h3>Ближайшая игра</h3><CommunityMatchRow match={next} profile /></> : <p><CalendarBlank aria-hidden="true" size={22} />Ближайшие матчи пока не назначены.</p>}</section>
+      <PreparationLink program="season" discipline={discipline} source={teamPath(sourceTeam.id)}>Найти тренера на сезон</PreparationLink>
     </section>
     <section className="tp-panel tp-tournaments"><div className="tp-section-heading"><h2>Турниры и составы</h2></div>
       <div className="tp-tournament-grid">{entries.map((entry) => {
@@ -104,6 +106,7 @@ function DisciplineHistory({ sourceTeam, discipline, first, multiple }) {
           <TournamentRoster entry={entry} />
         </div>;
       })}</div>
+      <PreparationLink program="team-start" discipline={discipline} source={teamPath(sourceTeam.id)}>Подготовить команду к старту</PreparationLink>
     </section>
     <section className="tp-panel tp-trophies"><div className="tp-section-heading"><h2><Trophy aria-hidden="true" />Трофеи</h2></div>{trophies.length ? trophies.map((entry) => <div className="community-trophy" key={entry.tournament.id}><strong>{entry.placement === 1 ? 'Чемпионы' : `${entry.placement} место`}</strong><InternalLink href={`/tournaments/${entry.tournament.slug}#results`}>{entry.tournament.title}</InternalLink><span>{[entry.division, entry.tournament.dates?.display].filter(Boolean).join(' · ')}</span></div>) : <p className="tp-empty">Призовые места пока не опубликованы.</p>}</section>
     <section className="tp-panel tp-opponents"><div className="tp-section-heading"><h2>История встреч</h2></div>{summary.opponents.length ? summary.opponents.map((opponent) => <details key={opponent.id} className="community-opponent"><summary><span>{community.teams.get(opponent.id)?.name}</span><span>{opponent.wins} В · {opponent.losses} П · {opponent.draws} Н · {opponent.technical} тех.</span></summary><InternalLink className="community-inline-action" href={teamPath(opponent.id)}>Страница соперника ↗</InternalLink>{opponent.matches.map((match) => <CommunityMatchRow key={match.key} match={match} profile />)}</details>) : <p className="tp-empty">Подтверждённые встречи с соперниками пока не опубликованы.</p>}</section>

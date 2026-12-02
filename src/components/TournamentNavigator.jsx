@@ -1,3 +1,4 @@
+import { PreparationLink } from './PreparationLink.jsx';
 import { InternalLink, TeamLink, MatchLink } from './CommunityLinks.jsx';
 import { community } from '../data/community.js';
 import { regulationsByDiscipline, regulationsByTournament } from '../data/regulations.js';
@@ -183,6 +184,14 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
         </aside>
         <div className="tn-content" key={active?.id}>
           {active?.id === "participants" ? <section className="tn-participants" aria-labelledby="participants-title"><h2 id="participants-title">{archived ? "Участники" : "Заявленные команды"} · {model.sections.find((s) => s.id === 'participants')?.count}</h2><ol className="tn-participant-list">{tournament.participants.map((participant) => <li key={participant.teamId}><TeamLogo team={community.getTeam(participant.teamId)} logo={tournament.teamLogos?.[participant.displayName]} /><div><TeamLink tournamentId={tournament.id} name={participant.displayName} /><p>{archived ? "Участник турнира" : "Заявлена"}</p></div></li>)}</ol></section> : active?.id === "results" ? <TournamentResults tournament={tournament} changeView={changeView} navigate={navigate} /> : active?.id === "matches" ? <MatchList arena={arena} tournament={tournament} model={model} view={view} changeView={changeView} /> : active?.id === "mvp" ? <Suspense fallback={<p role="status">Загружаем статистику MVP…</p>}><DotaMvpSection tournament={tournament} /></Suspense> : active?.id === "info" ? <section className="tn-info" id="info"><h2>О турнире</h2>{tournament.season && <p className="tn-season">{tournament.season}</p>}{tournament.summary && <p>{tournament.summary}</p>}{tournament.timeline?.length > 0 && <dl className="tn-timeline">{tournament.timeline.map((item) => <div key={item.label}><dt>{item.label}</dt><dd>{item.date}</dd></div>)}</dl>}{model.stages.some((stage) => stage.rules?.length || stage.notice) && <div className="tn-format" id="format"><h3>Формат турнира</h3>{model.stages.filter((stage) => stage.rules?.length || stage.notice).map((stage) => <div key={stage.id}><h4>{stage.title}</h4>{stage.notice && <p>{stage.notice}</p>}{stage.rules?.length > 0 && <ul>{stage.rules.map((rule, index) => <li key={index}>{typeof rule === "string" ? rule : <><strong>{rule.label}: </strong>{rule.value}</>}</li>)}</ul>}</div>)}</div>}{renderRewards()}{tournament.support && <p>{tournament.support}</p>}{tournament.sourceNote && <p className="tn-source-note">{tournament.sourceNote}</p>}</section> : active?.stage?.type === "historical_matches" ? <MatchList arena={arena} tournament={tournament} model={model} view={view} changeView={changeView} fixedStage={active.stage} /> : active?.stage ? renderStage(active.stage, String(model.stages.indexOf(active.stage) + 1).padStart(2, "0")) : <p>Информация о турнире появится после публикации.</p>}
+          {active?.id === 'info' && tournament.id === 'cs2-lce-november-2026' &&
+            <PreparationLink program="first-tournament" discipline={tournament.discipline} source={`/tournaments/${tournament.slug}?section=info`}>
+              Провести пробную игру для сотрудников
+            </PreparationLink>}
+          {active?.id === 'participants' &&
+            <PreparationLink program="team-start" discipline={tournament.discipline} source={`/tournaments/${tournament.slug}?section=participants`}>
+              Подготовить свой состав к турниру
+            </PreparationLink>}
         </div>
       </div>
     </main>

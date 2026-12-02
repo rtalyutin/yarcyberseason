@@ -1,0 +1,20 @@
+.site-shell a.preparation-link {
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  min-height: 44px;
+  align-items: center;
+  gap: .55rem;
+  padding: .55rem .85rem;
+  border: 1px solid currentColor;
+  color: var(--ycs-accent);
+  background: var(--ycs-bg);
+  font: 600 1rem/1.3 var(--ycs-font-body);
+  text-decoration: none;
+}
+.site-shell a.preparation-link:hover { background: var(--ycs-surface-raised); }
+.site-shell a.preparation-link:focus-visible { outline: 3px solid var(--ycs-focus); outline-offset: 3px; }
+.preparation-link svg { flex: none; }
+.cs2-cover-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; margin-top: clamp(18px,2vw,32px); }
+.atlas-home .cs2-cover-actions .cs2-cover-action { margin-top: 0; }
+:where(.atlas-home-intro, .tn-content, .tp-panel, .md2-program, .mc-statistics, .partner-project-section) .preparation-link { margin-top: 1rem; }

@@ -1,3 +1,4 @@
+import { PreparationLink } from './PreparationLink.jsx';
 import { ArrowRight, ArrowUpRight, EnvelopeSimple, TelegramLogo, TwitchLogo } from '@phosphor-icons/react';
 import { currentTournament, getTournament } from '../data/tournaments/index.js';
 import { getConfirmedPartners, getMatchPartners, getPartnerScopeLabel, projectContent } from '../data/project-content.js';
@@ -262,6 +263,9 @@ export function PartnersPage({ tournament = currentTournament }) {
         {final && <div className="partner-case-final"><span>Гранд-финал · счёт серии</span><strong>{final.team1} <b>{final.score1}:{final.score2}</b> {final.team2}</strong></div>}
         <a className="partner-text-action" href={`/tournaments/${cs2.slug}?section=results`}>Результаты и история матчей <ArrowUpRight aria-hidden="true" /></a>
       </div><ol className="partner-case-podium">{cs2.results.placements.map((place) => <li key={place.position}><span>{place.position}</span><div><small>{place.position === 1 ? 'Победитель' : `${place.position}-е место`}</small><strong>{place.team}</strong></div></li>)}</ol></div> : <p className="partner-source-note">Результаты кейса пока недоступны.</p>}
+      <PreparationLink program="first-tournament" discipline={cs2?.discipline} source="/partners#cs2-case">
+        Провести пробную игру для сотрудников
+      </PreparationLink>
     </section>
 
     <section className="container partner-project-section" id="partners-registry" aria-labelledby="partners-registry-title">

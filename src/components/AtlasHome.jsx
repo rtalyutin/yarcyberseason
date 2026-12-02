@@ -1,3 +1,4 @@
+import { PreparationLink } from './PreparationLink.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { loadHomeContent } from '../data/home-content.js';
 import { community } from '../data/community.js';
@@ -80,7 +81,9 @@ export function AtlasHome({ theme = 'cs2' }) {
 
   return <main className="atlas-home container">
     {theme === 'cs2' ? <Cs2HomeCover /> : <><section className="atlas-home-intro" aria-labelledby="home-title">
-      <div><p className="atlas-home-kicker">ЯрКиберСезон · Ярославль</p><h1 id="home-title">Твой город. Твоя лига.</h1><p>Турниры Ярославля. Команды, эфиры и история каждого сезона.</p></div>
+      <div><p className="atlas-home-kicker">ЯрКиберСезон · Ярославль</p><h1 id="home-title">Твой город. Твоя лига.</h1><p>Турниры Ярославля. Команды, эфиры и история каждого сезона.</p>
+        <PreparationLink source="/">Подготовка к турнирам</PreparationLink>
+      </div>
       <div className="atlas-home-miniature"><img ref={heroImageRef} src="/assets/atlas/backgrounds/dota2-river.webp" alt="" width="1672" height="941" />{theme === 'dota2' && <TechiesEgg />}</div>
     </section>
 

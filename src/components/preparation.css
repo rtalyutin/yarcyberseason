@@ -1,0 +1,83 @@
+.prep {
+  width: min(100%, 1440px);
+  margin-inline: auto;
+  color: var(--ycs-text);
+  background: var(--ycs-bg);
+  padding-inline: clamp(1rem, 3.8vw, 4rem);
+  font-family: var(--ycs-font-body);
+}
+.prep :is(h1,h2,h3,blockquote,.prep-action,.prep-submit) {
+  font-family: var(--ycs-font-heading);
+  font-weight: 800;
+  letter-spacing: -.035em;
+  text-transform: none;
+}
+.prep h1,.prep h2,.prep h3,.prep p,.prep blockquote { margin: 0; }
+.prep h2 { font-size: clamp(2.25rem, 5.2vw, 4.75rem); line-height: 1.02; }
+.prep h3 { font-size: clamp(1.6rem, 2.45vw, 2.7rem); line-height: 1.08; }
+.prep p { font-size: clamp(1rem, 1.35vw, 1.22rem); line-height: 1.5; }
+.prep :where(section,article,[id]) { scroll-margin-top: 6rem; }
+.prep :is(a,button,input,textarea,select,summary):focus-visible { outline: 3px solid var(--ycs-focus); outline-offset: 3px; }
+.prep-hero { background: #030c15; color: #f4f7fa; position: relative; isolation: isolate; overflow: hidden; margin-inline: calc(-1 * clamp(1rem, 3.8vw, 4rem)); }
+.prep-jersey { position: absolute; z-index: -2; right: 0; top: 0; width: 68%; height: 100%; object-fit: cover; object-position: 50% 47%; }
+.prep-hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#030c15 23%,#030c15ed 31%,#030c1566 47%,transparent 64%); }
+.prep-hero-copy { padding: clamp(3.75rem, 7.5vw, 8rem) clamp(1rem, 5vw, 5rem); }
+.prep-hero h1 { font-size: clamp(3.8rem, 8.6vw, 8.3rem); line-height: .94; color: #f7f9fc; }
+.prep-hero p { color: #eef4fa; margin-block: 1.2rem; }
+.prep-action { display: inline-flex; align-items: center; gap: .5em; width: fit-content; max-width: 100%; min-height: 2.5rem; color: inherit; text-decoration: none; border-bottom: 2px solid var(--ycs-accent); font-size: 1.2rem; line-height: 1.2; }
+.prep-action:hover { color: var(--ycs-accent); }
+.prep-action svg,.prep-submit svg { flex: none; }
+.prep-section { padding-block: clamp(2rem, 4vw, 4rem); border-bottom: 1px solid var(--ycs-line-soft); }
+.prep-section > h2 { margin-bottom: clamp(1.25rem, 2.5vw, 2rem); }
+.prep-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1px; padding: 1px; background: var(--ycs-line-soft); }
+.prep-card { display: grid; grid-template-columns: auto minmax(0,1fr); gap: clamp(.75rem, 1.65vw, 1.6rem); padding: clamp(1.3rem, 2.65vw, 3rem); background: var(--ycs-surface); }
+.prep-card h3 a { color: inherit; text-decoration: none; }
+.prep-card h3 a:hover { text-decoration: underline; }
+.prep-card:target { box-shadow: inset 3px 0 var(--ycs-accent); }
+.prep-icon { width: clamp(1.8rem, 3.3vw, 3.3rem); height: auto; color: var(--ycs-accent); }
+.prep-card > div { display: flex; flex-direction: column; align-items: start; }
+.prep .prep-scope { color: var(--ycs-accent); font-weight: bold; margin-top: .4rem; }
+.prep .prep-summary { margin-block: .8rem; }
+.prep-card .prep-action { margin-top: auto; }
+.prep-review-row,.prep-request { display: grid; grid-template-columns: minmax(0,1.12fr) minmax(0,1fr); gap: clamp(1.5rem, 4vw, 4rem); }
+.prep-review-row { align-items: center; }
+.prep-map { position: relative; border: 1px solid var(--ycs-line); padding: .35rem; background: var(--ycs-surface); }
+.prep-map img { display: block; width: 100%; height: auto; }
+.prep-position { position: absolute; display: grid; place-items: center; width: 1.75rem; height: 1.75rem; border: 2px solid #7bdfff; border-radius: 50%; background: #081e2c; color: white; font: bold 1rem/1 sans-serif; }
+.prep-position-one { left: 22%; top: 60%; }
+.prep-position-two { left: 67%; top: 54%; }
+.prep blockquote { font-size: clamp(1.9rem, 3.5vw, 3.6rem); font-style: italic; line-height: 1.06; margin-bottom: 1rem; }
+.prep-request { grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr); }
+.prep-request h2 { margin-bottom: 1rem; }
+.prep-back,.prep-handoff a { display: inline-block; color: var(--ycs-accent); margin-top: 1rem; }
+.prep-form { display: grid; gap: 1rem; border-left: 1px solid var(--ycs-line-soft); padding-left: clamp(1rem, 4vw, 4rem); }
+.prep-form label { display: block; font-size: 1rem; font-weight: 600; color: var(--ycs-text); }
+.prep-form small { color: var(--ycs-muted); font-size: .875rem; font-weight: 400; }
+.prep-form :is(input:not([type=hidden]),textarea,select) { display: block; width: 100%; min-height: 2.9rem; box-sizing: border-box; border: 1px solid var(--ycs-line); border-radius: 2px; padding: .65rem .8rem; margin-top: .3rem; font: inherit; font-weight: 400; color: var(--ycs-text); background: var(--ycs-surface); }
+.prep-form textarea { resize: vertical; }
+.prep-select { display: block; position: relative; }
+.prep-select select { appearance: none; padding-right: 2.75rem; }
+.prep-select svg { position: absolute; right: 1rem; top: 50%; transform: translateY(-50%); pointer-events: none; }
+.prep-form summary { width: fit-content; color: var(--ycs-accent); cursor: pointer; }
+.prep-form details label { margin-top: .75rem; }
+.prep-submit { display: flex; justify-content: center; align-items: center; gap: .65em; min-height: 3.25rem; padding: .7rem 1rem; background: #1759de; color: white; border: 0; cursor: pointer; font-size: 1.35rem; }
+.prep-submit:hover { background: #104ac2; }
+.prep .prep-note { font-size: .9rem; color: var(--ycs-muted); }
+.prep-handoff button { cursor: pointer; padding: .6rem; margin-right: 1rem; }
+@media (max-width: 700px) {
+  .prep-grid,.prep-review-row,.prep-request { grid-template-columns: 1fr; }
+  .prep-hero-copy { padding: 2.8rem 1rem; }
+  .prep-hero h1 { font-size: clamp(2.9rem, 10vw, 4.65rem); }
+  .prep-hero p { font-size: 1rem; max-width: 53%; }
+  .prep-jersey { width: 65%; object-position: 57% center; }
+  .prep-hero::before { background: linear-gradient(90deg,#030c15 18%,#030c15ec 31%,#030c1588 46%,transparent 74%); }
+  .prep-card { padding: 1.25rem 1rem; }
+  .prep-form { padding-left: 0; border-left: 0; }
+}
+.site-shell[data-theme='cs2'] .prep {
+  --ycs-bg: #080f17;
+  --ycs-surface: #111e29;
+  --ycs-accent: #7bdfff;
+  --ycs-line-soft: #2a3d4b;
+}
+.site-shell[data-theme][data-ycs-theme] .prep-hero h1 { color: #f7f9fc; }

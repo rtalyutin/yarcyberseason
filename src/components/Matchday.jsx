@@ -1,3 +1,4 @@
+import { PreparationLink } from './PreparationLink.jsx';
 import { InternalLink, TeamLink, MatchLink } from './CommunityLinks.jsx';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, CaretLeft, CaretRight, TwitchLogo, UsersThree, TreeStructure } from '@phosphor-icons/react';
@@ -174,6 +175,9 @@ export function MatchdayPage({ tournament }) {
           <div className="md2-section-heading"><h2>Программа дня</h2><span aria-hidden="true" /></div>
           <p className="sr-only" aria-live="polite">{dayHeading(day)}. Матчей: {day.matches.length}.</p>
           <ol className="md2-timeline">{orderedMatches.map((match) => <ProgramMatch key={match.id} match={match} tournament={tournament} matches={model.matches} />)}</ol>
+          <PreparationLink program="season" discipline={tournament.discipline} source={`${root}/matchday?date=${day.date}`}>
+            Найти тренера на сезон
+          </PreparationLink>
         </section> : <section className="md2-panel md2-empty"><h2>Матчи ещё не опубликованы</h2><p>Программа появится после публикации расписания организатором.</p><InternalLink className="md2-button" href={root}><ArrowLeft aria-hidden="true" /> На страницу турнира</InternalLink></section>}
         <TournamentSidebar tournament={tournament} />
       </div>

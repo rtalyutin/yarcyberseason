@@ -24,15 +24,23 @@ export function readPreparationContext(search, hash) {
   const game = params.get('game') || '';
   const match = /^\/tournaments\/[a-z0-9-]+\/matches\/[a-z0-9-]+$/.test(from);
   const team = /^\/teams\/[a-z0-9-]+$/.test(from);
-  const tournament = /^\/tournaments\/[a-z0-9-]+\?section=info$/.test(from);
+  const tournament = /^\/tournaments\/[a-z0-9-]+\?section=(info|participants)$/.test(from);
+  const calendar = /^\/tournaments\/[a-z0-9-]+\/matchday\?date=(?:\d{4}-\d{2}-\d{2}|undated)$/.test(from);
+  const backLabel = [
+    [match, 'Вернуться к матчу'],
+    [team, 'Вернуться к команде'],
+    [tournament, 'Вернуться к турниру'],
+    [calendar, 'Вернуться к игровому дню'],
+    [from === '/partners#cs2-case', 'Вернуться к кейсу'],
+    [from === '/' || from === '/corporate', 'Вернуться на главную'],
+  ].find(([matches]) => matches)?.[1] || '';
   const map = match && /^[1-9]\d?$/.test(params.get('map') || '') ? params.get('map') : '';
-  const source = match || team || tournament ? from : '';
-  const back = source + (map ? '?map=' + map + '#mc-stats-title' : '');
+  const back = backLabel ? from + (map ? '?map=' + map + '#mc-stats-title' : '') : '';
   return {
     program: programs.find((item) => '#' + item.id === hash)?.id || '',
     game: gameChoices.includes(game) ? game : '',
-    link: source && !tournament ? new URL(back, PUBLIC_ORIGIN).href : '',
-    back, backLabel: match ? 'Вернуться к матчу' : team ? 'Вернуться к команде' : 'Вернуться к турниру',
+    link: team || match ? new URL(back, PUBLIC_ORIGIN).href : '',
+    back, backLabel,
   };
 }
 

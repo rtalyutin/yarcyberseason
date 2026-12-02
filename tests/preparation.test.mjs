@@ -39,3 +39,25 @@ test('team and corporate tournament entries preserve their own context', () => {
     assert.equal(ctx.game, 'Dota 2');
   }
 });
+
+test('public entry points return to the originating page, section or calendar day', () => {
+  const sources = [
+    ['/', 'Вернуться на главную'],
+    ['/corporate', 'Вернуться на главную'],
+    ['/partners#cs2-case', 'Вернуться к кейсу'],
+    ['/tournaments/cup?section=participants', 'Вернуться к турниру'],
+    ['/tournaments/cup/matchday?date=2026-10-25', 'Вернуться к игровому дню'],
+    ['/tournaments/cup/matchday?date=undated', 'Вернуться к игровому дню'],
+  ];
+  for (const [source, label] of sources) {
+    const url = new URL(preparationHref('', { source }), PUBLIC_ORIGIN);
+    const context = readPreparationContext(url.search, url.hash);
+    assert.equal(context.back, source);
+    assert.equal(context.backLabel, label);
+    assert.equal(context.link, '');
+  }
+  for (const source of ['//outside.test', '/partners#other', '/tournaments/cup/matchday?date=tomorrow']) {
+    const url = new URL(preparationHref('', { source }), PUBLIC_ORIGIN);
+    assert.equal(readPreparationContext(url.search, url.hash).back, '');
+  }
+});

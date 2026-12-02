@@ -1,3 +1,4 @@
+import { PreparationLink } from './PreparationLink.jsx';
 import { useRef } from 'react';
 import { ArrowUpRight, X } from '@phosphor-icons/react';
 import { projectContent } from '../data/project-content.js';
@@ -54,6 +55,7 @@ export function CorporateHome({ children }) {
         <div className="operator-actions">
           <a className="operator-primary" href={projectContent.contactTelegramUrl} onClick={openContact} aria-haspopup="dialog">Обсудить свой турнир</a>
           <InternalLink className="operator-link" href="/tournaments">Смотреть турниры</InternalLink>
+          <PreparationLink program="first-tournament" source="/corporate">Провести пробную игру для сотрудников</PreparationLink>
         </div>
       </div>
       <img className="operator-stage" src="/assets/corporate-tournament-stage.webp" width="931" height="576"

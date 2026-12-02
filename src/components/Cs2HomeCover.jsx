@@ -1,3 +1,4 @@
+import { PreparationLink } from './PreparationLink.jsx';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { tournaments } from '../data/tournaments/index.js';
 import { filterTournamentDirectory } from '../lib/site-navigation.js';
@@ -20,7 +21,10 @@ export function Cs2HomeCover() {
         <p>Киберспорт Ярославля</p>
         <h1 id="home-title" aria-label="ЯрКиберСезон"><span>ЯрКибер</span><span>Сезон</span></h1>
         <p>Твой город. Твоя лига.</p>
-        <InternalLink href="/tournaments" className="cs2-cover-action">Смотреть турниры <ArrowUpRight aria-hidden="true" /></InternalLink>
+        <div className="cs2-cover-actions">
+          <InternalLink href="/tournaments" className="cs2-cover-action">Смотреть турниры <ArrowUpRight aria-hidden="true" /></InternalLink>
+          <PreparationLink source="/">Подготовка к турнирам</PreparationLink>
+        </div>
       </div>
     </section>
     <section className="cs2-index" aria-labelledby="atlas-tournaments-title">

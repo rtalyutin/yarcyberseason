@@ -10,7 +10,7 @@ import { TeamLogo } from './TeamLogo.jsx';
 import { ClickHighlight } from './ClickHighlight.jsx';
 import { CorporateHome } from './CorporateHome.jsx';
 import { Cs2HomeCover } from './Cs2HomeCover.jsx';
-import { MirTankovHomeFeature } from './MirTankovHomeFeature.jsx';
+import { MirTankovCard, tanks, tanksInfo } from './MirTankovHomeFeature.jsx';
 import { TechiesEgg } from './TechiesEgg.jsx';
 import { BroadcastLinks, MatchCasters } from './BroadcastLinks.jsx';
 import '../atlas-home.css';
@@ -76,15 +76,13 @@ export function AtlasHome({ theme = 'cs2' }) {
   if (theme === 'corporate') return <CorporateHome><HomePartners home={home} /></CorporateHome>;
   const tournament = home.featuredTournament;
   const root = `/tournaments/${tournament.slug}`;
-  const featured = [...new Map([tournament, home.season.tournament].map((entry) => [entry.id, entry])).values()];
   const final = home.outcome?.final;
   const finalScore = final && isFinished(final) && hasScore(final);
   const board = home.broadcast;
 
   return <main className="atlas-home container">
-    <MirTankovHomeFeature />
     {theme === 'cs2' ? <Cs2HomeCover /> : <><section className="atlas-home-intro" aria-labelledby="home-title">
-      <div><p className="atlas-home-kicker">ЯрКиберСезон · Ярославль</p><h1 id="home-title">Твой город. Твоя лига.</h1><p>Турниры Ярославля. Команды, эфиры и история каждого сезона.</p>
+      <div><p className="atlas-home-kicker">ЯрКиберСезон · Ярославль</p><h1 id="home-title">Твой город. Твоя лига.</h1><p>Ближайший турнир — <InternalLink href={tanksInfo}>«{tanks.discipline}» 3×3</InternalLink>.</p>
         <PreparationLink source="/">Подготовка к турнирам</PreparationLink>
       </div>
       <div className="atlas-home-miniature"><img ref={heroImageRef} src="/assets/atlas/backgrounds/dota2-river.webp" alt="" width="1672" height="941" />{theme === 'dota2' && <TechiesEgg />}</div>
@@ -92,8 +90,8 @@ export function AtlasHome({ theme = 'cs2' }) {
 
     <section className="atlas-home-section" aria-labelledby="atlas-tournaments-title">
       <SectionHeading number="01" title="Турниры" id="atlas-tournaments-title"><InternalLink href="/tournaments">Все сезоны <span aria-hidden="true">→</span></InternalLink></SectionHeading>
-      <div className="atlas-home-tournaments">{featured.map((entry) => <TournamentCard key={entry.id} tournament={entry} />)}</div>
-      <ul className="atlas-home-facts" aria-label={`${tournament.title}: турнир в цифрах`}>{home.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
+      <div className="atlas-home-tournaments"><MirTankovCard /><TournamentCard tournament={tournament} /></div>
+      <ul className="atlas-home-facts" aria-label={`${tournament.title}: турнир в цифрах`}><li>{tournament.title}</li>{home.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
     </section>
 
     </>}

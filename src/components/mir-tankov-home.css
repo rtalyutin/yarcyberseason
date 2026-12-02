@@ -1,97 +1,50 @@
-.mt-home-feature {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  box-sizing: border-box;
-  background: #0e0e0e;
-  color: #fff;
-  border-bottom: 2px solid #ff5000;
-  font-family: 'YCS Condensed', Arial, sans-serif;
-}
-
-.mt-home-art {
+/* The card keeps its catalogue grid and frame. Only its artwork and label belong to the event. */
+.mt-atlas-card .atlas-home-card-scene { position: relative; background: #171718; }
+.mt-atlas-card .atlas-home-card-scene img {
   position: absolute;
-  z-index: -1;
-  inset: 0 0 0 auto;
-  width: 64%;
+  inset: 0;
+  width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 65%;
-  mask-image: linear-gradient(90deg, transparent, #000 34%);
+  object-position: 51% 62%;
 }
+.site-shell .mt-atlas-card .atlas-home-kicker { color: #ffc198; }
 
-.mt-home-content {
-  position: relative;
-  width: fit-content;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: clamp(20px, 2.1vw, 36px) clamp(20px, 4vw, 70px);
-}
-
-.mt-home-brand, .mt-home-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 22px;
-}
-
-.mt-home-brand img { display: block; width: clamp(116px, 10vw, 156px); height: auto; }
-.mt-home-brand span { color: #ffd2bc; font-size: 15px; font-weight: 700; }
-.mt-home-brand span::before {
-  content: '';
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  margin-right: 7px;
-  border-radius: 50%;
-  background: #ff681e;
-  vertical-align: middle;
-}
-
-.site-shell[data-theme] .mt-home-feature .mt-home-content h2 {
-  margin: 13px 0 6px;
-  color: #fff;
-  font: 850 clamp(35px, 4.2vw, 70px)/1 'YCS Condensed', Arial, sans-serif;
-  letter-spacing: -.025em;
-  text-transform: uppercase;
-}
-
-.mt-home-feature h2 em { color: #ff6926; font-style: normal; }
-.mt-home-feature p { margin: 0; }
-.mt-home-date { color: #fff; font-size: clamp(17px, 1.45vw, 22px); font-weight: 700; line-height: 1.4; }
-.mt-home-terms { color: #dedbd8; font-size: clamp(15px, 1.1vw, 18px); line-height: 1.5; }
-.mt-home-actions { margin-top: 14px; }
-.mt-home-actions a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 44px;
-  box-sizing: border-box;
-  font: 700 17px/1.2 'YCS Condensed', Arial, sans-serif;
+/* The corporate announcement shares the existing gutter and blue strip. */
+.operator-announcements.mt-announcement { align-items: center; }
+.mt-announcement p { margin: .35rem 0 0; line-height: 1.45; }
+.mt-announcement .mt-announcement-title { text-decoration: none; }
+.mt-announcement .mt-announcement-title:hover { text-decoration: underline; }
+.mt-announcement-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem 1.35rem; }
+.mt-announcement-actions a { min-height: 44px; }
+.mt-announcement-actions .mt-announcement-register {
+  padding: 0 .9rem;
+  background: #fff;
+  color: #152348;
   text-decoration: none;
 }
-.mt-home-actions .mt-home-register { padding: 9px 16px; border-radius: 2px; background: #ff5000; color: #160c07; }
-.mt-home-actions .mt-home-register:hover { background: #ff773c; color: #160c07; }
-.mt-home-actions .mt-home-details { gap: 7px; color: #fff; }
-.mt-home-actions .mt-home-details:hover { color: #fff; text-decoration: underline; }
-.mt-home-actions a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+.mt-announcement-actions .mt-announcement-register:hover { text-decoration: underline; }
+
+/* Active registration occupies the same three columns as the archived CS2 entries. */
+.cs2-index .mt-index-row {
+  display: grid;
+  grid-template-columns: minmax(90px,.7fr) minmax(0,1.5fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 4px;
+}
+.cs2-index .mt-index-row a { display: inline-flex; align-items: center; min-height: 44px; padding: 0; }
+.cs2-index .mt-index-row a:hover { text-decoration: underline; }
+.cs2-index .mt-index-title, .cs2-index .mt-index-date { display: block; }
+.cs2-index .mt-index-title a { font-weight: 700; }
+.cs2-index .mt-index-row small { display: block; color: var(--ycs-muted); font-size: .875rem; line-height: 1.35; }
+.cs2-index .mt-index-row .mt-index-register { color: #ffbb92; font-weight: 700; }
 
 @media (max-width: 760px) {
-  .mt-home-content { padding: 18px 16px; }
-  .mt-home-art {
-    width: 60%;
-    height: 85%;
-    object-position: 55% 60%;
-    mask-image: linear-gradient(90deg, transparent, #000 68%), linear-gradient(0deg, transparent, #000 45%);
-    mask-composite: intersect;
-  }
-  .mt-home-brand { align-items: flex-start; flex-direction: column; gap: 7px; }
-  .site-shell[data-theme] .mt-home-feature .mt-home-content h2 { font-size: clamp(30px, 6.8vw, 48px); }
-  .mt-home-actions { column-gap: 16px; }
-  .mt-home-actions a { font-size: 16px; }
+  .cs2-index .mt-index-row { grid-template-columns: minmax(0,1fr) auto; gap: 0 10px; }
+  .cs2-index .mt-index-date { grid-column: 1 / -1; }
+  .cs2-index .mt-index-row .mt-index-register { grid-column: 2; grid-row: 2; }
 }
-
-@media (max-width: 480px) {
-  .mt-home-art { width: 56%; height: 124px; object-position: 50% 66%; }
-  .mt-home-actions .mt-home-register { padding-inline: 11px; }
+@media (max-width: 700px) {
+  .operator-announcements.mt-announcement { align-items: flex-start; }
 }

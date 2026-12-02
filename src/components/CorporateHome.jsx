@@ -5,7 +5,7 @@ import { projectContent } from '../data/project-content.js';
 import { getTournament } from '../data/tournaments/index.js';
 import { getTournamentModel, getTournamentOutcome, participantCount } from '../lib/tournament.js';
 import { InternalLink } from './CommunityLinks.jsx';
-import { MirTankovHomeFeature } from './MirTankovHomeFeature.jsx';
+import { tanks, tanksInfo, tanksConditions, TanksRegistration } from './MirTankovHomeFeature.jsx';
 
 // Editorial selection. Dates, participants, fixtures and outcomes stay with the tournament.
 const cases = [
@@ -48,7 +48,6 @@ export function CorporateHome({ children }) {
   }
 
   return <main className="operator-home">
-    <MirTankovHomeFeature />
     <section className="operator-hero" aria-labelledby="home-title">
       <div className="operator-copy">
         <p className="operator-kicker">Турнирный оператор · Ярославль</p>
@@ -56,16 +55,23 @@ export function CorporateHome({ children }) {
         <p className="operator-intro">Организуем турниры по Dota 2, CS2 и игре «Мир танков» для компаний и сообщества. Собираем команды, составляем расписание и ведём трансляции.</p>
         <div className="operator-actions">
           <a className="operator-primary" href={projectContent.contactTelegramUrl} onClick={openContact} aria-haspopup="dialog">Обсудить свой турнир</a>
-          <InternalLink className="operator-link" href="/tournaments">Смотреть турниры</InternalLink>
+          <InternalLink className="operator-link" href={tanksInfo}>«{tanks.discipline}» 3×3</InternalLink>
           <PreparationLink program="first-tournament" source="/corporate">Провести пробную игру для сотрудников</PreparationLink>
         </div>
       </div>
       <img className="operator-stage" src="/assets/corporate-tournament-stage.webp" width="931" height="576"
         alt="Турнир в разрезе. Команды за игровыми столами, комментаторы у микрофонов и режиссёр за пультом трансляции." fetchPriority="high" />
     </section>
-    <div className="operator-announcements">
-      <h2>Анонсы следующих турниров</h2>
-      <a href={projectContent.telegramUrl} target="_blank" rel="noopener noreferrer">Канал ЯКС в Telegram <ArrowUpRight aria-hidden="true" /></a>
+    <div className="operator-announcements mt-announcement">
+      <div>
+        <h2><InternalLink className="mt-announcement-title" href={tanksInfo}>{tanks.title}</InternalLink></h2>
+        <p>{tanks.dates.display} · {tanks.statusLabel}</p>
+        <p>{tanksConditions}</p>
+      </div>
+      <div className="mt-announcement-actions">
+        <TanksRegistration className="mt-announcement-register" />
+        <a href={projectContent.telegramUrl} target="_blank" rel="noopener noreferrer">Канал ЯКС в Telegram <ArrowUpRight aria-hidden="true" /></a>
+      </div>
     </div>
     <section className="operator-cases" aria-labelledby="operator-cases-title">
       <header><h2 id="operator-cases-title">Проведённые турниры</h2><InternalLink className="operator-link" href="/results">Весь архив</InternalLink></header>

@@ -20,7 +20,7 @@ test('the tank tournament has a public registration route, its own regulation an
   assert.equal(readFileSync(file).subarray(0, 5).toString(), '%PDF-');
 });
 
-test('each home theme leads with the registration and links directly to the tournament information', async (t) => {
+test('each home keeps its cover and embeds registration in the native announcement slot', async (t) => {
   const vite = await createServer({
     configFile: false, esbuild: { jsx: 'automatic' }, appType: 'custom',
     server: { middlewareMode: true, hmr: false }, optimizeDeps: { noDiscovery: true },
@@ -28,13 +28,21 @@ test('each home theme leads with the registration and links directly to the tour
   t.after(() => vite.close());
   const { AtlasHome } = await vite.ssrLoadModule('/src/components/AtlasHome.jsx');
   const tournament = getTournament('mir-tankov-3x3-2026');
-  for (const theme of ['corporate', 'dota2', 'cs2']) {
+  const placements = [
+    ['corporate', 'operator-hero', /class="operator-announcements mt-announcement">(.*?)<section class="operator-cases"/s],
+    ['dota2', 'atlas-home-intro', /class="atlas-home-tournaments"><article[^>]*class="[^"]*mt-atlas-card"[^>]*>(.*?)<\/article>/s],
+    ['cs2', 'cs2-cover', /class="cs2-index"[^>]*>.*?<ul><li class="mt-index-row">(.*?)<\/li>/s],
+  ];
+  const info = `/tournaments/${tournament.slug}?section=info`;
+  for (const [theme, cover, placement] of placements) {
     const html = renderToStaticMarkup(createElement(AtlasHome, { theme }));
-    const feature = html.match(/<main\b[^>]*><section class="mt-home-feature"[^>]*>(.*?)<\/section>/s)?.[1];
+    const hero = html.match(/<main\b[^>]*><section class="([^"]+)"[^>]*>(.*?)<\/section>/s);
+    assert.equal(hero?.[1], cover, theme);
+    assert.ok(hero[2].includes(info), theme);
+    const feature = html.match(placement)?.[1];
     assert.ok(feature, theme);
-    assert.equal(html.split('class="mt-home-feature"').length - 1, 1, theme);
-    for (const value of [tournament.dates.display, tournament.statusLabel, tournament.primaryAction.target,
-      `/tournaments/${tournament.slug}?section=info`, tournament.disciplineLogo, 'Бесплатно']) {
+    assert.equal(html.split(tournament.primaryAction.target).length - 1, 1, theme);
+    for (const value of [tournament.dates.display, tournament.statusLabel, tournament.primaryAction.target, info, 'Бесплатно']) {
       assert.ok(feature.includes(value), `${theme}: ${value}`);
     }
     assert.doesNotMatch(html, /Новые даты ещё не объявлены/);

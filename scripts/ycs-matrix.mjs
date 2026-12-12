@@ -84,7 +84,7 @@ try {
   // Use a new local database and the compiled API for product QA. Only aggregate
   // checks are retained. The test screenshots stay in the local scratch area.
   const features = join(scratch, 'features');
-  run(root, 'node', ['scripts/ycs-features.mjs', api, features]);
+  run(root, 'node', ['scripts/ycs-features.mjs', api, features], { YCS_TEST_ACCESSIBILITY: '1' });
   for (const proof of ['features.json', 'privacy.json'])
     await writeFile(join(out, proof), await readFile(join(features, proof)));
 } finally {
@@ -92,19 +92,48 @@ try {
   run(root, 'npm', ['run', 'build'], { VITE_YCS_ORGS_API_URL: '' });
 }
 run(root, 'npm', ['run', 'test:ycs']);
+run(root, 'node', ['scripts/ycs-a11y.mjs', out]);
+const contrast = join(scratch, 'contrast');
+run(root, 'node', ['scripts/ycs-contrast.mjs', contrast, '360,1440']);
+await writeFile(join(out, 'contrast.json'), await readFile(join(contrast, 'contrast.json')));
+const snapshotData = JSON.parse(await readFile(file, 'utf8'));
+const dirty = Boolean(
+  process.env.YCS_ALLOW_DIRTY_TEST ||
+  git(root, 'status', '--porcelain') ||
+  git(api, 'status', '--porcelain') ||
+  head(root) !== revisions.web ||
+  head(api) !== revisions.api,
+);
+if (dirty && !process.env.YCS_ALLOW_DIRTY_TEST) throw Error('A repository changed during the rehearsal.');
 const receipt = {
   original,
   revisions,
-  dirty: Boolean(process.env.YCS_ALLOW_DIRTY_TEST),
+  checkedAt: new Date().toISOString(),
+  environment: { node: process.version, platform: process.platform, arch: process.arch },
+  dataset: {
+    format: snapshotData.schemaVersion,
+    catalogRevision: snapshotData.catalogRevision,
+    revision: snapshotData.revision,
+    sequence: snapshotData.sequence,
+    generatedAt: snapshotData.generatedAt,
+    freshness: snapshotData.freshness,
+    events: snapshotData.events.length,
+    matches: snapshotData.matches.length,
+  },
+  dirty,
   ...locked,
   source: sha(JSON.stringify(source)),
   snapshot: await hashOf(file),
   matrix: await hashOf(join(out, 'matrix.json')),
+  accessibility: await hashOf(join(out, 'accessibility.json')),
   features: await hashOf(join(out, 'features.json')),
   privacy: await hashOf(join(out, 'privacy.json')),
   price: await hashOf(join(out, 'price.json')),
   migration: await hashOf(join(out, 'import.json')),
+  contrast: await hashOf(join(out, 'contrast.json')),
   manifest: await hashOf(join(api, 'ycs-dota/captain-manifest.json')),
+  collector: await hashOf(join(api, 'ycs-dota/manifest.json')),
 };
 await writeFile(join(out, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
+if (!receipt.dirty) run(root, 'node', ['scripts/ycs-verify-pair.mjs', api, out]);
 console.log('YCS matrix', out, receipt);

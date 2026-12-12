@@ -167,10 +167,10 @@ export function StoryBody({ item, preview = false }) {
             </>
           )}
         </div>
-        <aside>
+        <div className="stories-sources" role="group" aria-label="Источники">
           <h2>Источники</h2>
           <SourceBoard facts={item.facts} privateView={preview} />
-        </aside>
+        </div>
       </div>
     </article>
   );

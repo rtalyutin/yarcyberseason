@@ -84,7 +84,7 @@ export default function WebMcpPage() {
       <p className={`webmcp-status webmcp-status--${status.state}`} role="status">
         {stateLabels[status.state]}
       </p>
-      <div className="webmcp-counts" aria-label="Содержание этой версии">
+      <div className="webmcp-counts" role="group" aria-label="Содержание этой версии">
         <div>
           <strong>{tournaments.length}</strong>
           <span>турниров</span>

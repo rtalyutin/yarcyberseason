@@ -60,7 +60,7 @@ function SnapshotReview({ state, names }) {
           {!!proposal.excluded.length && (
             <details>
               <summary>Список исключений · {proposal.excluded.length}</summary>
-              <ul className="desk-scroll">
+              <ul className="desk-scroll" tabIndex={0} aria-label="Исключения из расчёта">
                 {proposal.excluded.map((row, i) => (
                   <li key={i}>
                     {names[row.tournamentId]} · {row.matchId || row.teamId} ·{' '}
@@ -97,7 +97,7 @@ function SnapshotReview({ state, names }) {
             <h2>Изменения · {data.differences.length}</h2>
             <p>Опубликовано → после пересчёта</p>
             {data.differences.length ? (
-              <ul className="desk-scroll">
+              <ul className="desk-scroll" tabIndex={0} aria-label="Изменения рейтинга">
                 {data.differences.map((r) => (
                   <li key={r.type + r.id}>
                     <small>{r.type === 'team' ? 'Команда' : 'Игрок'}</small> · <strong>{r.name}</strong> ·{' '}
@@ -198,7 +198,7 @@ function SnapshotReview({ state, names }) {
                   Снимок {previous.inputRevision.slice(0, 12)} · {state.stored.image.excluded.length}{' '}
                   исключений
                 </p>
-                <ul className="desk-scroll">
+                <ul className="desk-scroll" tabIndex={0} aria-label="Сохранённый рейтинг">
                   {state.stored.image.tables
                     .filter((t) => !t.seasonId)
                     .flatMap((t) =>

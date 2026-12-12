@@ -6,6 +6,7 @@ import { pathToFileURL } from 'node:url';
 import { startApp } from './server.mjs';
 import { catalogInput } from './ycs-catalog.mjs';
 import { watchPrivacy } from './ycs-privacy.mjs';
+import { inspectPage, checkAudit, auditVersion } from './ycs-audit.mjs';
 
 const apiRoot = resolve(process.argv[2] || '../Tg-mcp');
 const output = resolve(process.argv[3] || 'dist/ui-features');
@@ -52,7 +53,9 @@ const privacy = watchPrivacy({
   pages: [guest, org],
 });
 const errors = [],
-  checks = [];
+  checks = [],
+  accessibility = [];
+const auditEnabled = process.env.YCS_TEST_ACCESSIBILITY === '1';
 let lost = false;
 const ids = [],
   external = [];
@@ -64,6 +67,7 @@ const screenshot = async (page, key) => {
   checks.push({ key, overflow });
   if (overflow > 1) errors.push([key, overflow]);
   await page.screenshot({ path: join(output, key + '.png'), animations: 'disabled' });
+  if (auditEnabled && !key.startsWith('failure-')) accessibility.push(await inspectPage(page, key));
 };
 async function login() {
   await org.goto(origin + '/orgs');
@@ -884,13 +888,21 @@ try {
   console.log('Privacy checks', audit);
   await writeFile(join(output, 'privacy.json'), JSON.stringify(audit, null, 2) + '\n');
   assert.deepEqual(errors, []);
+  if (auditEnabled) checkAudit(accessibility);
 } catch (error) {
   console.log('Runtime errors', errors, ids.length, error.message.slice(0, 800));
   for (const [key, page] of Object.entries({ guest, org }))
     await screenshot(page, 'failure-' + key).catch(() => {});
   throw error;
 } finally {
-  await writeFile(join(output, 'features.json'), JSON.stringify({ checks, errors }, null, 2) + '\n');
+  await writeFile(
+    join(output, 'features.json'),
+    JSON.stringify(
+      { checks, errors, ...(auditEnabled ? { axe: auditVersion, accessibility } : {}) },
+      null,
+      2,
+    ) + '\n',
+  );
   await browser.close();
   await web.stop();
   await backend.close();

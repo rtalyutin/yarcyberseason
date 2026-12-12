@@ -402,6 +402,9 @@
   padding: 0 0.25rem 0.86rem;
 }
 .operator-case .operator-example a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--ycs-accent);
   font-weight: 650;
   text-underline-offset: 0.18em;

@@ -93,7 +93,8 @@
 .site-shell--home[data-theme="corporate"] .button--primary { background: #fff; color: #123b89; border-color: #fff; }
 .site-shell--home[data-theme="corporate"] .button--primary:hover { background: #dfeaff; }
 .site-shell--home[data-theme="corporate"] :is(.home-section-intro h2, .home-archive-heading h2, .home-archive-row, .home-champion strong, .home-match-teams .team-identity, .home-final-score, .legal-company) { color: #101c30; }
-.site-shell--home[data-theme="corporate"] :is(.home-section-intro > p:last-child, .home-archive-copy small, .home-partner p, .legal-footer, .legal-footer a) { color: #4e607c; }
+.site-shell--home[data-theme="corporate"] :is(.home-section-intro > p:last-child, .home-archive-copy small, .home-partner p) { color: #4e607c; }
+.site-shell--home[data-theme="corporate"]:not([data-ycs-theme]) :is(.legal-footer, .legal-footer a) { color: #4e607c; }
 .site-shell--home[data-theme="corporate"] :is(.home-season .home-kicker, .home-champion, .home-match-meta, .home-match-link, .home-all-results) { color: #1759de; }
 .site-shell--home[data-theme="corporate"] :is(.home-season, .home-season-main, .home-match-meta, .home-archive-list, .home-archive-row, .home-partners, .home-partner, .legal-footer, .legal-footer nav) { border-color: #c5d1e2; }
 .site-shell--home[data-theme="corporate"] .home-archive-row .home-game-mark { filter: brightness(0) saturate(100%); }

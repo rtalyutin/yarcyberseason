@@ -17,8 +17,9 @@ const date = (value, time = false) => value ? new Intl.DateTimeFormat('ru-RU', {
 function Metric({ label, value, detail }) {
   const formatted = number(value);
   return <div className="partner-metric">
-    <dt>{label}</dt><dd className={formatted === null ? 'partner-metric-empty' : undefined}>{formatted ?? 'Нет данных'}</dd>
-    {detail && <small>{detail}</small>}
+    <dt>{label}</dt><dd className={formatted === null ? 'partner-metric-empty' : undefined}>{formatted ?? 'Нет данных'}
+      {detail && <small>{detail}</small>}
+    </dd>
   </div>;
 }
 

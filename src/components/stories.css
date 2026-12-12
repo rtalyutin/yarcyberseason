@@ -118,7 +118,7 @@
   font-weight: 600;
   color: var(--ycs-accent);
 }
-.story-columns aside h2 {
+.story-columns .stories-sources h2 {
   margin-bottom: 1rem;
 }
 .story-sources {

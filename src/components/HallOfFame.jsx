@@ -144,7 +144,7 @@ export function Exhibit({ item, preview = false }) {
             </>
           )}
         </div>
-        <aside>
+        <div className="hall-sources" role="group" aria-label="Участники и источники">
           {!!item.teams.length && (
             <div className="hall-links">
               {item.teams.map((t) =>
@@ -181,13 +181,12 @@ export function Exhibit({ item, preview = false }) {
             Первоисточник <ArrowUpRight aria-hidden="true" />
           </a>
           <small>{item.author}</small>
-        </aside>
+        </div>
       </div>
     </article>
   );
 }
-function Selection({ items }) {
-  const [value, set, clear, shareQuery] = usePublicFilters(hallQuery);
+function Selection({ items, value, set, clear }) {
   const top = useRef();
   const { options, featured, timeline } = showcase(items, value);
   const update = (patch) => set({ ...patch, story: '' });
@@ -262,6 +261,7 @@ function Selection({ items }) {
   );
 }
 export default function HallOfFame() {
+  const [value, set, clear, shareQuery] = usePublicFilters(hallQuery);
   const resource = usePublicResource('hall', { list: true });
   return (
     <section className="hall">
@@ -270,7 +270,9 @@ export default function HallOfFame() {
         eyebrow="ЯрКиберСезон · выбор редакции"
         tools={<CopyLink search={shareQuery} label="Поделиться подборкой" />}
       />
-      <Feedback resource={resource}>{resource.data && <Selection items={resource.data.items} />}</Feedback>
+      <Feedback resource={resource}>
+        {resource.data && <Selection items={resource.data.items} value={value} set={set} clear={clear} />}
+      </Feedback>
     </section>
   );
 }

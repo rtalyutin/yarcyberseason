@@ -29,7 +29,7 @@ export function TanksRules({ stage, regulation }) {
         <p>Ничья в BO1 означает переигровку. <RuleReference regulation={regulation} page={3}>Порядок разрешения ничьих в BO3, BO5 и BO7 · стр. 3 регламента</RuleReference></p>
       </>}
     </div>
-    <aside className="mt-example">
+    <div className="mt-example" role="group" aria-label="Расчёт для выбранного числа команд">
       <label>Пример для группы
         <select value={size} onChange={(e) => setSize(Number(e.target.value))}>
           {Array.from({ length: 9 }, (_, i) => <option value={i + 8} key={i}>{i + 8} команд</option>)}
@@ -41,7 +41,7 @@ export function TanksRules({ stage, regulation }) {
         <div><dt>Мест в плей-офф</dt><dd>{example.places}</dd></div>
       </dl>
       <p>Без пропусков и тай-брейков. Состав участников ещё не определён.</p>
-    </aside>
+    </div>
   </section>;
 }
 

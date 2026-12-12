@@ -54,7 +54,7 @@
 .atlas-home .atlas-home-mvp-link { margin-top: 16px; font-size: 13px; }
 .atlas-home-calendar { padding: 24px; }
 .atlas-home-calendar > p { margin: 0; color: var(--ycs-muted); line-height: 1.55; font-size: 15px; }
-.atlas-home-calendar > p > a { color: var(--ycs-accent); text-decoration: none; }
+.atlas-home-calendar > p > a { color: var(--ycs-accent); text-decoration: underline; text-underline-offset: .2em; }
 .atlas-home-calendar-links { display: flex; flex-wrap: wrap; gap: 12px 26px; margin-top: 22px; }
 .atlas-home-calendar-links a { color: var(--ycs-accent); font-size: 13px; text-decoration: none; }
 .atlas-home-partners { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }

@@ -21,8 +21,6 @@
   --ux-muted: var(--ac-muted); --ux-rule: var(--ac-rule); --ux-accent: var(--ac-accent);
   --cp-text: var(--ac-text); --cp-muted: var(--ac-muted); --cp-line: var(--ac-rule); --cp-panel: var(--ac-surface);
   --tp-accent: var(--ac-accent); --tp-surface: var(--ac-surface); --tp-soft: var(--ac-raised); --tp-border: var(--ac-rule);
-  --partner-text: var(--ac-text); --partner-muted: var(--ac-muted); --partner-accent: var(--ac-accent);
-  --partner-rule: var(--ac-rule); --partner-panel: var(--ac-surface); --partner-surface: var(--ac-bg);
   --mc-bg: var(--ac-bg); --mc-surface: var(--ac-surface); --mc-accent-bg: var(--ac-raised);
   --mc-text: var(--ac-text); --mc-muted: var(--ac-muted); --mc-line: var(--ac-rule); --mc-accent: var(--ac-accent);
   color: var(--ac-text); background-color: var(--ac-bg);
@@ -239,7 +237,13 @@
 .site-shell[data-theme] .directory-workspace { padding: 28px var(--ac-gutter) 56px; }
 .site-shell[data-theme] .directory-list { gap: 22px; }
 .site-shell[data-theme] .directory-card h2 { font-size: clamp(26px,2.5vw,40px); }
-.site-shell[data-theme] .partners-page { width: min(100%,1800px); margin: auto; background-image: none; }
+.site-shell[data-theme][data-ycs-theme] .partners-page {
+  width: min(100%,1800px); margin: auto; background:var(--ac-bg); color:var(--ac-text);
+  --partner-text:var(--ac-text); --partner-muted:var(--ac-muted); --partner-accent:var(--ac-accent);
+  --partner-rule:var(--ac-rule); --partner-panel:var(--ac-surface); --partner-surface:var(--ac-bg);
+}
+.site-shell[data-theme][data-ycs-theme] .partner-initiative .eyebrow {color:#a7d9eb}
+.site-shell[data-theme][data-ycs-theme] .partner-initiative h3 {color:#edf5fb}
 .site-shell[data-theme] .partners-page .container { width: calc(100% - var(--ac-gutter) * 2); }
 .site-shell[data-theme] .partner-hero { background: var(--ac-bg); }
 .site-shell[data-theme] .partner-hero::before { inset: 16px var(--ac-gutter) 16px auto; width: 35%; background: var(--ycs-scene) center / cover; opacity: .55; }

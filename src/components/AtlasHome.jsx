@@ -55,8 +55,8 @@ function Partner({ partner, official = false }) {
   const logo = official ? partner.logoUrl : partner.homeLogoUrl || partner.logoUrl;
   return <Tag className={`atlas-home-partner atlas-home-partner--${partner.id}${official ? ' atlas-home-partner--official' : ''}`}
     {...(url ? { href: url, target: '_blank', rel: 'noopener noreferrer', 'aria-label': `${partner.name} — сайт партнёра (новая вкладка)` } : {})}>
-    {logo ? <span className="atlas-home-partner-logo"><img src={logo} alt={partner.name} loading="lazy" decoding="async" /></span> : <strong>{partner.name}</strong>}
-    <span>{official ? partner.name : partner.homeRole || partner.description}</span>
+    {logo ? <span className="atlas-home-partner-logo"><img src={logo} alt={official ? '' : partner.name} loading="lazy" decoding="async" /></span> : <strong>{partner.name}</strong>}
+    {(!official || logo) && <span>{official ? partner.name : partner.homeRole || partner.description}</span>}
   </Tag>;
 }
 

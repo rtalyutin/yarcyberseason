@@ -89,7 +89,7 @@ body:has(.partners-page) { min-width: 0; }
 .partner-metric dt { font-size: 12px; line-height: 1.6; color: var(--partner-muted); }
 .partner-metric dd { margin: 6px 0 0; font-size: 38px; font-weight: 750; line-height: 1.2; letter-spacing: -.04em; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
 .partner-metric dd.partner-metric-empty { font-size: 17px; font-weight: 500; letter-spacing: 0; color: var(--partner-muted); }
-.partner-metric small { display: block; margin-top: 6px; color: var(--partner-muted); font-size: 11px; line-height: 1.6; }
+.partner-metric small { display: block; margin-top: 6px; font-weight:400; letter-spacing:normal; color: var(--partner-muted); font-size: 11px; line-height: 1.6; }
 .partner-source-note { font-size: 14px; line-height: 1.7; color: var(--partner-muted); }
 .partner-source-date { font-size: 11px; line-height: 1.6; color: var(--partner-muted); margin: 20px 0 14px; }
 .partner-source-method { border-top: 1px solid var(--partner-rule); padding-top: 8px; }

@@ -44,7 +44,7 @@
 .mt-tournament [id]{scroll-margin-top:5rem}
 .mt-pdf-pending{display:inline-flex;align-items:center;gap:6px;color:#dedede;font:500 15px MTEvent,Arial,sans-serif}
 .mt-cover:before{background:linear-gradient(90deg,#0e0e0e 34%,rgba(14,14,14,.91) 42%,rgba(14,14,14,.64) 49%,transparent 66%)}
-.mt-actions{max-width:535px}
+.mt-actions{max-width:min(535px,37.5vw);row-gap:12px}
 .mt-jumps{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
 .mt-rules{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,5vw,85px)}
 .mt-rules p{margin-top:14px;max-width:65ch}
@@ -63,7 +63,7 @@
   .mt-mvp img{width:37%}.mt-info dl>div{grid-template-columns:105px minmax(0,1fr)}
 }
 @media(max-width:700px){
-  .mt-cover:before{background:linear-gradient(90deg,#0e0e0e 21%,rgba(14,14,14,.81) 54%,rgba(14,14,14,.56) 72%,transparent 96%),linear-gradient(transparent 46%,#0e0e0e 89%)}
+  .mt-cover:before{background:linear-gradient(90deg,#0e0e0e 21%,rgba(14,14,14,.82) min(68%,245px),transparent max(94%,296px)),linear-gradient(transparent 46%,#0e0e0e 89%)}
   .mt-cover h1{text-shadow:0 1px 5px #090909}
   .mt-rules{grid-template-columns:1fr}
   .mt-pdf-pending{font-size:14px}
@@ -73,5 +73,8 @@
   .mt-intro dl>div:last-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
   .mt-info .mt-register{font-size:15px}
   .mt-facts dd{font-size:clamp(14px,4.35vw,16px)}
+}
+@media(max-width:375px){
+  .mt-tournament .mt-cover h1{font-size:clamp(38px,12vw,45px)}
 }
 .site-shell[data-ycs-theme][data-event-cover="mir-tankov"] .legal-footer{margin-top:0}

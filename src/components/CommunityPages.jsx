@@ -1,3 +1,5 @@
+import { enabled } from '../api/ycs/transport.js';
+import {TeamHistory, MatchPlayers} from './Players.jsx';
 import { PreparationLink } from './PreparationLink.jsx';
 import { TeamLogo } from './TeamLogo.jsx';
 import { MatchMapLinks } from './MatchMapLinks.jsx';
@@ -118,7 +120,7 @@ export function TeamPage({ teamId, theme = 'cs2' }) {
   const team = community.getTeam(teamId);
   if (!team) return <UnknownPage kind="Команда" />;
   const multiple = team.disciplines.length > 1;
-  return <main className={`community-page team-profile${multiple ? ' team-profile--multiple' : ''}`} data-team-theme={theme}>
+  const fallback=<main className={`community-page team-profile${multiple ? ' team-profile--multiple' : ''}`} data-team-theme={theme}>
     <nav className="community-breadcrumb" aria-label="Путь к команде"><InternalLink href="/tournaments">Турниры</InternalLink><span>/ Команда</span></nav>
     <div className="tp-layout">
       <header className="tp-identity">
@@ -130,6 +132,7 @@ export function TeamPage({ teamId, theme = 'cs2' }) {
       {team.disciplines.map((discipline, i) => <DisciplineHistory key={`${team.id}/${discipline}`} sourceTeam={team} discipline={discipline} first={i === 0} multiple={multiple} />)}
     </div>
   </main>;
+  return enabled?<TeamHistory team={team} tools={<CalendarPanel team={team}/>} fallback={fallback}/>:fallback;
 }
 
 export function MatchPage({ tournamentSlug, matchId, theme = 'cs2' }) {
@@ -151,6 +154,7 @@ export function MatchPage({ tournamentSlug, matchId, theme = 'cs2' }) {
       <div className="community-series"><strong>{result.score ? result.score.join(' : ') : '— : —'}</strong><span>{result.score ? result.label : result.confirmed ? 'Смысл счёта уточняется' : 'Итог не подтверждён'}</span></div>
       <div><TeamLogo team={community.teams.get(match.team2Id)} /><TeamLink tournamentId={match.tournamentId} name={match.team2} /></div>
     </div>{consequence && <p className="community-consequence">{consequence}</p>}</section>
+    {enabled&&<MatchPlayers match={match}/>}
     {(match.resultIssue || match.scoreKind === 'unknown') && result.sourceScore && <p className="community-source-issue">Опубликованный счёт: {result.sourceScore.join(':')}. {match.resultIssue || 'Единицы счёта уточняются.'}</p>}
     <div className="community-columns">
       <div className="community-main-column">

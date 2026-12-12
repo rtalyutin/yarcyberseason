@@ -1,5 +1,7 @@
 import { enabled as catalogEnabled } from './api/ycs/transport.js';
+import { PublicReady } from './api/ycs/public.js';
 import { useCatalog } from './api/ycs/useCatalog.js';
+import { communityRoute } from './lib/community-routes.js';
 import { CalendarPage } from './components/CalendarPage.jsx';
 import { CatalogNotice, EmptyCatalog } from './components/CatalogNotice.jsx';
 import { useLceResults } from './lib/lce-results-client.js';
@@ -54,6 +56,7 @@ import {
 } from "./data/tournaments/index.js";
 
 const isHomePath = (path) => path === "/" || path === "/corporate";
+const CommunitySection=lazy(()=>import('./components/CommunitySection.jsx'));
 const CasterSchoolPage = lazy(() => import('./components/CasterSchoolPage.jsx'));
 
 function useLocationPath(initialPath) {
@@ -755,6 +758,8 @@ export function Prototype({ initialPath = "/" }) {
     if (catalogEnabled && !view.snapshot && (isHomePath(path)||/^\/(tournaments|broadcasts|teams|matches|results)(\/|$)/.test(path))) return <EmptyCatalog />;
     if (!currentTournament && (path==='/broadcasts'||path==='/tournaments/next')) return <TournamentDirectory />;
     if (isHomePath(path)) return <><AtlasHome theme={theme} /><Footer /></>;
+    const section=catalogEnabled&&communityRoute(path);
+    if(section)return <Suspense fallback={<main className="season-page" role="status">Загружаем раздел…</main>}><CommunitySection key={path} section={section} /></Suspense>;
     if (path === "/matches") return <CalendarPage />;
     if (path === "/tournaments") return <TournamentDirectory key="all-tournaments" />;
     if (path === "/results") return <TournamentDirectory key="archived-tournaments" archivedOnly />;
@@ -784,6 +789,6 @@ export function Prototype({ initialPath = "/" }) {
     {dotaResults.revision > 0 && dotaResults.availability === "unavailable" && (isHomePath(path) || path.includes("dota2-autumn-2026") ||
       currentTournament?.participants?.some((participant) => path === `/teams/${participant.teamId}`)) &&
       <p className="dota-results-notice" role="status">Результаты могут обновляться с задержкой.</p>}
-    {page}
+    <PublicReady.Provider value={view.status!=='loading'}>{page}</PublicReady.Provider>
   </PageFrame></NavigationContext.Provider>;
 }

@@ -63,7 +63,7 @@ export function createAppServer({ directory = path.join(root, "dist/client"), lo
         : await site.fetch(request, bindings);
       // Only known public route shapes may fall back to the neutral runtime shell.
       if(response.status===404 && ['GET','HEAD'].includes(request.method) &&
-         /^\/(?:tournaments\/[a-z0-9-]+(?:\/matches\/[a-z0-9-]+)?|(?:teams|players|stories)\/[a-z0-9-]+)\/?$/.test(url.pathname)) {
+         /^\/(?:tournaments\/[a-z0-9-]+(?:\/matches\/[a-z0-9-]+)?|(?:teams|players|stories|achievements)\/[a-z0-9-]+)\/?$/.test(url.pathname)) {
         const shell=await bindings.ASSETS.fetch(new Request(new URL('/ycs-shell.html',url),{method:request.method}));
         if(shell.status===200)response=shell;
       }

@@ -68,7 +68,12 @@ export function FilterSelect({ label, value, onChange, options, placeholder, dis
   return (
     <label>
       <span>{label}</span>
-      <select value={value} onChange={(event) => onChange(event.target.value)} disabled={disabled}>
+      <select
+        aria-label={label}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        disabled={disabled}
+      >
         <option value="">{placeholder}</option>
         {value && !options.some(([id]) => id === value) && <option value={value}>Недоступно</option>}
         {options.map(([id, text]) => (

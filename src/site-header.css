@@ -155,3 +155,11 @@
   .site-shell[data-theme] .ycs-header-brand :is(strong,span){display:none}
   .ycs-header-order{font-size:12px;padding:7px 10px}
 }
+
+.ycs-archive-menu {position:relative}
+.ycs-archive-menu summary {cursor:pointer;list-style:none;gap:4px}
+.ycs-archive-menu summary::-webkit-details-marker {display:none}
+.ycs-archive-menu[open] svg {transform:rotate(180deg)}
+.ycs-archive-menu>div {position:absolute;top:100%;left:-1rem;min-width:13rem;display:grid;padding:.4rem;background:var(--header-bg);border:1px solid var(--header-rule);box-shadow:0 .7rem 2rem #0002}
+.ycs-archive-menu a {color:var(--header-text);font-size:.92rem;font-weight:600;line-height:1.35;text-decoration:none;padding:.75rem;min-height:44px}
+.ycs-archive-menu a:is([aria-current],:hover,:focus-visible) {color:var(--header-accent);background:var(--header-hover)}

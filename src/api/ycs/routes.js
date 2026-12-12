@@ -45,6 +45,71 @@ export const routes = {
     "method": "POST",
     "schema": "PairResult"
   },
+  "identities": {
+    "path": "/api/orgs/ycs/v1/identities",
+    "method": "GET",
+    "schema": "IdentityQueue"
+  },
+  "identityAction": {
+    "path": "/api/orgs/ycs/v1/identities/actions",
+    "method": "POST",
+    "schema": "IdentityResult"
+  },
+  "players": {
+    "path": "/api/ycs/v1/players",
+    "method": "GET",
+    "schema": "Players"
+  },
+  "playerProfile": {
+    "path": "/api/ycs/v1/players/{id}",
+    "method": "GET",
+    "schema": "PlayerProfile"
+  },
+  "teamHistory": {
+    "path": "/api/ycs/v1/teams/{id}",
+    "method": "GET",
+    "schema": "TeamHistory"
+  },
+  "rankings": {
+    "path": "/api/ycs/v1/rankings",
+    "method": "GET",
+    "schema": "Rankings"
+  },
+  "rankingReview": {
+    "path": "/api/orgs/ycs/v1/rankings",
+    "method": "GET",
+    "schema": "RankingReview"
+  },
+  "rankingSnapshot": {
+    "path": "/api/orgs/ycs/v1/rankings/{id}",
+    "method": "GET",
+    "schema": "RankingSnapshot"
+  },
+  "rankingAction": {
+    "path": "/api/orgs/ycs/v1/rankings/actions",
+    "method": "POST",
+    "schema": "RankingResult"
+  },
+  "achievements": {
+    "path": "/api/ycs/v1/achievements",
+    "method": "GET",
+    "schema": "Achievements"
+  },
+  "achievement": {
+    "path": "/api/ycs/v1/achievements/{id}",
+    "method": "GET",
+    "schema": "Achievement"
+  },
+  "achievementDesk": {
+    "path": "/api/orgs/ycs/v1/achievements",
+    "method": "GET",
+    "schema": "AwardReview"
+  },
+  "awardAction": {
+    "path": "/api/orgs/ycs/v1/achievements/actions",
+    "method": "POST",
+    "schema": "AwardResult"
+  },
   "quote": {
     "path": "/api/ycs/v1/quote",
     "method": "POST",

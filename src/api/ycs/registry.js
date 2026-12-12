@@ -14,5 +14,11 @@ export function withParticipants(registry, events) {
         });
       else if (!team.logo && p.logo) team.logo = p.logo;
     }
-  return { ...registry, teams: [...identities.values()] };
+  const known = new Map(registry.bindings.map((row) => [row.tournamentId + '/' + row.sourceName, row]));
+  for (const event of events)
+    for (const p of event.participants || []) {
+      const row = { tournamentId: event.id, sourceName: p.displayName, teamId: p.teamId };
+      known.set(row.tournamentId + '/' + row.sourceName, row);
+    }
+  return { ...registry, bindings: [...known.values()], teams: [...identities.values()] };
 }

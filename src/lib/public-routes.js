@@ -1,3 +1,5 @@
+import { enabled } from '../api/ycs/transport.js';
+import { sections } from './community-routes.js';
 import { preparationPath } from './preparation.js';
 import { casterSchoolPath } from './caster-school.js';
 import { community } from '../data/community.js';
@@ -14,6 +16,7 @@ export function listPublicRoutes() {
     route('/corporate'),
     route('/tournaments'),
     route('/matches'),
+    ...(enabled?sections.map(s=>route(s.path)):[]),
     route('/results'),
     route('/broadcasts'),
     route(casterSchoolPath),

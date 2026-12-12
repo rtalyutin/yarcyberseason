@@ -295,6 +295,141 @@ async function testOrder() {
     'BIZ confirmed: 4 benchmark scenarios, 5 and 24 custom, direct contact preview, clipboard denied, long text and return with the same theme.',
   );
 }
+async function testCareer() {
+  const id = 'dota2-autumn-2026',
+    teamId = id + '-team-leto',
+    match = 'dota-autumn-swiss-r1-02';
+  const nickname = 'ИскательПобедИзЯрославля'.repeat(4);
+  const internal = 'private-test-reference';
+  const label = (name) => org.locator('.desk').getByLabel(name, { exact: true });
+  await org.setViewportSize({ width: 1440, height: 940 });
+  await login();
+  await button(org, 'Игроки и команды').click();
+  await button(org, 'Добавить запись').click();
+  await label('Турнир').selectOption(id);
+  await label('Спортивный источник').selectOption('test-report');
+  await label('Ключ записи у источника').fill(internal);
+  await label('Ник в протоколе').fill('Искатель');
+  await label('Роль на турнире').fill('Поддержка');
+  await label('Команда в источнике').selectOption(teamId);
+  await button(org, 'В очередь на проверку').click();
+  await label('Вид доказательства').selectOption('match');
+  await label('Личность подтверждена').check();
+  await label('Факт участия проверен').check();
+  await org.getByLabel(new RegExp(match)).check();
+  await label('Разрешён показ этого выступления').check();
+  await screenshot(org, 'people-review');
+  await button(org, 'Сохранить проверку').click();
+  await label('Публичный ник').fill(nickname);
+  await label('Есть разрешение на публикацию профиля').check();
+  await button(org, 'Опубликовать профиль').click();
+  const profile = await org.getByText('Проверить публичный профиль', { exact: true }).getAttribute('href');
+  await guest.goto(origin + '/players');
+  await guest.getByRole('link', { name: new RegExp(nickname) }).click();
+  await guest.getByRole('heading', { name: nickname, exact: true }).waitFor();
+  assert.equal(new URL(guest.url()).pathname, profile);
+  assert.ok(!(await guest.content()).includes(internal));
+  await guest.getByLabel('Сезон', { exact: true }).selectOption('autumn-2026');
+  await guest.locator('.career-badge').first().waitFor();
+  assert.ok(guest.url().includes('season=autumn-2026'));
+  await screenshot(guest, 'public-profile');
+  await guest.setViewportSize({ width: 360, height: 800 });
+  await screenshot(guest, 'public-profile-small');
+  await guest.locator('.career-badge').first().click();
+  await button(guest, 'Скачать PNG').waitFor();
+  const awardUrl = guest.url();
+  await screenshot(guest, 'public-award-small');
+  await guest.route('**/assets/fonts/DejaVuSans-Bold.ttf', (r) => r.abort());
+  await guest.route('**/assets/ycs-logo.jpg', (r) => r.abort());
+  await guest.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', { value: undefined, configurable: true }),
+  );
+  await button(guest, 'Текст для Telegram и VK').click();
+  const text = await guest.getByLabel('Для копирования').inputValue();
+  assert.ok(text.includes(awardUrl) && text.includes(nickname) && !text.includes(internal));
+  const pending = guest.waitForEvent('download');
+  await button(guest, 'Скачать PNG').click();
+  const file = await pending;
+  await file.saveAs(join(output, 'certificate.png'));
+  const dimensions = await guest
+    .evaluate(async (url) => {
+      const img = new Image();
+      img.src = url;
+      await img.decode();
+      return [img.width, img.height];
+    }, file.url())
+    .catch(() => null);
+  if (dimensions) assert.equal(dimensions[0], 1200);
+  await guest.unroute('**/assets/fonts/DejaVuSans-Bold.ttf');
+  await guest.unroute('**/assets/ycs-logo.jpg');
+  await guest.goto(origin + '/teams/' + teamId);
+  await guest.locator('.career-members a').first().waitFor();
+  await screenshot(guest, 'team-season-small');
+  await guest.goto(origin + '/tournaments/' + id + '/matches/' + match);
+  await guest.locator('.match-people a').first().waitFor();
+  await screenshot(guest, 'match-people-small');
+  await button(org, 'Рейтинг').click();
+  await label('Дисциплина').selectOption('dota2');
+  await button(org, 'Подготовить снимок').click();
+  await label('Проверены изменения, правила и причины исключений').check();
+  await screenshot(org, 'ranking-preview');
+  await button(org, 'Опубликовать снимок').click();
+  await org.getByText('Текущая версия уже опубликована.').waitFor();
+  await guest.goto(origin + '/rankings?type=player&discipline=dota2');
+  await guest.locator('.rank-person').filter({ hasText: nickname }).waitFor();
+  await guest.getByText('История начислений', { exact: true }).first().click();
+  await guest.locator('.rank-history a').first().waitFor();
+  assert.ok((await guest.locator('.rank-points').first().innerText()).includes('20'));
+  await screenshot(guest, 'ranking-players-small');
+  await guest.setViewportSize({ width: 1440, height: 940 });
+  await button(guest, 'Команды').click();
+  await guest.locator('.rank-points').filter({ hasText: 'Elo' }).first().waitFor();
+  await screenshot(guest, 'ranking-teams');
+  await button(org, 'Достижения').click();
+  await button(org, 'Добавить награду').click();
+  await label('Вид награды').selectOption('mvp');
+  await label('Турнир').selectOption(id);
+  await label('Игрок').selectOption(profile.split('/').pop());
+  await label('Основание').selectOption(match);
+  await label('Дата награды').fill('2026-10-25');
+  await label('Условие и результат').fill('По протоколу серии');
+  await label('Опубликованное основание').fill('https://example.org/results');
+  await label('Проверены первоисточник, результат и право публикации').check();
+  await button(org, 'Опубликовать достижение').click();
+  await org.getByText('Достижение опубликовано.').waitFor();
+  await guest.goto(origin + '/achievements?kind=mvp');
+  await guest.locator('.career-badge').filter({ hasText: nickname }).waitFor();
+  await screenshot(guest, 'award-mvp');
+  await button(org, 'Снять достижение').click();
+  await org.getByText(/Достижение снято/).waitFor();
+  await guest.reload();
+  await guest.getByText('Достижений пока нет').waitFor();
+  await guest.goto(awardUrl);
+  await button(guest, 'Скачать PNG').waitFor();
+  await button(org, 'Игроки и команды').click();
+  await button(org, 'Профили').click();
+  await label('Снять профиль и его выступления с показа').check();
+  await button(org, 'Снять с публикации').click();
+  await org.getByText(/Показ прекращён. Возврат/).waitFor();
+  await button(guest, 'Скачать PNG').click();
+  await guest.getByText('Достижение недоступно').waitFor();
+  for (const path of [
+    profile,
+    '/rankings?type=player&discipline=dota2',
+    '/players',
+    '/teams/' + teamId,
+    '/tournaments/' + id + '/matches/' + match,
+  ]) {
+    await guest.goto(origin + path, { waitUntil: 'networkidle' });
+    const html = await guest.content();
+    assert.ok(!html.includes(nickname) && !html.includes(internal) && !html.includes(profile), path);
+  }
+  await logout();
+  assert.ok(!(await org.content()).includes(internal));
+  console.log(
+    'ID PRO RATE ACH • confirmed player, historical team and match, rating, PNG fallback, MVP, revalidation after revoke',
+  );
+}
 try {
   await context.route('**/*', async (route) => {
     const req = route.request(),
@@ -329,6 +464,7 @@ try {
   }
   if (enabled('lfg')) await testRequests();
   if (enabled('biz')) await testOrder();
+  if (enabled('career')) await testCareer();
   assert.deepEqual(errors, []);
 } catch (error) {
   console.log('Runtime errors', errors, ids.length, error.message.slice(0, 800));

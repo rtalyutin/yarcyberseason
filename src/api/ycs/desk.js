@@ -2,6 +2,18 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { client, requestId, failure } from './transport.js';
 
 const messages = {
+  identity_conflict: 'Проверьте основную запись и действующие связи.',
+  duplicate_appearance: 'Выступления в этом турнире уже пересекаются. Сверьте обе истории.',
+  overlapping_teams: 'Обе команды играли в одном событии. Объединение недоступно.',
+  invalid_evidence: 'Не подтверждён источник. Проверьте ссылку, участника и результат матча.',
+  identity_required: 'Подтвердите личность перед назначением выступления.',
+  appearance_not_verified: 'Нужен подтверждённый факт игры. Проверьте матчи и тип источника.',
+  no_eligible_appearance: 'У игрока нет проверенного и разрешённого к показу выступления.',
+  unverified_team: 'Выберите подтверждённую команду турнира.',
+  ranking_rules_unavailable: 'Для этой дисциплины ещё нет утверждённых правил CFG-ELO.',
+  metric_not_allowed: 'Показатель не разрешён в CFG-ID.',
+  photo_not_approved: 'Нет подтверждения прав на фотографию.',
+  source_not_allowed: 'Этот источник не утверждён в CFG-ID.',
   revision_conflict: 'Данные изменились в другой вкладке. Сверьте версии перед продолжением.',
   related_changed: 'Изменились связанные обращения. Обновите список для сверки.',
   source_changed: 'Изменился источник. Загрузите актуальную версию.',

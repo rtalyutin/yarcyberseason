@@ -11,6 +11,9 @@ import '../organizer.css';
 import { client, enabled as migrated } from '../api/ycs/transport.js';
 import { readOrganizer } from '../api/ycs/client.js';
 const deskSections={
+  identities:{label:'Игроки и команды',Component:lazy(()=>import('./OrganizerPeople.jsx'))},
+  rankings:{label:'Рейтинг',Component:lazy(()=>import('./OrganizerRanking.jsx'))},
+  achievements:{label:'Достижения',Component:lazy(()=>import('./OrganizerAwards.jsx'))},
   requests:{label:'Подбор',Component:lazy(()=>import('./OrganizerRequests.jsx'))},
 };
 const errors = {

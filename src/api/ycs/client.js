@@ -99,6 +99,8 @@ export function readOrganizer(options, api = client, migrated = enabled) {
         discipline: e.discipline,
         empty: e.matchCount === 0,
         reason: e.capabilities.reason,
+        lfg: e.capabilities.lfg,
+        registrationUrl: e.registration.url,
         slug: e.slug,
       })),
     };

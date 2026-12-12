@@ -3,6 +3,7 @@ import { projectContent, tankPartners } from '../data/project-content.js';
 import { groupExample } from '../lib/tanks-format.js';
 import { FileText } from '@phosphor-icons/react';
 import { InternalLink } from './CommunityLinks.jsx';
+import { LfgLink } from './SeasonHome.jsx';
 import './mir-tankov-tournament.css';
 
 const assets = '/assets/mir-tankov-3x3';
@@ -80,7 +81,7 @@ export function MirTankovTournament({ tournament, regulation, sections, view, ch
       <div className="mt-cover-copy">
         <div className="mt-brand"><img src={assets + '/game.png'} alt="Мир танков" width="1164" height="243" /><span>{tournament.statusLabel}</span></div>
         <h1>Командный<br />турнир <em>3×3</em></h1>
-        <div className="mt-actions"><Registration tournament={tournament} />{regulation.url
+        <div className="mt-actions"><Registration tournament={tournament} /><LfgLink t={tournament} className="mt-contact"/>{regulation.url
           ? <a href={regulation.url} target="_blank" rel="noopener noreferrer"><FileText aria-hidden="true" />{regulation.label}</a>
           : <span className="mt-pdf-pending"><FileText aria-hidden="true" />{regulation.label} готовится</span>}</div>
       </div>

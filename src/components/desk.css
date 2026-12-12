@@ -1,0 +1,266 @@
+.orgs-page nav.orgs-sections {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+.orgs-page nav.orgs-sections button {
+  white-space: normal;
+  min-height: 44px;
+}
+.desk {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  --desk-line: #425675;
+  --desk-panel: #101b2c;
+  --desk-field: #09121f;
+  --desk-ink: #f2f6ff;
+  --desk-sub: #bfcce0;
+  --desk-accent: #a8caff;
+  color: var(--desk-ink);
+}
+.orgs-page .desk h2,
+.orgs-page .desk h3,
+.orgs-page .desk p {
+  margin: 0 0 0.7rem;
+  line-height: 1.42;
+  letter-spacing: normal;
+  color: inherit;
+}
+.orgs-page .desk h2 {
+  font-size: clamp(1.25rem, 2.4vw, 1.56rem);
+}
+.orgs-page .desk h3 {
+  font-size: 1.05rem;
+}
+.desk :is(.orgs-title, .desk-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
+  align-items: center;
+}
+.desk .orgs-title > div:first-child {
+  max-width: 76ch;
+}
+.orgs-page .desk button {
+  height: auto;
+  white-space: normal;
+  min-height: 42px;
+  padding: 0.55rem 0.85rem;
+  color: var(--desk-ink);
+  background: #1b2c43;
+  border: 1px solid var(--desk-line);
+  font-weight: 600;
+  line-height: 1.32;
+  text-align: center;
+  max-width: 100%;
+}
+.orgs-page .desk button:is(.orgs-primary, [aria-pressed='true'], [aria-current='true']) {
+  background: #2157cb;
+  border-color: #719dff;
+  color: white;
+}
+.orgs-page .desk button:hover:not(:disabled) {
+  background: #2f4973;
+}
+.orgs-page .desk button:disabled {
+  opacity: 0.63;
+  cursor: default;
+}
+.orgs-page .desk button.danger {
+  border-color: #d28f87;
+  color: #ffcac2;
+}
+.orgs-page .desk :is(button, input, textarea, select, summary, a):focus-visible {
+  outline: 3px solid #a3c4ff;
+  outline-offset: 3px;
+}
+.orgs-page .desk a {
+  color: var(--desk-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.desk small,
+.desk .desk-sub {
+  font-size: 0.875rem;
+  line-height: 1.46;
+  color: var(--desk-sub);
+}
+.orgs-page .desk .orgs-error {
+  color: #ffb6ac;
+  padding: 1rem;
+  border: 1px solid currentColor;
+}
+.desk-status:not(:empty) {
+  padding: 0.55rem 0 1rem;
+  color: #c2d6ff;
+}
+.desk-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 6fr);
+  gap: 1.2rem;
+  align-items: start;
+}
+.desk-card {
+  background: var(--desk-panel);
+  border: 1px solid var(--desk-line);
+  padding: clamp(0.85rem, 2vw, 1.4rem);
+  min-width: 0;
+}
+.desk-card + .desk-card,
+.desk-space {
+  margin-top: 1rem;
+}
+.desk-tools,
+.desk-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.15rem;
+  align-items: end;
+}
+.desk-full {
+  grid-column: 1/-1;
+}
+.desk label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 600;
+  color: var(--desk-sub);
+  min-width: 0;
+  line-height: 1.45;
+}
+.orgs-page .desk :is(input:not([type='checkbox']), textarea, select) {
+  min-height: 44px;
+  min-width: 0;
+  width: 100%;
+  font: 400 1rem/1.36 inherit;
+  font-family: inherit;
+  font-size: 1rem;
+  padding: 0.54rem 0.64rem;
+  background: var(--desk-field);
+  border: 1px solid var(--desk-line);
+  color: var(--desk-ink);
+  text-overflow: ellipsis;
+}
+.orgs-page .desk textarea {
+  resize: vertical;
+  min-height: 6rem;
+  line-height: 1.5;
+}
+.orgs-page .desk input[type='checkbox'] {
+  width: 1.32rem;
+  height: 1.32rem;
+  flex: none;
+  margin: 0;
+}
+.desk label.desk-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.7rem;
+  margin: 1rem 0;
+}
+.desk :is(fieldset, form) {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+}
+.desk-list {
+  display: grid;
+  gap: 0.5rem;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  max-height: min(67vh, 60rem);
+  overflow: auto;
+}
+.orgs-page .desk-list button {
+  display: grid;
+  width: 100%;
+  gap: 0.28rem;
+  text-align: left;
+  background: var(--desk-panel);
+  padding: 0.9rem;
+  overflow-wrap: anywhere;
+  font-weight: 400;
+}
+.orgs-page .desk-list button[aria-current='true'] {
+  background: #143667;
+  border-color: #a6c5ff;
+}
+.desk-list small {
+  display: block;
+}
+.desk dl {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 0.5rem 0.85rem;
+  margin: 0.5rem 0 1.15rem;
+}
+.desk dt {
+  color: var(--desk-sub);
+}
+.desk dd {
+  margin: 0;
+}
+.desk details {
+  border-top: 1px solid var(--desk-line);
+  margin-top: 1rem;
+  padding-top: 1rem;
+}
+.desk summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--desk-accent);
+  margin-bottom: 0.8rem;
+}
+.desk hr {
+  border: 0;
+  border-top: 1px solid var(--desk-line);
+  margin: 1rem 0;
+}
+.desk .desk-row {
+  border-top: 1px solid var(--desk-line);
+  padding: 0.9rem 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.desk .desk-row:last-child {
+  padding-bottom: 0;
+}
+.desk .desk-row p {
+  margin: 0;
+}
+.desk pre {
+  overflow: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 850px) {
+  .desk-grid {
+    grid-template-columns: 1fr;
+  }
+  .desk-list {
+    max-height: 47vh;
+  }
+  .desk .orgs-title {
+    padding: 1.5rem 0 0.75rem;
+    align-items: flex-start;
+  }
+}
+@media (max-width: 440px) {
+  .desk :is(.desk-actions) button {
+    width: 100%;
+  }
+  .desk-tools,
+  .desk-form {
+    grid-template-columns: 1fr;
+  }
+  .desk dl {
+    grid-template-columns: 1fr;
+    gap: 0.32rem;
+  }
+  .desk dd {
+    margin-bottom: 0.55rem;
+  }
+}

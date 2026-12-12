@@ -1,0 +1,193 @@
+html:has(.team-request) {
+  scroll-behavior: auto;
+}
+.team-request,
+.orgs-request {
+  --req-bg: var(--ycs-surface);
+  --req-fg: var(--ycs-text);
+  --req-line: var(--ycs-line);
+  --req-field: var(--ycs-bg);
+  --req-accent: var(--ycs-accent);
+  --req-focus: var(--ycs-focus);
+  --req-warn: #ffb6ac;
+}
+[data-theme='corporate'] .team-request {
+  --req-warn: #a12815;
+}
+.orgs-request {
+  --req-fg: #edf1f8;
+  --req-bg: #101a29;
+  --req-field: #080e19;
+  --req-line: #43536d;
+  --req-accent: #a5c1ff;
+  --req-focus: #aac5ff;
+}
+.team-request {
+  background: var(--req-bg);
+  color: var(--req-fg);
+  font: 400 1rem/1.53 var(--ycs-font-body);
+  padding: clamp(16px, 3vw, 34px);
+  border: 1px solid var(--req-line);
+  border-top: 3px solid var(--req-accent);
+  margin: 2rem 0 1rem;
+  scroll-margin: 100px;
+  overflow-wrap: anywhere;
+  position: relative;
+  text-align: left;
+}
+.team-request .req-intro h2 {
+  color: inherit;
+  font: 700 clamp(1.7rem, 3vw, 2.4rem)/1.13 var(--ycs-font-heading);
+  letter-spacing: -0.02em;
+  margin: 0.55rem 0 1rem;
+}
+.team-request :is(.req-intro, form) p,
+.team-request > p {
+  font: inherit;
+  font-size: 0.96rem;
+  color: inherit;
+  line-height: 1.55;
+  max-width: 76ch;
+  margin: 0.52rem 0;
+}
+.team-request :is(a, input, select, button):focus-visible,
+.orgs-request :is(a, input, select, button):focus-visible {
+  outline: 3px solid var(--req-focus);
+  outline-offset: 3px;
+}
+.team-request .req-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--req-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+.team-request .req-intro a,
+.team-request .season-actions a:not(.season-button) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  color: var(--req-accent);
+}
+.team-request .season-actions {
+  margin-top: 1.4rem;
+}
+.team-request .season-actions:empty {
+  display: none;
+}
+.team-request form {
+  margin-top: 1.4rem;
+  border-top: 1px solid var(--req-line);
+  padding: 1rem 0 0;
+}
+.team-request fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.team-request legend {
+  font-weight: 700;
+  padding: 0.7rem 0;
+}
+.req-fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 1.15rem 1rem;
+  margin: 0.5rem 0 1.5rem;
+}
+.req-fields > .req-field {
+  min-width: 0;
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  align-content: start;
+  gap: 0.4rem;
+}
+.req-fields .req-field label {
+  font-size: 0.93rem;
+  font-weight: 650;
+  color: var(--req-fg);
+}
+.req-fields .req-field :is(input, select) {
+  background: var(--req-field);
+  color: var(--req-fg);
+  font: inherit;
+  padding: 0.65rem 0.72rem;
+  box-sizing: border-box;
+  width: 100%;
+  height: auto;
+  min-width: 0;
+  min-height: 45px;
+  border: 1px solid var(--req-line);
+  scroll-margin-top: 100px;
+}
+.req-field input::placeholder {
+  color: var(--ycs-muted);
+  opacity: 1;
+}
+.req-confirm {
+  margin: 1rem 0;
+}
+.req-confirm label {
+  display: flex;
+  gap: 0.64rem;
+  align-items: flex-start;
+  font-size: 0.95rem;
+}
+.req-confirm input {
+  flex: none;
+  width: 1.3rem;
+  height: 1.3rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--ycs-action);
+  scroll-margin-top: 100px;
+}
+:is(.team-request, .orgs-request) .req-error {
+  color: var(--req-warn);
+  font-size: 0.92rem;
+}
+.req-error button {
+  appearance: none;
+  color: inherit;
+  border: 0;
+  background: none;
+  text-decoration: underline;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  padding: 0.16rem 0;
+}
+.req-error[role='alert'] {
+  padding: 0.85rem 1rem;
+  border: 1px solid currentColor;
+  margin: 0.9rem 0;
+  scroll-margin-top: 110px;
+}
+.req-error ul {
+  padding-left: 1rem;
+  margin: 0.5rem 0;
+}
+.req-receipt {
+  color: var(--req-accent);
+  font-size: 1.05rem;
+  margin-bottom: 1.25rem;
+}
+.req-receipt strong {
+  display: block;
+  letter-spacing: 0.04em;
+  user-select: all;
+  overflow-wrap: anywhere;
+}
+.req-receipt svg {
+  vertical-align: middle;
+}
+@media (max-width: 540px) {
+  .team-request .season-actions > * {
+    width: 100%;
+  }
+  .team-request .season-button {
+    width: 100%;
+  }
+}

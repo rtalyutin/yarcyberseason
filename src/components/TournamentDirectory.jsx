@@ -5,6 +5,8 @@ import { getChampionLabels, getTournamentModel, isArchive, participantCount } fr
 import { filterTournamentDirectory } from '../lib/site-navigation.js';
 import { InternalLink } from './CommunityLinks.jsx';
 
+import { LfgLink } from './SeasonHome.jsx';
+import { registrationLink } from '../lib/home-season.js';
 const emptyFilter = { query: '', discipline: 'all', status: 'all' };
 
 export function TournamentDirectory({ archivedOnly = false }) {
@@ -52,7 +54,8 @@ export function TournamentDirectory({ archivedOnly = false }) {
           <div className="directory-identity"><img src={tournament.disciplineLogo || (tournament.discipline === 'Dota 2' ? '/assets/games/dota2.svg' : '/assets/games/counterstrike.svg')} alt="" /><span>{tournament.discipline}</span><span className="directory-status">{tournament.statusLabel || (isArchive(tournament) ? 'Архив' : 'Данные турнира')}</span></div>
           <div className="directory-card-content"><div><h2><InternalLink href={root}>{tournament.title}<ArrowRight aria-hidden="true" /></InternalLink></h2><p className="directory-season">{tournament.season}</p><p>{tournament.dates?.display || 'Даты уточняются'}</p><div className="directory-facts">{tournament.participants && <span>{participantCount(tournament) ? participantCount(tournament) + ' команд' : 'Составы появятся после подтверждения'}</span>}<span>{model.matches.length ? `Матчей: ${model.matches.length}` : 'Расписание ещё не опубликовано'}</span></div></div>
           <div className="directory-outcome">{getChampionLabels(tournament).map((label) => <p key={label}>{label}</p>)}<InternalLink className={archivedOnly ? 'result-card' : 'directory-open'} href={root}>Открыть турнир <ArrowRight aria-hidden="true" /></InternalLink></div></div>
-          <nav className="directory-shortcuts" aria-label={`Разделы ${tournament.title} ${tournament.season || tournament.dates?.display || ''}`}><InternalLink href={`${root}?section=matches&phase=all`}>Матчи</InternalLink>{tournament.participants && <InternalLink href={`${root}?section=participants`}>Команды</InternalLink>}{model.sections.some((section) => section.id === 'results') && <InternalLink href={`${root}?section=results`}>Итоги</InternalLink>}{tournament.discipline === 'Dota 2' && <InternalLink href={`${root}?section=mvp`}>MVP</InternalLink>}</nav>
+          <nav className="directory-shortcuts" aria-label={`Разделы ${tournament.title} ${tournament.season || tournament.dates?.display || ''}`}>{!archivedOnly&&registrationLink(tournament)&&<a href={registrationLink(tournament)} target="_blank" rel="noopener noreferrer">Зарегистрировать команду</a>}
+            <LfgLink t={tournament}/><InternalLink href={`${root}?section=matches&phase=all`}>Матчи</InternalLink>{tournament.participants && <InternalLink href={`${root}?section=participants`}>Команды</InternalLink>}{model.sections.some((section) => section.id === 'results') && <InternalLink href={`${root}?section=results`}>Итоги</InternalLink>}{tournament.discipline === 'Dota 2' && <InternalLink href={`${root}?section=mvp`}>MVP</InternalLink>}</nav>
         </article>;
       })}</div>
       {!listed.length && <div className="directory-empty"><h2>{filters.status === 'active' && !filters.query ? 'Новых турниров пока не объявлено' : 'Турниры не найдены'}</h2><p>В каталоге остаются завершённые сезоны с результатами и командами.</p><button type="button" onClick={() => update(emptyFilter)}>Сбросить фильтры</button></div>}

@@ -75,6 +75,8 @@ export async function verifyContract(source) {
       const response = route.responses[200].content['application/json'];
       const schema = response.schema.$ref.split('/').pop();
       if (response.example) validate(schema, response.example);
+      const input=route.requestBody?.content?.['application/json'];
+      if(input?.example)validate(input.schema.$ref.split('/').pop(),input.example);
       if (
         Boolean(route.security.length) !== path.startsWith('/api/orgs/') ||
         Object.hasOwn(routes, route.operationId)

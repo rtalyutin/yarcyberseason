@@ -1,6 +1,6 @@
 import OrganizerLce from './OrganizerLce.jsx';
 import { UtilityThemeSwitcher } from "./ThemedUtilityShell.jsx";
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { filterOrganizerRows, organizerDate, organizerTimeNote } from '../lib/organizer-table.js';
 import { matchStates } from '../lib/community.js';
 import { defaultColumnOrder, moveOrganizerColumn, organizerColumns, toggleOrganizerColumn } from '../lib/organizer-columns.js';
@@ -10,6 +10,9 @@ import '../organizer.css';
 
 import { client, enabled as migrated } from '../api/ycs/transport.js';
 import { readOrganizer } from '../api/ycs/client.js';
+const deskSections={
+  requests:{label:'Подбор',Component:lazy(()=>import('./OrganizerRequests.jsx'))},
+};
 const errors = {
   invalid_credentials: 'Неверный логин или пароль.', unauthorized: 'Сессия закончилась. Войдите снова.',
   too_many_attempts: 'Слишком много попыток. Повторите вход через минуту.',
@@ -171,6 +174,7 @@ export default function OrganizerPage() {
     setDropTarget({ id, placement: event.clientX < bounds.left + bounds.width / 2 ? 'before' : 'after' });
   }
 
+  const Tools=deskSections[section]?.Component;
   return <main className="orgs-page">
     <header className="orgs-header">
       <a href="/" className="orgs-brand"><img src="/assets/ycs-logo.jpg" width="44" height="44" alt="ЯрКиберСезон" /><span>ЯРКИБЕРСЕЗОН<small>ДЛЯ ОРГАНИЗАТОРОВ</small></span></a>
@@ -191,7 +195,12 @@ export default function OrganizerPage() {
         <button type="button" aria-current={section === 'captains' ? 'page' : undefined} onClick={() => setSection('captains')}>Капитаны</button>
         <button type="button" aria-current={section === 'lce' ? 'page' : undefined} onClick={() => setSection('lce')}>CS2 · Лига цифровой экономики</button>
         <button type="button" aria-current={section === 'media' ? 'page' : undefined} onClick={() => setSection('media')}>Клипы и записи</button>
+        {migrated&&Object.entries(deskSections).map(([id,item])=>features?.available.includes(id)&&
+          <button key={id} type="button" aria-current={section===id?'page':undefined} onClick={()=>setSection(id)}>{item.label}</button>)}
       </nav>
+      {Tools&&features?.available.includes(section)&&<Suspense fallback={<p role="status">Загружаем раздел…</p>}>
+        {data?<Tools key={section} token={token} onExpire={expire} events={data.tournaments} selected={filters.tournament} features={features}/>:<p role="status">{error||'Получаем данные турниров…'}</p>}
+      </Suspense>}
       {section === 'lce' && <OrganizerLce key={token} token={token} api={api} onSessionExpired={expire} />}
       <div hidden={section !== 'captains'}><OrganizerCaptains key={token} token={token} api={api} onSessionExpired={expire} /></div>
       {section === 'media' && <OrganizerMedia key={token} token={token} api={api} onSessionExpired={expire} />}

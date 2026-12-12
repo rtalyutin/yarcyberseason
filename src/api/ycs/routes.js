@@ -25,6 +25,26 @@ export const routes = {
     "method": "GET",
     "schema": "OrganizerTable"
   },
+  "applyForTeam": {
+    "path": "/api/ycs/v1/requests",
+    "method": "POST",
+    "schema": "RequestReceipt"
+  },
+  "requestQueue": {
+    "path": "/api/orgs/ycs/v1/requests",
+    "method": "GET",
+    "schema": "RequestQueue"
+  },
+  "requestDetail": {
+    "path": "/api/orgs/ycs/v1/requests/{id}",
+    "method": "GET",
+    "schema": "RequestDetail"
+  },
+  "requestAction": {
+    "path": "/api/orgs/ycs/v1/requests/{id}/actions",
+    "method": "POST",
+    "schema": "PairResult"
+  },
   "capabilities": {
     "path": "/api/orgs/ycs/v1/capabilities",
     "method": "GET",

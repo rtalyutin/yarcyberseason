@@ -91,6 +91,7 @@ function StoryEditor({ item, selected, queue, props, save, desk, blocked }) {
   const tournamentId = primary?.tournamentId;
   const stale = form.facts.filter((ref) => !all.some((x) => x.id === ref.id && x.revision === ref.revision));
   const players = usePublicResource('players', { list: true, query: { tournamentId } }, !!tournamentId);
+  const media = usePublicResource('mediaLibrary', { list: true, query: { tournamentId } }, !!tournamentId);
   const people = linkedPeople(facts, players.data?.items || []);
   const fixtures = sourceMatches(facts);
   const entries = Object.fromEntries(
@@ -284,6 +285,20 @@ function StoryEditor({ item, selected, queue, props, save, desk, blocked }) {
                 required={requiredPlayers}
                 onChange={(playerIds) => patch({ playerIds })}
               />
+              <LinkChoices
+                label="Записи и моменты"
+                options={optionsOf(
+                  (media.data?.items || []).filter((v) => fixtures.some((m) => m.matchId === v.matchId)),
+                )}
+                selected={form.mediaIds}
+                required={facts.flatMap((f) => f.mediaIds)}
+                onChange={(mediaIds) => patch({ mediaIds })}
+              />
+              {form.mediaIds.some((id) => !media.data?.items?.some((v) => v.id === id)) && !media.loading && (
+                <p role="alert">
+                  Запись снята или недоступна. Сверьте основание и замените ссылку перед выпуском.
+                </p>
+              )}
             </details>
             <div className="desk-actions">
               <button className="orgs-primary" disabled={!facts.length || !!stale.length || !edited}>

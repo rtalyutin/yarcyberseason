@@ -11,6 +11,7 @@ import '../organizer.css';
 import { client, enabled as migrated } from '../api/ycs/transport.js';
 import { readOrganizer } from '../api/ycs/client.js';
 const deskSections={
+  library:{label:'Видеотека',capability:'media',Component:lazy(()=>import('./OrganizerLibrary.jsx'))},
   stories:{label:'Редакция',Component:lazy(()=>import('./OrganizerStories.jsx'))},
   identities:{label:'Игроки и команды',Component:lazy(()=>import('./OrganizerPeople.jsx'))},
   rankings:{label:'Рейтинг',Component:lazy(()=>import('./OrganizerRanking.jsx'))},
@@ -199,10 +200,10 @@ export default function OrganizerPage() {
         <button type="button" aria-current={section === 'captains' ? 'page' : undefined} onClick={() => setSection('captains')}>Капитаны</button>
         <button type="button" aria-current={section === 'lce' ? 'page' : undefined} onClick={() => setSection('lce')}>CS2 · Лига цифровой экономики</button>
         <button type="button" aria-current={section === 'media' ? 'page' : undefined} onClick={() => setSection('media')}>Клипы и записи</button>
-        {migrated&&Object.entries(deskSections).map(([id,item])=>features?.available.includes(id)&&
+        {migrated&&Object.entries(deskSections).map(([id,item])=>features?.available.includes(item.capability||id)&&
           <button key={id} type="button" aria-current={section===id?'page':undefined} onClick={()=>setSection(id)}>{item.label}</button>)}
       </nav>
-      {Tools&&features?.available.includes(section)&&<Suspense fallback={<p role="status">Загружаем раздел…</p>}>
+      {Tools&&features?.available.includes(deskSections[section]?.capability||section)&&<Suspense fallback={<p role="status">Загружаем раздел…</p>}>
         {data?<Tools key={section} token={token} onExpire={expire} events={data.tournaments} selected={filters.tournament} features={features}/>:<p role="status">{error||'Получаем данные турниров…'}</p>}
       </Suspense>}
       {section === 'lce' && <OrganizerLce key={token} token={token} api={api} onSessionExpired={expire} />}

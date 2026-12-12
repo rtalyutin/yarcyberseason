@@ -52,12 +52,13 @@ export function createMatchMediaClient(scope) {
 }
 
 const clients = new Map();
-export function useMatchMedia({ tournamentId, matchId }) {
+export function useMatchMedia({ tournamentId, matchId, active = true }) {
   const key = `${tournamentId}/${matchId}`;
   if (!clients.has(key)) clients.set(key, createMatchMediaClient({ tournamentId, matchId }));
   const client = clients.get(key);
   const [current, setCurrent] = useState(() => ({ key, state: client.getState() }));
   useEffect(() => {
+    if (!active) return;
     setCurrent({ key, state: client.getState() });
     const unsubscribe = client.subscribe((state) => setCurrent({ key, state }));
     client.refresh();
@@ -65,6 +66,6 @@ export function useMatchMedia({ tournamentId, matchId }) {
     const refresh = () => client.refresh();
     window.addEventListener('focus', refresh);
     return () => { unsubscribe(); window.clearInterval(timer); window.removeEventListener('focus', refresh); };
-  }, [client, key]);
+  }, [client, key, active]);
   return current.key === key ? current.state : client.getState();
 }

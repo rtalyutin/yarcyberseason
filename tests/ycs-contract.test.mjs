@@ -36,7 +36,7 @@ function mock(snapshot = examples.full, override = () => undefined) {
 }
 test('ARCH-04–05 • reproducible OpenAPI declarations, examples and private boundary', async () => {
   const lock = await verifyContract();
-  assert.equal(lock.version, '1.4.0');
+  assert.equal(lock.version, '1.5.0');
   const { client, calls } = mock();
   const token = 'e'.repeat(64);
   await client.public('catalog', { token });

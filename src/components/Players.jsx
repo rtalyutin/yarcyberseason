@@ -1,3 +1,4 @@
+import { RelatedVideos } from './VideoLibrary.jsx';
 import { RelatedStories } from './Stories.jsx';
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { useEffect, useState } from 'react';
@@ -312,6 +313,7 @@ function History({ item, team, tools }) {
           </section>
           <SubjectAwards type={type} id={item.id} value={value} />
           <RelatedStories query={{ ...value, [team ? 'teamId' : 'playerId']: item.id }} />
+          <RelatedVideos query={{ ...value, [team ? 'teamId' : 'playerId']: item.id }} />
           <div className="season-actions">
             <PreparationLink
               program={team ? 'team-start' : 'individual'}

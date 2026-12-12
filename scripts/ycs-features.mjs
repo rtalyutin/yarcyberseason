@@ -21,7 +21,9 @@ const { generation, simulate } = await load('test/ycs-provider-fixture.ts');
 const input = catalogInput(1);
 if (enabled('editorial'))
   input.events = input.events.map((e) => (e.tournament.id === lce ? report().events[0] : e));
+const { isolatedMedia } = await load('test/ycs-fixture.ts');
 const stand = await demonstration(input, {
+  mediaStore: isolatedMedia(),
   origin,
   port: 4174,
   settings: { ...features(), ...(enabled('editorial') ? { generation: generation() } : {}) },
@@ -521,6 +523,98 @@ async function testEditorial() {
     'EDIT AI • source verification, isolated simulator, human control, correction, release, feeds and withdrawal',
   );
 }
+async function testMedia() {
+  const desk = org.locator('.desk');
+  const label = (name) => desk.getByLabel(name, { exact: true });
+  const title = 'Полная игра первого раунда',
+    part = 'Выигранная драка';
+  const tournament = 'dota2-autumn-2026',
+    match = 'dota-autumn-swiss-r1-02';
+  await org.setViewportSize({ width: 1440, height: 940 });
+  await login();
+  await button(org, 'Видеотека').click();
+  async function prepare(kind, name) {
+    await label('Турнир').selectOption(tournament);
+    await label('Матч').selectOption(match);
+    await label('Вид материала').selectOption(kind);
+    await label('Название видео').fill(name);
+    await label('Автор или канал').fill('Студия турнира');
+    await label('Team Leto').check();
+  }
+  await prepare('recording', title);
+  await label('Ссылка на видео').fill('https://example.org/stage/round-1');
+  await label('Длительность').fill('02:05:00');
+  await button(org, 'Сохранить материал').click();
+  await approveRelease(org, 'Опубликовать видео');
+  await desk.getByText('Видео опубликовано.').waitFor();
+  await button(org, 'Добавить материал').click();
+  await prepare('fragment', part);
+  await label('Исходная запись').selectOption({ label: title });
+  await label('Начало').fill('01:02:03');
+  await label('Конец').fill('01:02:03');
+  await button(org, 'Сохранить материал').click();
+  await desk.getByText('Конец фрагмента должен быть позже начала.').waitFor();
+  await label('Конец').fill('01:03:00');
+  await button(org, 'Добавить кастера с источником').click();
+  await label('Кастер 1').fill('Комментатор');
+  await label('Источник кастера 1').fill('https://example.org/voices');
+  await label('Предложить момент редакции').check();
+  await button(org, 'Сохранить материал').click();
+  await desk.getByLabel('Проверил на компьютере', { exact: true }).waitFor();
+  await org.setViewportSize({ width: 360, height: 800 });
+  await desk.locator('.video-card').scrollIntoViewIfNeeded();
+  await screenshot(org, 'media-preview');
+  await approveRelease(org, 'Опубликовать видео');
+  await desk.getByText('Видео опубликовано.').waitFor();
+  await guest.setViewportSize({ width: 1440, height: 960 });
+  await guest.goto(origin + '/broadcasts');
+  await guest.getByRole('heading', { name: part, exact: true }).waitFor();
+  const area = guest.locator('#records');
+  assert.equal(await area.locator('.video-card').count(), 2);
+  const filter = (name) => area.getByLabel(name, { exact: true });
+  await filter('Команда').selectOption({ label: 'Team Leto' });
+  await filter('Кастер').selectOption({ label: 'Комментатор' });
+  await area.scrollIntoViewIfNeeded();
+  await screenshot(guest, 'videos');
+  const location = guest.url();
+  assert.ok(location.includes('caster=') && location.includes('teamId='));
+  assert.equal(await area.locator('.video-card').count(), 1);
+  assert.equal(
+    await area.getByRole('link', { name: 'Смотреть', exact: true }).getAttribute('href'),
+    'https://example.org/stage/round-1',
+  );
+  await context.grantPermissions(['clipboard-write', 'clipboard-read'], { origin });
+  await button(area, 'Копировать таймкод').click();
+  assert.equal(await guest.evaluate(() => navigator.clipboard.readText()), '01:02:03');
+  await button(area, 'Поделиться').click();
+  const link = await guest.evaluate(() => navigator.clipboard.readText());
+  assert.ok(link.startsWith(origin + '/broadcasts?video='));
+  await area.getByRole('link', { name: 'Результат матча' }).click();
+  await guest.locator('.match-center .video-card').first().waitFor();
+  assert.equal(await guest.locator('.match-center .video-card').count(), 2);
+  await guest.goBack();
+  await guest.getByText(part, { exact: true }).waitFor();
+  assert.equal(guest.url(), location);
+  assert.equal(await area.locator('.video-card').count(), 1);
+  await guest.setViewportSize({ width: 360, height: 800 });
+  await guest.goto(link);
+  await guest.getByText(part, { exact: true }).waitFor();
+  await guest.locator('.video-card').scrollIntoViewIfNeeded();
+  await screenshot(guest, 'videos-small');
+  await label('Причина снятия').fill('Ссылка недоступна на источнике');
+  await button(org, 'Снять видео').click();
+  await desk.getByText('Материал снят.').waitFor();
+  await guest.reload();
+  await guest.getByText('Материал недоступен', { exact: true }).waitFor();
+  assert.ok(!(await guest.content()).includes(part));
+  await button(area, 'Все записи').click();
+  await guest.getByText(title, { exact: true }).waitFor();
+  assert.equal(await area.locator('.video-card').count(), 1);
+  await logout();
+  console.log(
+    'VID • full game, interval validation, copy, entity filters, navigation, removal and old endpoints',
+  );
+}
 try {
   await context.route('**/*', async (route) => {
     const req = route.request(),
@@ -557,6 +651,7 @@ try {
   if (enabled('biz')) await testOrder();
   if (enabled('career')) await testCareer();
   if (enabled('editorial')) await testEditorial();
+  if (enabled('media')) await testMedia();
   assert.deepEqual(errors, []);
 } catch (error) {
   console.log('Runtime errors', errors, ids.length, error.message.slice(0, 800));

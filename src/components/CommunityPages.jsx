@@ -1,3 +1,4 @@
+import {RelatedVideos} from './VideoLibrary.jsx';
 import {RelatedStories} from './Stories.jsx';
 import { enabled } from '../api/ycs/transport.js';
 import {TeamHistory, MatchPlayers} from './Players.jsx';
@@ -155,7 +156,8 @@ export function MatchPage({ tournamentSlug, matchId, theme = 'cs2' }) {
       <div className="community-series"><strong>{result.score ? result.score.join(' : ') : '— : —'}</strong><span>{result.score ? result.label : result.confirmed ? 'Смысл счёта уточняется' : 'Итог не подтверждён'}</span></div>
       <div><TeamLogo team={community.teams.get(match.team2Id)} /><TeamLink tournamentId={match.tournamentId} name={match.team2} /></div>
     </div>{consequence && <p className="community-consequence">{consequence}</p>}</section>
-    {enabled&&<><MatchPlayers match={match}/><RelatedStories query={{tournamentId:match.tournamentId,matchId:match.id}}/></>}
+    {enabled&&<><MatchPlayers match={match}/><RelatedStories query={{tournamentId:match.tournamentId,matchId:match.id}}/>
+          <RelatedVideos query={{tournamentId:match.tournamentId,matchId:match.id}}/></>}
     {(match.resultIssue || match.scoreKind === 'unknown') && result.sourceScore && <p className="community-source-issue">Опубликованный счёт: {result.sourceScore.join(':')}. {match.resultIssue || 'Единицы счёта уточняются.'}</p>}
     <div className="community-columns">
       <div className="community-main-column">

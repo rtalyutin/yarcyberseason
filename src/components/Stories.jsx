@@ -144,7 +144,7 @@ export function StoryBody({ item, preview = false }) {
                   <PersonLink id={t.id} key={t.id} name={t.name} />
                 ))}
                 {item.media.map((t) => (
-                  <InternalLink href={publicLink('/broadcasts', { video: t.id })} key={t.id}>
+                  <InternalLink href={publicLink('/broadcasts', { video: t.id }) + '#records'} key={t.id}>
                     {t.name}
                   </InternalLink>
                 ))}

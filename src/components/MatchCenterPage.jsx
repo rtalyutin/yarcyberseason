@@ -1,3 +1,5 @@
+import {RelatedVideos} from './VideoLibrary.jsx';
+import {usePublicResource} from '../api/ycs/public.js';
 import {RelatedStories} from './Stories.jsx';
 import { PreparationLink } from './PreparationLink.jsx';
 import { useEffect, useState } from 'react';
@@ -122,8 +124,10 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
   const mvp = dota ? getDotaMapMvp({ tournament, match, mapId: selected?.state === 'not-played' ? null : selected?.mapId, ...dotaState }) : getPublishedMapStats(match, selected);
   const seriesMvp = dota ? getDotaSeriesMvp({ tournament, match, ...dotaState }) : null;
   const players = mvp?.players || [], leaders = mvp?.leaders || [];
-  const media = useMatchMedia({ tournamentId: tournament.id, matchId: match.id });
-  const clips = selected && media.availability==='current' ? getMatchMapClips(media.clips, selected) : [];
+  const scope={tournamentId:tournament.id,matchId:match.id};
+  const media = useMatchMedia({ ...scope, active:!enabled });
+  const library=usePublicResource('mediaLibrary',{list:true,query:scope},enabled);
+  const clips = !enabled && selected && media.availability==='current' ? getMatchMapClips(media.clips, selected) : [];
   const broadcasts = getMatchBroadcastLinks(match), vod = safeHttps(match.vodUrl || match.replayUrl);
   const highlights = (match.highlights || []).map((item) => ({ ...item, href: safeHttps(item.url) })).filter((item) => item.href);
   const winner = match.result.winnerSide ? match[`team${match.result.winnerSide}`] : null;
@@ -150,7 +154,7 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
       {match.status === 'completed' && match.result.confirmed && match.outcome !== 'series_forfeit' && <PreparationLink program="individual" discipline={tournament.discipline} source={matchPath(match)} map={selected?.number}>Разобрать свою игру с тренером</PreparationLink>}
     </section>}
     <div className={`mc-bottom${clips.length ? ' has-clips' : ''}`}>{clips.length > 0 && <section className="mc-clips" aria-label={`Моменты карты ${selected.number}`}><h2 id="mc-clips-title">Момент карты {selected.number}</h2>{clips.map((clip) => <ExternalLink key={clip.id} className="mc-clip" href={clip.href}><span className="mc-clip-play"><Play weight="fill" aria-hidden="true" /></span><span><strong>{clip.title || `Момент карты ${selected.number}`}</strong><small>{clip.kind === 'recording' ? `Запись · с ${durationText(clip.startSeconds || 0)}` : 'Смотреть клип'}</small></span></ExternalLink>)}</section>}<MatchContext match={match} tournament={tournament} slots={slots} /></div>
-    {enabled&&<><MatchPlayers match={match}/><RelatedStories query={{tournamentId:match.tournamentId,matchId:match.id}}/></>}
+    {enabled&&<><RelatedVideos query={scope} resource={library} selected={selected}/><MatchPlayers match={match}/><RelatedStories query={{tournamentId:match.tournamentId,matchId:match.id}}/></>}
     <footer className="mc-footer"><InternalLink className="mc-button" href={`/tournaments/${tournament.slug}#matches`}>Все матчи турнира <ArrowRight aria-hidden="true" /></InternalLink><div className="mc-footer-links">{highlights.map(({ title, href }) => <ExternalLink key={href} href={href}>{title || 'Видео матча'}</ExternalLink>)}<button type="button" onClick={download} disabled={!match.result.canDownload || downloadState === 'loading'}><DownloadSimple aria-hidden="true" />{downloadState === 'loading' ? 'Готовим карточку…' : 'Скачать результат'}</button></div>{downloadState && downloadState !== 'loading' && <p role="status">{downloadState}</p>}</footer>
   </main>;
 }

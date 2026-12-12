@@ -150,6 +150,26 @@ export const routes = {
     "method": "GET",
     "schema": "GenerationStatus"
   },
+  "mediaDesk": {
+    "path": "/api/orgs/ycs/v1/media",
+    "method": "GET",
+    "schema": "MediaReview"
+  },
+  "mediaAction": {
+    "path": "/api/orgs/ycs/v1/media/actions",
+    "method": "POST",
+    "schema": "MediaResult"
+  },
+  "mediaLibrary": {
+    "path": "/api/ycs/v1/media",
+    "method": "GET",
+    "schema": "VideoLibrary"
+  },
+  "video": {
+    "path": "/api/ycs/v1/media/{id}",
+    "method": "GET",
+    "schema": "Video"
+  },
   "quote": {
     "path": "/api/ycs/v1/quote",
     "method": "POST",

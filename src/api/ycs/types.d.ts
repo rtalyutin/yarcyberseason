@@ -510,6 +510,74 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/orgs/ycs/v1/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description DESK. One source inventory, checked map keys, conflicts and pending withdrawals. Drafts never extend the old map-clip response. */
+        get: operations["mediaDesk"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orgs/ycs/v1/media/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description DESK. Add a recording, timed excerpt or clip, tag an existing map clip, publish or withdraw with reason. Seconds are integers. Legacy removal requires original revision, CAS and verification. */
+        post: operations["mediaAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ycs/v1/media": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description FEED. Published clips and recordings for all events. Combined entity filters. A fragment requires an active recording. End is advisory. */
+        get: operations["mediaLibrary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ycs/v1/media/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description FEED. One currently available item, public participants and full source URL. */
+        get: operations["video"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ycs/v1/quote": {
         parameters: {
             query?: never;
@@ -2767,6 +2835,358 @@ export interface components {
                 warnings: string[];
             } | null;
             issues: string[];
+        };
+        MediaReview: {
+            nextCursor: string | null;
+            revision: string;
+            available: boolean;
+            hosts: string[];
+            creditHosts: string[];
+            events: string[];
+            maxTime: number;
+            catalog: {
+                tournamentId: string;
+                matchId: string;
+                maps: string[];
+            }[];
+            legacyVersion: number | null;
+            keys: {
+                id: string;
+                tournamentId: string;
+                matchId: string;
+                mapKey: string;
+                current: boolean;
+            }[];
+            collisions: string[];
+            unconfirmed: string[];
+            items: {
+                id: string;
+                revision: number;
+                /** @enum {string} */
+                status: "draft" | "published" | "changed" | "withdrawn";
+                changed: boolean;
+                preview: {
+                    id: string;
+                    revision: string;
+                    title: string;
+                    credit: string | null;
+                    /** @enum {string} */
+                    kind: "recording" | "fragment" | "clip";
+                    legacy: boolean;
+                    featured: boolean;
+                    tournamentId: string;
+                    matchId: string;
+                    mapKey: string | null;
+                    parentId: string | null;
+                    durationSeconds: number | null;
+                    startSeconds: number | null;
+                    endSeconds: number | null;
+                    platform: string;
+                    /** Format: uri */
+                    url: string;
+                    /** Format: uri */
+                    href: string;
+                    tournament: string;
+                    slug: string;
+                    disciplineId: string;
+                    discipline: string;
+                    seasonId: string;
+                    date: string | null;
+                    stage: string;
+                    team1: string | null;
+                    team2: string | null;
+                    teams: {
+                        id: string;
+                        name: string;
+                    }[];
+                    players: {
+                        id: string;
+                        name: string;
+                    }[];
+                    casters: {
+                        name: string;
+                        source: string | null;
+                    }[];
+                } | null;
+                content: {
+                    title: string;
+                    credit: string | null;
+                    teamIds: string[];
+                    playerIds: string[];
+                    casters: {
+                        name: string;
+                        source: string | null;
+                    }[];
+                    featured: boolean;
+                    tournamentId: string;
+                    matchId: string;
+                    /** @constant */
+                    kind: "existing";
+                    legacy: {
+                        id: string;
+                        revision: string;
+                    };
+                } | {
+                    title: string;
+                    credit: string | null;
+                    teamIds: string[];
+                    playerIds: string[];
+                    casters: {
+                        name: string;
+                        source: string | null;
+                    }[];
+                    featured: boolean;
+                    tournamentId: string;
+                    matchId: string;
+                    mapKey: string | null;
+                    /** @constant */
+                    kind: "recording";
+                    /** Format: uri */
+                    url: string;
+                    durationSeconds: number | null;
+                } | {
+                    title: string;
+                    credit: string | null;
+                    teamIds: string[];
+                    playerIds: string[];
+                    casters: {
+                        name: string;
+                        source: string | null;
+                    }[];
+                    featured: boolean;
+                    tournamentId: string;
+                    matchId: string;
+                    mapKey: string | null;
+                    /** @constant */
+                    kind: "clip";
+                    /** Format: uri */
+                    url: string;
+                    durationSeconds: number | null;
+                } | {
+                    title: string;
+                    credit: string | null;
+                    teamIds: string[];
+                    playerIds: string[];
+                    casters: {
+                        name: string;
+                        source: string | null;
+                    }[];
+                    featured: boolean;
+                    tournamentId: string;
+                    matchId: string;
+                    mapKey: string | null;
+                    /** @constant */
+                    kind: "fragment";
+                    parentId: string;
+                    startSeconds: number;
+                    endSeconds: number | null;
+                };
+                legacyRevision: string | null;
+                live: boolean;
+                review: boolean;
+                issue: string | null;
+            }[];
+        };
+        MediaResult: {
+            id: string;
+            revision: number;
+            withdrawal: ("pending" | "confirmed") | null;
+        };
+        MediaResultInput: {
+            requestId: string;
+            expectedRevision: number;
+            /** @constant */
+            action: "save";
+            id: string | null;
+            content: {
+                title: string;
+                credit: string | null;
+                teamIds: string[];
+                playerIds: string[];
+                casters: {
+                    name: string;
+                    source: string | null;
+                }[];
+                featured: boolean;
+                tournamentId: string;
+                matchId: string;
+                /** @constant */
+                kind: "existing";
+                legacy: {
+                    id: string;
+                    revision: string;
+                };
+            } | {
+                title: string;
+                credit: string | null;
+                teamIds: string[];
+                playerIds: string[];
+                casters: {
+                    name: string;
+                    source: string | null;
+                }[];
+                featured: boolean;
+                tournamentId: string;
+                matchId: string;
+                mapKey: string | null;
+                /** @constant */
+                kind: "recording";
+                /** Format: uri */
+                url: string;
+                durationSeconds: number | null;
+            } | {
+                title: string;
+                credit: string | null;
+                teamIds: string[];
+                playerIds: string[];
+                casters: {
+                    name: string;
+                    source: string | null;
+                }[];
+                featured: boolean;
+                tournamentId: string;
+                matchId: string;
+                mapKey: string | null;
+                /** @constant */
+                kind: "clip";
+                /** Format: uri */
+                url: string;
+                durationSeconds: number | null;
+            } | {
+                title: string;
+                credit: string | null;
+                teamIds: string[];
+                playerIds: string[];
+                casters: {
+                    name: string;
+                    source: string | null;
+                }[];
+                featured: boolean;
+                tournamentId: string;
+                matchId: string;
+                mapKey: string | null;
+                /** @constant */
+                kind: "fragment";
+                parentId: string;
+                startSeconds: number;
+                endSeconds: number | null;
+            };
+        } | {
+            requestId: string;
+            expectedRevision: number;
+            /** @constant */
+            action: "publish";
+            id: string;
+            /** @constant */
+            verified: true;
+            /** @constant */
+            rights: true;
+        } | {
+            requestId: string;
+            expectedRevision: number;
+            /** @constant */
+            action: "withdraw";
+            id: string;
+            reason: string;
+            legacyVersion: number | null;
+        } | {
+            requestId: string;
+            expectedRevision: number;
+            /** @constant */
+            action: "recheck";
+            id: string;
+            legacyVersion: number;
+        };
+        VideoLibrary: {
+            nextCursor: string | null;
+            revision: string;
+            items: {
+                id: string;
+                revision: string;
+                title: string;
+                credit: string | null;
+                /** @enum {string} */
+                kind: "recording" | "fragment" | "clip";
+                legacy: boolean;
+                featured: boolean;
+                tournamentId: string;
+                matchId: string;
+                mapKey: string | null;
+                parentId: string | null;
+                durationSeconds: number | null;
+                startSeconds: number | null;
+                endSeconds: number | null;
+                platform: string;
+                /** Format: uri */
+                url: string;
+                /** Format: uri */
+                href: string;
+                tournament: string;
+                slug: string;
+                disciplineId: string;
+                discipline: string;
+                seasonId: string;
+                date: string | null;
+                stage: string;
+                team1: string | null;
+                team2: string | null;
+                teams: {
+                    id: string;
+                    name: string;
+                }[];
+                players: {
+                    id: string;
+                    name: string;
+                }[];
+                casters: {
+                    name: string;
+                    source: string | null;
+                }[];
+            }[];
+            partial: boolean;
+        };
+        Video: {
+            id: string;
+            revision: string;
+            title: string;
+            credit: string | null;
+            /** @enum {string} */
+            kind: "recording" | "fragment" | "clip";
+            legacy: boolean;
+            featured: boolean;
+            tournamentId: string;
+            matchId: string;
+            mapKey: string | null;
+            parentId: string | null;
+            durationSeconds: number | null;
+            startSeconds: number | null;
+            endSeconds: number | null;
+            platform: string;
+            /** Format: uri */
+            url: string;
+            /** Format: uri */
+            href: string;
+            tournament: string;
+            slug: string;
+            disciplineId: string;
+            discipline: string;
+            seasonId: string;
+            date: string | null;
+            stage: string;
+            team1: string | null;
+            team2: string | null;
+            teams: {
+                id: string;
+                name: string;
+            }[];
+            players: {
+                id: string;
+                name: string;
+            }[];
+            casters: {
+                name: string;
+                source: string | null;
+            }[];
         };
         Quote: {
             /** @constant */
@@ -7079,6 +7499,596 @@ export interface operations {
             };
             /** @description Session missing or expired */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    mediaDesk: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: string;
+                revision?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "revision": "0000000000000000000000000000000000000000000000000000000000000000",
+                     *       "nextCursor": null,
+                     *       "items": [],
+                     *       "available": true,
+                     *       "hosts": [
+                     *         "example.org"
+                     *       ],
+                     *       "creditHosts": [
+                     *         "example.org"
+                     *       ],
+                     *       "events": [
+                     *         "pilot"
+                     *       ],
+                     *       "maxTime": 604800,
+                     *       "legacyVersion": 2,
+                     *       "keys": [],
+                     *       "catalog": [
+                     *         {
+                     *           "tournamentId": "pilot",
+                     *           "matchId": "final",
+                     *           "maps": [
+                     *             "number:1"
+                     *           ]
+                     *         }
+                     *       ],
+                     *       "collisions": [],
+                     *       "unconfirmed": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["MediaReview"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Session missing or expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    mediaAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "requestId": "cccccccccccccccccccccccccccccccc",
+                 *       "expectedRevision": 1,
+                 *       "id": "cccccccccccccccccccccccccccccccc",
+                 *       "action": "publish",
+                 *       "verified": true,
+                 *       "rights": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["MediaResultInput"];
+            };
+        };
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "cccccccccccccccccccccccccccccccc",
+                     *       "revision": 2,
+                     *       "withdrawal": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["MediaResult"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Session missing or expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    mediaLibrary: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: string;
+                revision?: string;
+                discipline?: string;
+                tournamentId?: string;
+                matchId?: string;
+                kind?: "recording" | "fragment" | "clip";
+                teamId?: string;
+                playerId?: string;
+                caster?: string;
+                season?: string;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "revision": "0000000000000000000000000000000000000000000000000000000000000000",
+                     *       "nextCursor": null,
+                     *       "items": [
+                     *         {
+                     *           "id": "cccccccccccccccccccccccccccccccc",
+                     *           "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                     *           "kind": "recording",
+                     *           "tournamentId": "pilot",
+                     *           "matchId": "final",
+                     *           "title": "Финал",
+                     *           "url": "https://example.org/final",
+                     *           "href": "https://example.org/final",
+                     *           "slug": "pilot",
+                     *           "disciplineId": "dota2",
+                     *           "discipline": "Dota 2",
+                     *           "seasonId": "test",
+                     *           "date": "2026-03-22",
+                     *           "tournament": "Кубок",
+                     *           "stage": "Финал",
+                     *           "team1": "Первые",
+                     *           "team2": "Вторые",
+                     *           "teams": [],
+                     *           "players": [],
+                     *           "casters": [],
+                     *           "credit": null,
+                     *           "platform": "example.org",
+                     *           "featured": false,
+                     *           "legacy": false,
+                     *           "parentId": null,
+                     *           "mapKey": null,
+                     *           "durationSeconds": 7600,
+                     *           "startSeconds": null,
+                     *           "endSeconds": null
+                     *         }
+                     *       ],
+                     *       "partial": false
+                     *     }
+                     */
+                    "application/json": components["schemas"]["VideoLibrary"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    video: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "cccccccccccccccccccccccccccccccc",
+                     *       "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                     *       "kind": "recording",
+                     *       "tournamentId": "pilot",
+                     *       "matchId": "final",
+                     *       "title": "Финал",
+                     *       "url": "https://example.org/final",
+                     *       "href": "https://example.org/final",
+                     *       "slug": "pilot",
+                     *       "disciplineId": "dota2",
+                     *       "discipline": "Dota 2",
+                     *       "seasonId": "test",
+                     *       "date": "2026-03-22",
+                     *       "tournament": "Кубок",
+                     *       "stage": "Финал",
+                     *       "team1": "Первые",
+                     *       "team2": "Вторые",
+                     *       "teams": [],
+                     *       "players": [],
+                     *       "casters": [],
+                     *       "credit": null,
+                     *       "platform": "example.org",
+                     *       "featured": false,
+                     *       "legacy": false,
+                     *       "parentId": null,
+                     *       "mapKey": null,
+                     *       "durationSeconds": 7600,
+                     *       "startSeconds": null,
+                     *       "endSeconds": null
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Video"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

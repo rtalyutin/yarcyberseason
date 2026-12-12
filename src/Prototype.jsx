@@ -1,3 +1,4 @@
+import VideoLibrary from './components/VideoLibrary.jsx';
 import { enabled as catalogEnabled } from './api/ycs/transport.js';
 import { PublicReady } from './api/ycs/public.js';
 import { useCatalog } from './api/ycs/useCatalog.js';
@@ -756,6 +757,7 @@ export function Prototype({ initialPath = "/" }) {
     if (path.replace(/\/$/, '') === '/player/profile') return <PlayerIntakePage />;
     if (isHomePath(path) && theme==='corporate') return <><AtlasHome theme={theme} /><Footer /></>;
     if (catalogEnabled && !view.snapshot && (isHomePath(path)||/^\/(tournaments|broadcasts|teams|matches|results)(\/|$)/.test(path))) return <EmptyCatalog />;
+    if (path==='/broadcasts' && catalogEnabled) return <VideoLibrary />;
     if (!currentTournament && (path==='/broadcasts'||path==='/tournaments/next')) return <TournamentDirectory />;
     if (isHomePath(path)) return <><AtlasHome theme={theme} /><Footer /></>;
     const section=catalogEnabled&&communityRoute(path);

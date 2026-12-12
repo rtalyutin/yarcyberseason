@@ -344,12 +344,15 @@ function History({ item, team, tools }) {
 export function Player({ id }) {
   const resource = usePublicResource('playerProfile', { params: { id } });
   useEffect(() => {
-    if (resource.data?.id && id !== resource.data.id)
+    if (resource.data?.id && id !== resource.data.id) {
       window.history.replaceState(
         window.history.state,
         '',
-        personPath('player', resource.data.id) + window.location.search,
+        personPath('player', resource.data.id) + window.location.search + window.location.hash,
       );
+      // After a merge, future reads belong to the canonical target in the address bar.
+      window.dispatchEvent(new Event('popstate'));
+    }
   }, [resource.data?.id, id]);
   return (
     <>

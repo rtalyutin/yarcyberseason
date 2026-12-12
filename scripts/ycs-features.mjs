@@ -418,7 +418,7 @@ async function testCareer() {
   await screenshot(guest, 'award-mvp');
   await button(org, 'Снять достижение').click();
   await org.getByText(/Достижение снято/).waitFor();
-  await guest.reload();
+  await guest.evaluate(() => window.dispatchEvent(new Event('ycs:refresh')));
   await guest.getByText('Достижений пока нет').waitFor();
   await guest.goto(awardUrl);
   await button(guest, 'Скачать PNG').waitFor();
@@ -503,6 +503,14 @@ async function testEditorial() {
   );
   assert.ok(!(await guest.title()).includes('Интранет'));
   await screenshot(guest, 'story-desktop');
+  const persisted = await guest.evaluate(() => {
+    window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true }));
+    return document.querySelector('.story-page h1')?.textContent;
+  });
+  assert.notEqual(persisted, title);
+  await guest.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await guest.locator('.story-page h1').waitFor();
+  assert.equal(await guest.locator('.story-page h1').innerText(), title);
   await guest.setViewportSize({ width: 360, height: 800 });
   await screenshot(guest, 'story-small');
   await guest.goto(origin + '/');
@@ -523,7 +531,7 @@ async function testEditorial() {
   assert.equal(await guest.locator('.story-page h1').innerText(), title);
   await button(org, 'Снять с публикации').click();
   await org.getByText('История снята с публикации.').waitFor();
-  await guest.reload();
+  await guest.evaluate(() => window.dispatchEvent(new Event('ycs:refresh')));
   await guest.getByText('История недоступна').waitFor();
   await guest.goto(origin + '/stories');
   await guest.getByText('Здесь пока нет историй').waitFor();
@@ -613,7 +621,7 @@ async function testMedia() {
   await label('Причина снятия').fill('Ссылка недоступна на источнике');
   await button(org, 'Снять видео').click();
   await desk.getByText('Материал снят.').waitFor();
-  await guest.reload();
+  await guest.evaluate(() => window.dispatchEvent(new Event('ycs:refresh')));
   await guest.getByText('Материал недоступен', { exact: true }).waitFor();
   assert.ok(!(await guest.content()).includes(part));
   await button(area, 'Все записи').click();
@@ -679,7 +687,7 @@ async function testHall() {
   assert.equal(await lead.textContent(), second);
   await button(org, 'Снять с витрины').click();
   await desk.getByText('История снята с витрины.').waitFor();
-  await guest.reload();
+  await guest.evaluate(() => window.dispatchEvent(new Event('ycs:refresh')));
   await guest.getByText('История недоступна').waitFor();
   await button(guest, 'Открыть все истории').click();
   assert.equal(await lead.textContent(), first);
@@ -737,6 +745,28 @@ async function testWebMcp() {
   await guest.goto(origin + '/webmcp');
   const first = await read(2);
   assert.deepEqual(Object.keys(first.broadcastLinks).sort(), ['twitch', 'vk']);
+  for (const [off, on] of [
+    ['offline', 'online'],
+    ['pagehide', 'pageshow'],
+  ]) {
+    const trigger = (name) =>
+      guest.evaluate(
+        (key) =>
+          window.dispatchEvent(
+            key.startsWith('page') ? new PageTransitionEvent(key, { persisted: true }) : new Event(key),
+          ),
+        name,
+      );
+    await trigger(off);
+    await guest.waitForFunction(() => window.testingResult?.freshness === 'archive');
+    assert.deepEqual(await guest.evaluate(() => window.testingResult.match.broadcastLinks), {});
+    await trigger(on);
+    await guest.waitForFunction(() => window.testingResult?.freshness === 'current');
+    assert.deepEqual(
+      await guest.evaluate(() => Object.keys(window.testingResult.match.broadcastLinks).sort()),
+      ['twitch', 'vk'],
+    );
+  }
   await stand.advance(3);
   assert.deepEqual((await read(3)).result.score, [2, 1]);
   const stale = await guest.evaluate(() =>

@@ -1,3 +1,4 @@
+import HallOfFame from './HallOfFame.jsx';
 import { Stories, StoryDetail } from './Stories.jsx';
 import { SectionLinks } from './PublicLibrary.jsx';
 import { Players, Player } from './Players.jsx';
@@ -8,6 +9,7 @@ export default function CommunitySection({ section: { path, id } }) {
   return (
     <main className="season-page">
       <SectionLinks path={path} />
+      {path === '/hall-of-fame' && <HallOfFame />}
       {path === '/stories' && (id ? <StoryDetail id={id} /> : <Stories />)}
       {path === '/players' && (id ? <Player id={id} /> : <Players />)}
       {path === '/rankings' && <Rankings />}

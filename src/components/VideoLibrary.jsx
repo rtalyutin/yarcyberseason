@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, Play, Radio, Clock, FilmStrip } from '@phosphor-icons/react';
+import { RelatedHall } from './HallOfFame.jsx';
 import { useEffect, useState } from 'react';
 import { SeasonHeading, SeasonLink, CopyLink, FilterSelect, SeasonEmpty } from './SeasonLayout.jsx';
 import { Feedback, PersonLink } from './PublicLibrary.jsx';
@@ -140,6 +141,7 @@ export function VideoCard({ item: v, preview = false, share = true }) {
           )}
         </div>
       </div>
+      {!preview && share === 'detail' && <RelatedHall query={{ mediaId: v.id }} />}
     </article>
   );
 }
@@ -245,7 +247,7 @@ function Records({ data }) {
         </>
       )}
       {items.length ? (
-        <VideoGrid key={JSON.stringify(query)} items={items} />
+        <VideoGrid key={JSON.stringify(query)} items={items} share={query.video ? 'detail' : true} />
       ) : (
         <SeasonEmpty
           title={

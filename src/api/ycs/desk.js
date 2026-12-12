@@ -2,6 +2,10 @@ import { useState, useRef, useEffect, useCallback } from 'react';
 import { client, requestId, failure } from './transport.js';
 
 const messages = {
+  invalid_exhibit:'Проверьте сезон, участников, источник и факты для выбранного раздела.',
+  lineup_required:'Подтвердите исторический состав по источнику турнира.',
+  quote_required:'Сверьте цитату и время с записью.',
+  invalid_position:'Обновите порядок и выберите доступное место.',
   legacy_unavailable: 'Нет связи с источником клипов. Проверьте прежнюю версию перед отзывом.',
   invalid_video: 'Проверьте ссылку, таймкод, карту, участников и источник для каждого кастера.',
   duplicate_video: 'Этот адрес и интервал уже есть в видеотеке. Откройте запись и дополните её связи.',

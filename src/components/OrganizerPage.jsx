@@ -11,6 +11,7 @@ import '../organizer.css';
 import { client, enabled as migrated } from '../api/ycs/transport.js';
 import { readOrganizer } from '../api/ycs/client.js';
 const deskSections={
+  hall:{label:'Зал славы',Component:lazy(()=>import('./OrganizerHall.jsx'))},
   library:{label:'Видеотека',capability:'media',Component:lazy(()=>import('./OrganizerLibrary.jsx'))},
   stories:{label:'Редакция',Component:lazy(()=>import('./OrganizerStories.jsx'))},
   identities:{label:'Игроки и команды',Component:lazy(()=>import('./OrganizerPeople.jsx'))},

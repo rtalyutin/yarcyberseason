@@ -170,6 +170,26 @@ export const routes = {
     "method": "GET",
     "schema": "Video"
   },
+  "hallDesk": {
+    "path": "/api/orgs/ycs/v1/hall",
+    "method": "GET",
+    "schema": "HallReview"
+  },
+  "hallAction": {
+    "path": "/api/orgs/ycs/v1/hall/actions",
+    "method": "POST",
+    "schema": "HallResult"
+  },
+  "hall": {
+    "path": "/api/ycs/v1/hall",
+    "method": "GET",
+    "schema": "Hall"
+  },
+  "exhibit": {
+    "path": "/api/ycs/v1/hall/{id}",
+    "method": "GET",
+    "schema": "Exhibit"
+  },
   "quote": {
     "path": "/api/ycs/v1/quote",
     "method": "POST",

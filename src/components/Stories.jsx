@@ -1,3 +1,4 @@
+import { RelatedHall } from './HallOfFame.jsx';
 import { ArrowUpRight, ArrowRight } from '@phosphor-icons/react';
 import { InternalLink } from './CommunityLinks.jsx';
 import { Feedback, PersonLink } from './PublicLibrary.jsx';
@@ -34,6 +35,14 @@ export function StoryList({ items }) {
   );
 }
 export function RelatedStories({ query = {}, home = false }) {
+  return (
+    <>
+      <StoryLinks query={query} home={home} />
+      {!home && <RelatedHall query={query} />}
+    </>
+  );
+}
+function StoryLinks({ query, home }) {
   const { data } = usePublicResource('stories', { list: true, query });
   if (!data?.items.length) return null;
   return (
@@ -170,7 +179,12 @@ export function StoryDetail({ id }) {
   const resource = usePublicResource('story', { params: { id } });
   return (
     <Feedback resource={resource} missing="История недоступна">
-      {resource.data && <StoryBody item={resource.data} />}
+      {resource.data && (
+        <>
+          <StoryBody item={resource.data} />
+          <RelatedHall query={{ storyId: resource.data.id }} />
+        </>
+      )}
     </Feedback>
   );
 }

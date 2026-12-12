@@ -615,6 +615,71 @@ async function testMedia() {
     'VID • full game, interval validation, copy, entity filters, navigation, removal and old endpoints',
   );
 }
+async function testHall() {
+  const desk = org.locator('.desk');
+  const label = (name) => desk.getByLabel(name, { exact: true });
+  const tournament = 'dota2-autumn-2026',
+    match = 'dota-autumn-swiss-r1-02';
+  await org.setViewportSize({ width: 1440, height: 940 });
+  await guest.setViewportSize({ width: 1440, height: 960 });
+  await guest.goto(origin + '/hall-of-fame');
+  await guest.getByText('Зал пока пуст').waitFor();
+  await login();
+  await button(org, 'Зал славы').click();
+  const first = 'Игра первого раунда',
+    second = 'Голос за сценой';
+  async function publish(title, kind) {
+    await label('Раздел Зала').selectOption(kind);
+    await label('Турнир').selectOption(tournament);
+    await label('Матч').selectOption(match);
+    await label('Заголовок Зала').fill(title);
+    await label('Первоисточник').fill('https://example.org/stage/opening');
+    await label('Краткая история').fill(
+      'Соперники встретились в первом туре швейцарского этапа. Матч открыл для команды осенний сезон.',
+    );
+    await label('Team Leto').check();
+    await button(org, 'Сохранить историю Зала').click();
+    await approveRelease(org, 'Выпустить в Зал славы');
+    await desk.getByText('История добавлена в Зал славы.').waitFor();
+  }
+  await publish(first, 'match');
+  await button(org, 'Новая история Зала').click();
+  await publish(second, 'story');
+  await guest.reload();
+  const lead = guest.locator('.hall-exhibit h2');
+  await lead.waitFor();
+  assert.equal(await lead.textContent(), first);
+  await button(desk, 'Выше').last().click();
+  await desk.getByText('Порядок сохранён.').waitFor();
+  await guest.reload();
+  await lead.waitFor();
+  assert.equal(await lead.textContent(), second);
+  await screenshot(guest, 'hall');
+  await guest.locator('.hall-timeline a').filter({ hasText: first }).click();
+  assert.equal(await lead.textContent(), first);
+  assert.ok(guest.url().includes('story='));
+  await guest.setViewportSize({ width: 360, height: 800 });
+  await guest.locator('.hall-stage').scrollIntoViewIfNeeded();
+  await screenshot(guest, 'hall-small');
+  await guest.locator('.hall-exhibit').getByRole('link', { name: 'Открыть матч' }).click();
+  const related = guest.locator('.hall-related a');
+  await related.first().waitFor();
+  assert.equal(await related.count(), 2);
+  await related.filter({ hasText: second }).click();
+  await lead.waitFor();
+  assert.equal(await lead.textContent(), second);
+  await button(org, 'Снять с витрины').click();
+  await desk.getByText('История снята с витрины.').waitFor();
+  await guest.reload();
+  await guest.getByText('История недоступна').waitFor();
+  await button(guest, 'Открыть все истории').click();
+  assert.equal(await lead.textContent(), first);
+  assert.equal(await guest.locator('.hall-timeline li').count(), 1);
+  await org.setViewportSize({ width: 360, height: 800 });
+  await screenshot(org, 'hall-panel');
+  await logout();
+  console.log('HOF • empty, manual releases, order, related match, direct link, withdrawal and mobile');
+}
 try {
   await context.route('**/*', async (route) => {
     const req = route.request(),
@@ -652,6 +717,7 @@ try {
   if (enabled('career')) await testCareer();
   if (enabled('editorial')) await testEditorial();
   if (enabled('media')) await testMedia();
+  if (enabled('hall')) await testHall();
   assert.deepEqual(errors, []);
 } catch (error) {
   console.log('Runtime errors', errors, ids.length, error.message.slice(0, 800));

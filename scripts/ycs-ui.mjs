@@ -120,6 +120,8 @@ try {
   for (const width of [360, 768, 1440]) {
     const context = await browser.newContext({
       viewport: { width, height: width === 360 ? 820 : 1000 },
+      locale: 'ru-RU',
+      timezoneId: 'Europe/Moscow',
       reducedMotion: 'reduce',
     });
     context.setDefaultTimeout(7500);
@@ -155,6 +157,16 @@ try {
       await audit(page, 'registration', theme, width);
       const tabs = page.locator('.mt-tabs a');
       assert.equal(await tabs.count(), 5);
+      await page.evaluate(() => document.fonts.ready);
+      assert.ok(
+        await tabs.evaluateAll((items) =>
+          items.every((link) => {
+            const { left, right, height } = link.getBoundingClientRect();
+            return left >= 0 && right <= innerWidth + 1 && height >= 44;
+          }),
+        ),
+        'Each registration tab must be reachable and visible.',
+      );
       for (const i of [1, 2, 3, 4, 0]) {
         const to = new URL(await tabs.nth(i).getAttribute('href'), base);
         const section = to.searchParams.get('section');
@@ -171,6 +183,16 @@ try {
       await page.locator('.mt-tournament[data-section=info]').waitFor();
       await open('/matches/');
       await audit(page, 'calendar', theme, width);
+      const date = page.getByLabel('Дата МСК', { exact: true });
+      const field = page.locator('.calendar-date-display');
+      assert.equal((await field.innerText()).trim(), 'Все даты');
+      await date.focus();
+      assert.ok(await field.isHidden());
+      await date.fill('2026-12-24');
+      await page.keyboard.press('Tab');
+      assert.equal((await field.innerText()).trim(), '24.12.2026');
+      assert.equal(new URL(page.url()).searchParams.get('date'), '2026-12-24');
+      await date.fill('');
       await page.getByRole('combobox', { name: 'Дисциплина', exact: true }).selectOption('dota2');
       await page.getByRole('combobox', { name: 'Турнир', exact: true }).selectOption('dota2-autumn-2026');
       await page.getByLabel('Команда', { exact: true }).fill('лЕТо');
@@ -193,6 +215,46 @@ try {
         count,
       );
       assert.ok(!(await page.title()).includes('LETO'));
+      if (theme === 'cs2') {
+        // An external URL may contain arbitrary query parameters. Neither
+        // sharing nor copy recovery may include any of them.
+        await page.evaluate(() => {
+          history.replaceState({}, '', location.href + '&token=fixture-only#private-fragment');
+          Object.defineProperty(navigator, 'clipboard', {
+            value: {
+              writeText: async () => {
+                throw Error('denied');
+              },
+            },
+            configurable: true,
+          });
+        });
+        await page.getByRole('button', { name: 'Скопировать ссылку', exact: true }).click();
+        const fallback = page.getByLabel('Ссылка для копирования', { exact: true });
+        const provided = await fallback.inputValue();
+        assert.equal(provided, link);
+        const clean = await browser.newContext({ locale: 'ru-RU', timezoneId: 'Europe/Moscow' });
+        try {
+          await clean.route('**/*', (r) =>
+            new URL(r.request().url()).origin === base ? r.continue() : r.abort(),
+          );
+          const other = await clean.newPage();
+          await other.clock.setFixedTime(new Date('2026-12-12T09:00:00Z'));
+          await other.goto(provided);
+          await other.waitForFunction(
+            (count) => document.querySelectorAll('.calendar-game').length === count,
+            count,
+          );
+          assert.equal(
+            await other.getByLabel('Команда', { exact: true }).inputValue(),
+            new URL(link).searchParams.get('team'),
+          );
+        } finally {
+          await clean.close();
+        }
+        await page.getByLabel('Команда', { exact: true }).fill('Ищу соперника');
+        await fallback.waitFor({ state: 'detached' });
+      }
       await page.getByLabel('Команда', { exact: true }).fill('Несуществующая команда');
       await page.getByText('Матчи не найдены').waitFor();
       await page.getByText('Сбросить фильтры').click();

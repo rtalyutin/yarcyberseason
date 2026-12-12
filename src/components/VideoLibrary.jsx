@@ -171,7 +171,7 @@ const filters = {
   kind: ['Вид записи', 'Все материалы'],
 };
 function Records({ data }) {
-  const [query, change, clear] = usePublicFilters(videoQuery);
+  const [query, change, clear, shareQuery] = usePublicFilters(videoQuery);
   const items = visibleVideos(data.items, query);
   const options = facets(data.items, query);
   useEffect(() => {
@@ -242,7 +242,7 @@ function Records({ data }) {
                 Сбросить фильтры
               </button>
             )}
-            <CopyLink label="Ссылка на подборку" />
+            <CopyLink search={shareQuery} label="Ссылка на подборку" />
           </div>
         </>
       )}

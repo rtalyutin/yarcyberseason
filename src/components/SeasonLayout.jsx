@@ -23,19 +23,21 @@ export function SeasonLink({ href, children, primary = false, ...props }) {
     </InternalLink>
   );
 }
-export function CopyLink({ label = 'Скопировать ссылку', getText = () => window.location.href }) {
-  const [state, set] = useState(null);
+export function CopyLink({ label = 'Скопировать ссылку', search = '', getText }) {
+  const text =
+    typeof window === 'undefined' ? '' : getText ? getText() : location.origin + location.pathname + search;
+  const [result, set] = useState(null);
+  const state = result?.text === text ? result.copied : null;
   const timer = useRef(null);
   useEffect(() => () => clearTimeout(timer.current), []);
   async function copy() {
-    const text = getText();
+    clearTimeout(timer.current);
     try {
       await navigator.clipboard.writeText(text);
-      set(true);
-      clearTimeout(timer.current);
+      set({ text, copied: true });
       timer.current = setTimeout(() => set(null), 3500);
     } catch {
-      set(text);
+      set({ text, copied: false });
     }
   }
   return (
@@ -44,13 +46,8 @@ export function CopyLink({ label = 'Скопировать ссылку', getTex
         {state === true ? <Check aria-hidden="true" /> : <LinkSimple aria-hidden="true" />}
         <span aria-live="polite">{state === true ? 'Скопировано' : label}</span>
       </button>
-      {typeof state === 'string' && (
-        <input
-          readOnly
-          aria-label="Ссылка для копирования"
-          value={state}
-          onFocus={(e) => e.target.select()}
-        />
+      {state === false && (
+        <input readOnly aria-label="Ссылка для копирования" value={text} onFocus={(e) => e.target.select()} />
       )}
     </div>
   );

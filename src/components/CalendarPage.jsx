@@ -103,7 +103,7 @@ function GameGroup({ group }) {
   );
 }
 export function CalendarPage() {
-  const [filters, change, reset] = usePublicFilters(calendarFilters);
+  const [filters, change, reset, shareQuery] = usePublicFilters(calendarFilters);
   const [now, setNow] = useState(
     () =>
       Date.parse(
@@ -132,13 +132,29 @@ export function CalendarPage() {
   const hasFilter = Object.values(filters).some(Boolean);
   return (
     <main className="season-page calendar-page">
-      <SeasonHeading eyebrow="Все турниры · Время по Москве" title="Календарь матчей" tools={<CopyLink />}>
+      <SeasonHeading
+        eyebrow="Все турниры · Время по Москве"
+        title="Календарь матчей"
+        tools={<CopyLink search={shareQuery} />}
+      >
         Выберите день или найдите матчи своей команды. Время с неизвестным часовым поясом указано отдельно.
       </SeasonHeading>
       <section className="season-filters calendar-filters" aria-label="Фильтры календаря">
         <label>
           <span>Дата МСК</span>
-          <input type="date" value={filters.date} onChange={(e) => change({ date: e.target.value })} />
+          <span className="calendar-date-control">
+            <input
+              type="date"
+              lang="ru"
+              aria-label="Дата МСК"
+              value={filters.date}
+              onChange={(e) => change({ date: e.target.value })}
+            />
+            <span className="calendar-date-display" aria-hidden="true">
+              {filters.date ? filters.date.split('-').reverse().join('.') : 'Все даты'}
+              <CalendarBlank aria-hidden="true" />
+            </span>
+          </span>
         </label>
         <FilterSelect
           label="Дисциплина"

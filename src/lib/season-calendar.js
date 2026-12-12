@@ -1,4 +1,5 @@
 import { exactStart, matchKey, matchStates } from './community.js';
+import { filterDate } from './public-search.js';
 import { getMoscowDate } from './home-board.js';
 
 export const calendarFilters = { date: '', game: '', tournament: '', status: '', team: '' };
@@ -14,7 +15,7 @@ const fold = (value) =>
     .trim()
     .normalize('NFKC')
     .toLocaleLowerCase('ru-RU');
-const day = (value) => (/^\d{4}-\d{2}-\d{2}$/.test(value || '') ? value : null);
+const day = (value) => filterDate(value) || null;
 export const groups = [
   ['live', 'Сейчас'],
   ['next', 'Далее'],

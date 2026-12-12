@@ -186,7 +186,7 @@ export function SubjectRank({ type, id, discipline, season }) {
   );
 }
 export default function Rankings() {
-  const [raw, change] = usePublicFilters(queryDefaults);
+  const [raw, change, , shareQuery] = usePublicFilters(queryDefaults);
   const options = gamesOf(tournaments);
   const type = raw.type === 'player' ? 'player' : 'team';
   const discipline = raw.discipline || options[0]?.[0] || '';
@@ -197,7 +197,7 @@ export default function Rankings() {
   const team = type === 'team';
   return (
     <>
-      <SeasonHeading title="Рейтинг" eyebrow="Турнирная статистика" tools={<CopyLink />}>
+      <SeasonHeading title="Рейтинг" eyebrow="Турнирная статистика" tools={<CopyLink search={shareQuery} />}>
         {team
           ? 'Сила команд в выбранной дисциплине. Одна завершённая серия даёт одно изменение Elo.'
           : 'Личный зачёт по официальным местам в турнирах одной дисциплины.'}

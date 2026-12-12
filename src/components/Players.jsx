@@ -50,7 +50,7 @@ export function MatchPlayers({ match }) {
 }
 
 export function Players() {
-  const [value, change, clear] = usePublicFilters(seasonQuery);
+  const [value, change, clear, shareQuery] = usePublicFilters(seasonQuery);
   const [search, find] = useState('');
   const resource = usePublicResource('players', { list: true, query: value });
   const items =
@@ -61,7 +61,7 @@ export function Players() {
     ) || [];
   return (
     <>
-      <SeasonHeading eyebrow="Спортивная история" title="Игроки" tools={<CopyLink />}>
+      <SeasonHeading eyebrow="Спортивная история" title="Игроки" tools={<CopyLink search={shareQuery} />}>
         Открытые профили участников с подтверждёнными выступлениями за команды сезона.
       </SeasonHeading>
       <SeasonFilters value={value} onChange={change}>
@@ -273,7 +273,7 @@ function TeamStats({ history, team }) {
 }
 
 function History({ item, team, tools }) {
-  const [value, change, clear] = usePublicFilters(seasonQuery);
+  const [value, change, clear, shareQuery] = usePublicFilters(seasonQuery);
   const shown = item.history.filter((h) => matchesPeriod(h, value));
   const events = tournaments.filter((e) => item.history.some((h) => h.tournamentId === e.id));
   const games = [...new Set(shown.map((h) => h.disciplineId))];
@@ -287,7 +287,7 @@ function History({ item, team, tools }) {
         <SeasonHeading
           title={item.name}
           eyebrow={(team ? 'Команда' : 'Игрок') + ' · ' + links.join(' / ')}
-          tools={<CopyLink label="Ссылка с фильтрами" />}
+          tools={<CopyLink search={shareQuery} label="Ссылка с фильтрами" />}
         >
           {item.aliases.length
             ? (team ? 'Прежние названия — ' : 'Другие ники — ') + item.aliases.join(', ')

@@ -164,3 +164,12 @@ test('SEA • without a priority rule, multiple registration or live options nev
   assert.equal(confirmed.next.id, 'b');
   assert.equal(confirmed.current.id, 'c');
 });
+
+test('Q02 • a shared date must represent a real calendar day', () => {
+  for (const date of ['2026-02-29', '2026-13-01', '2026-11-31', '2026-2-2', '0000-01-01', 'not-a-date']) {
+    const filters = readFilters('?team=Leto&date=' + date, calendarFilters);
+    assert.equal(filters.date, '');
+    assert.equal(writeFilters(calendarFilters, filters), '?team=Leto');
+  }
+  assert.equal(readFilters('?date=2028-02-29', calendarFilters).date, '2028-02-29');
+});

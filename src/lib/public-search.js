@@ -2,15 +2,23 @@ import { useState, useEffect, useCallback } from 'react';
 
 // Only the page's explicitly listed, non-private filters may enter the public URL.
 // SSR and hydration both start with the same neutral state.
+export function filterDate(value) {
+  if (!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(value || '') || value.startsWith('0000-')) return '';
+  const millis = Date.parse(value + 'T00:00:00Z');
+  return Number.isFinite(millis) && new Date(millis).toISOString().slice(0, 10) === value ? value : '';
+}
+
 export function readFilters(search, defaults) {
   const params = new URLSearchParams(search);
   return Object.fromEntries(
     Object.entries(defaults).map(([field, original]) => [
       field,
-      (params.get(field) || original)
-        .normalize('NFC')
-        .replace(/[\x00-\x1f\x7f]/g, '')
-        .slice(0, 160),
+      field === 'date'
+        ? filterDate(params.get(field)) || original
+        : (params.get(field) || original)
+            .normalize('NFC')
+            .replace(/[\x00-\x1f\x7f]/g, '')
+            .slice(0, 160),
     ]),
   );
 }
@@ -39,5 +47,7 @@ export function usePublicFilters(defaults) {
     },
     [defaults, values],
   );
-  return [values, change, () => change(defaults)];
+  // A share action may only serialize known public controls. Incoming URLs can
+  // contain unrelated tracking parameters, hashes or credentials.
+  return [values, change, () => change(defaults), writeFilters(defaults, values)];
 }

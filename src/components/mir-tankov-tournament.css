@@ -78,3 +78,30 @@
   .mt-tournament .mt-cover h1{font-size:clamp(38px,12vw,45px)}
 }
 .site-shell[data-ycs-theme][data-event-cover="mir-tankov"] .legal-footer{margin-top:0}
+
+/* Keep all five destinations in sight, in reading order, on narrow screens. */
+@media(max-width:650px) {
+  .mt-tournament .mt-tabs:has(>a:nth-child(5):last-child) {
+    display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:0 6px;
+    padding-inline:12px;
+  }
+  .mt-tournament .mt-tabs:has(>a:nth-child(5):last-child) a {
+    min-height:44px;
+    padding:9px 0 6px;
+    justify-content:center;
+    text-align:center;
+    white-space:normal;
+    overflow-wrap:anywhere;
+  }
+  .mt-tournament .mt-tabs:has(>a:nth-child(5):last-child) a:nth-child(-n+3) {
+    grid-column:span 2;
+  }
+  .mt-tournament .mt-tabs a[aria-current] {
+    background:#212326;
+  }
+}
+@media(max-width:650px) and (max-height:430px) {
+  .mt-tournament .mt-tabs { position:relative }
+}

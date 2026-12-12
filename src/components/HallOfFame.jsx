@@ -187,7 +187,7 @@ export function Exhibit({ item, preview = false }) {
   );
 }
 function Selection({ items }) {
-  const [value, set, clear] = usePublicFilters(hallQuery);
+  const [value, set, clear, shareQuery] = usePublicFilters(hallQuery);
   const top = useRef();
   const { options, featured, timeline } = showcase(items, value);
   const update = (patch) => set({ ...patch, story: '' });
@@ -268,7 +268,7 @@ export default function HallOfFame() {
       <SeasonHeading
         title="Зал славы"
         eyebrow="ЯрКиберСезон · выбор редакции"
-        tools={<CopyLink label="Поделиться подборкой" />}
+        tools={<CopyLink search={shareQuery} label="Поделиться подборкой" />}
       />
       <Feedback resource={resource}>{resource.data && <Selection items={resource.data.items} />}</Feedback>
     </section>

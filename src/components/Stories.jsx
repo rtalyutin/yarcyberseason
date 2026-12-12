@@ -190,13 +190,13 @@ export function StoryDetail({ id }) {
 }
 const filters = { discipline: '', tournamentId: '' };
 export function Stories() {
-  const [query, update, clear] = usePublicFilters(filters);
+  const [query, update, clear, shareQuery] = usePublicFilters(filters);
   const resource = usePublicResource('stories', { list: true, query });
   const games = gamesOf(tournaments),
     events = tournaments.filter((e) => !query.discipline || query.discipline === e.disciplineId);
   return (
     <>
-      <SeasonHeading eyebrow="Редакция ЯКС" title="Истории" tools={<CopyLink />}>
+      <SeasonHeading eyebrow="Редакция ЯКС" title="Истории" tools={<CopyLink search={shareQuery} />}>
         Матчи, встречи соперников и итоги турниров со ссылками на протоколы.
       </SeasonHeading>
       <div className="season-filters">

@@ -189,11 +189,11 @@ export function AwardDetail({ id }) {
   );
 }
 export function Achievements() {
-  const [value, change, clear] = usePublicFilters(defaults);
+  const [value, change, clear, shareQuery] = usePublicFilters(defaults);
   const resource = usePublicResource('achievements', { list: true, query: value });
   return (
     <>
-      <SeasonHeading title="Достижения" eyebrow="Награды ЯКС" tools={<CopyLink />}>
+      <SeasonHeading title="Достижения" eyebrow="Награды ЯКС" tools={<CopyLink search={shareQuery} />}>
         Чемпионы, призёры и отмеченные организаторами результаты. У каждой карточки есть основание.
       </SeasonHeading>
       <SeasonFilters value={value} onChange={change}>

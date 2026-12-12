@@ -1,7 +1,7 @@
 import { PreparationLink } from './PreparationLink.jsx';
 import { ArrowRight, ArrowUpRight, EnvelopeSimple, TelegramLogo, TwitchLogo } from '@phosphor-icons/react';
-import { currentTournament, getTournament } from '../data/tournaments/index.js';
-import { getConfirmedPartners, getMatchPartners, getPartnerScopeLabel, projectContent } from '../data/project-content.js';
+import { getTournament } from '../data/tournaments/index.js';
+import { getConfirmedPartners, getMatchPartners, getPartnerScopeLabel, projectContent, tankPartners } from '../data/project-content.js';
 import { audienceSourceIsStale, partnershipMailto, teamParticipationCount, useAudienceSnapshot, usePartnerProject } from '../lib/audience-client.js';
 import { partnerDisciplineVisuals, partnerLogo } from '../data/partner-visuals.js';
 import twitchAnalytics from '../data/twitch-analytics.json';
@@ -160,8 +160,9 @@ function DisciplineTile({ initiative }) {
   </a>;
 }
 
-function PartnerStrip({ partners }) {
-  return <div className="partner-quick-brands"><span>С нами в текущем турнире</span>
+function PartnerStrip({ partners, tournament }) {
+  if (!partners.some(partnerLogo)) return null;
+  return <div className="partner-quick-brands"><span>{tournament.title} · {tournament.dates?.display}</span>
     <div>{partners.map((partner) => {
       const logo = partnerLogo(partner);
       if (!logo) return null;
@@ -183,7 +184,8 @@ function ProjectEmpty({ availability }) {
   return <p className="partner-source-note">{availability === 'loading' ? 'Загружаем данные проекта…' : 'Данные проекта временно недоступны. Попробуйте обновить страницу.'}</p>;
 }
 
-export function PartnersPage({ tournament = currentTournament }) {
+export function PartnersPage({ tournament = getTournament('dota2-autumn-2026') }) {
+  const tanks = getTournament('mir-tankov-3x3-2026');
   const { snapshot, availability: audienceAvailability } = useAudienceSnapshot();
   const { project, availability: projectAvailability } = usePartnerProject();
   const partners = getConfirmedPartners(tournament);
@@ -227,7 +229,7 @@ export function PartnersPage({ tournament = currentTournament }) {
       <div className="partner-quick-view">
         <div className="partner-quick-history"><span className="partner-kicker">Уже провели</span><div>{project && <strong>{number(teamParticipationCount(project))}</strong>}<p>{project ? <>командных участия<br />в исторической выборке</> : 'Загружаем историю проекта…'}</p></div><small>{project?.sourceLabel}</small></div>
         <div className="partner-quick-links"><a href="#history">История проекта <ArrowRight size={18} aria-hidden="true" /></a><a href="#audience">Аудитория и источники <ArrowRight size={18} aria-hidden="true" /></a></div>
-        <PartnerStrip partners={partners.filter((partner) => partner.scope === 'tournament')} />
+        <PartnerStrip tournament={tournament} partners={partners.filter((partner) => partner.scope === 'tournament')} />
       </div>
     </section>
 
@@ -269,10 +271,15 @@ export function PartnersPage({ tournament = currentTournament }) {
     </section>
 
     <section className="container partner-project-section" id="partners-registry" aria-labelledby="partners-registry-title">
-      <SectionHeading number="04" eyebrow="Совместная работа" id="partners-registry-title" title="Бренды уже участвуют"><p>Подтверждённые партнёры текущего турнира: {tournament.title}, {tournament.dates?.display}. Области поддержки сохраняются у каждого партнёра.</p></SectionHeading>
+      <SectionHeading number="04" eyebrow="Совместная работа" id="partners-registry-title" title="Партнёры турниров"><p>Вклад каждого партнёра указан для конкретного события.</p></SectionHeading>
+      {tanks && <section className="partner-registry-group">
+        <div className="partner-registry-heading"><h3><a href={'/tournaments/' + tanks.slug}>{tanks.title}</a></h3><p>{tanks.dates.display}</p></div>
+        <div className="partner-registry-grid">{tankPartners.map((entry) => <PartnerCard key={entry.id} partner={entry} />)}</div>
+      </section>}
+      {partners.length > 0 && <div className="partner-registry-heading"><h3><a href={'/tournaments/' + tournament.slug}>{tournament.title}</a></h3><p>{tournament.dates?.display}</p></div>}
       {groups.slice(0, 2).map(registryGroup)}
       {partners.some((partner) => ['match', 'final', 'unassigned'].includes(partner.scope)) && <details className="partner-registry-expand"><summary>Партнёры матчей, финала и будущих назначений</summary><div>{groups.slice(2).map(registryGroup)}</div></details>}
-      {!partners.length && <p className="partner-source-note">Партнёры этого турнира пока не опубликованы.</p>}
+
       {project?.example && <article className="partner-example"><p className="eyebrow">Один из форматов участия</p><h3>{project.example.title}</h3><p>{project.example.copy}</p><small>{project.example.sourceLabel}</small></article>}
     </section>
 

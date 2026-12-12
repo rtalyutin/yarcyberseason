@@ -85,9 +85,9 @@ export function getTournamentModel(tournament, { includeEmptyMatches = false } =
   const otherStages = stages.filter((stage) => !tableStages.includes(stage) && !playoffStages.includes(stage) && !["match_schedule", "historical_matches"].includes(stage.type));
   const sections = [
     ...(getTournamentOutcome(tournament) ? [{ id: "results", title: "Итоги" }] : []),
-    ...(tournament.participants ? [{ id: "participants", title: isArchive(tournament) ? "Участники" : "Заявленные команды", count: participantCount(tournament) }] : []),
+    ...(tournament.participants ? [{ id: "participants", title: isArchive(tournament) ? "Участники" : "Заявленные команды", count: participantCount(tournament) || undefined }] : []),
     ...tableStages.map((stage) => ({ id: stage.id, title: stage.title, stage })),
-    ...(matches.length || includeEmptyMatches ? [{ id: "matches", title: "Матчи", count: matches.length }] : []),
+    ...(matches.length || includeEmptyMatches || tournament.status === "registration_open" ? [{ id: "matches", title: "Матчи", count: matches.length }] : []),
     ...playoffStages.map((stage) => ({ id: stage.id, title: stage.title, stage })),
     ...otherStages.map((stage) => ({ id: stage.id, title: stage.title, stage })),
     ...(tournament.discipline === "Dota 2" ? [{ id: "mvp", title: "MVP турнира" }] : []),
@@ -99,7 +99,9 @@ export function getTournamentModel(tournament, { includeEmptyMatches = false } =
     if (count) filters.push({ id, title, count });
   }
   return { stages, sections, matches, filters, finishedCount: matches.filter(isFinished).length,
-    defaultSection: getTournamentOutcome(tournament) ? "results" : matches.length || includeEmptyMatches ? "matches" : sections.find((section) => section.id === "info")?.id || sections[0]?.id,
+    defaultSection: getTournamentOutcome(tournament) ? "results"
+      : !matches.length && tournament.status === "registration_open" && sections.some((s) => s.id === "info") ? "info"
+      : matches.length || includeEmptyMatches ? "matches" : sections.find((section) => section.id === "info")?.id || sections[0]?.id,
     defaultPhase: "all" };
 }
 

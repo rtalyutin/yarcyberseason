@@ -240,3 +240,5 @@ body:has(.partners-page) { min-width: 0; }
   .partner-metrics { grid-template-columns: minmax(0,1fr); }
   .partner-primary-action { max-width: 100%; }
 }
+.partner-registry-heading a {color:inherit;text-underline-offset:.2em}
+.partner-registry-group + .partner-registry-heading {margin-top:42px}

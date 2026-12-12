@@ -4,10 +4,9 @@ import { community } from '../data/community.js';
 import { matchPath, matchStates, teamPath } from './community.js';
 import { currentTournament, getTournament, nextTournament } from '../data/tournaments/index.js';
 import { normalizePublicPath, PUBLIC_ORIGIN } from './public-routes.js';
-import { getTournamentOutcome, isArchive } from './tournament.js';
 
 const defaultImage = `${PUBLIC_ORIGIN}/assets/ycs-logo.jpg`;
-const homeDescription = 'Киберспортивные турниры Ярославля: расписание, результаты и команды ЯрКиберСезона.';
+const homeDescription = 'ЯрКиберСезон проводит киберспортивные турниры в Ярославле и онлайн. Расписание, команды, результаты и трансляции.';
 
 export function getPageMetadata(pathname) {
   const path = normalizePublicPath(pathname);
@@ -15,19 +14,13 @@ export function getPageMetadata(pathname) {
 
   if (path === '/corporate') return { ...base,
     title: 'ЯрКиберСезон — турнирный оператор в Ярославле',
-    description: 'Организуем открытые и корпоративные турниры по Dota 2 и CS2. Примеры проведённых турниров и прямая связь с организатором.',
+    description: 'Организуем открытые и корпоративные турниры по Dota 2, CS2 и игре «Мир танков». Примеры проведённых турниров и прямая связь с организатором.',
     image: `${PUBLIC_ORIGIN}/assets/corporate-tournament-stage.webp`,
   };
-  if (path === '/') {
-    const outcome = getTournamentOutcome(currentTournament);
-    return isArchive(currentTournament) ? { ...base, canonicalPath: '/',
-      title: `${outcome?.champion ? `${outcome.champion} — чемпион` : 'Итоги турнира'} · ${currentTournament.title} — ЯрКиберСезон`,
-      description: `${currentTournament.title}, ${currentTournament.dates.display}. Турнир завершён. ${outcome?.final ? `Грандфинал: ${outcome.final.team1} — ${outcome.final.team2}, ${outcome.final.score1}:${outcome.final.score2}.` : 'Результаты матчей и статистика игроков.'}`,
-    } : { ...base, canonicalPath: '/' };
-  }
+  if (path === '/') return base;
   if (path === '/player/profile') return { ...base, title: 'Карточка игрока — Лига цифровой экономики', description: 'Карточка игрока Лиги цифровой экономики: фото, никнейм и необязательное ФИО.', image: `${PUBLIC_ORIGIN}/assets/player-league/league-25.svg`, noindex: true };
   if (path === '/org' || path === '/orgs') return { ...base, canonicalPath: '/org', title: 'Матчи и капитаны · Организаторы — ЯрКиберСезон', description: 'Закрытая рабочая таблица организаторов ЯрКиберСезона.', noindex: true };
-  if (path === '/tournaments') return { ...base, title: 'Все турниры — ЯрКиберСезон', description: 'Турниры ЯрКиберСезона по Dota 2 и CS2: прямой доступ к матчам, командам, сетке и итогам каждого сезона.' };
+  if (path === '/tournaments') return { ...base, title: 'Все турниры — ЯрКиберСезон', description: 'Турниры ЯрКиберСезона по Dota 2, CS2 и игре «Мир танков». Прямой доступ к матчам, командам, сетке и итогам каждого сезона.' };
   if (path === '/results') return { ...base, title: 'Архив и результаты турниров — ЯрКиберСезон', description: 'Архив турниров ЯрКиберСезона в Ярославле: подтверждённые результаты и история соревнований.' };
   if (path === '/broadcasts') return { ...base, title: 'Трансляции турниров — ЯрКиберСезон', description: 'Страницы трансляций, расписание эфиров и записи матчей турниров ЯрКиберСезона.' };
   if (path === casterSchoolPath) return {

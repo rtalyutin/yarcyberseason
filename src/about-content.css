@@ -7,3 +7,4 @@
 .about-contact-links a:hover { color: var(--about-blue); }
 .about-contact-links a > span { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 760px) { .about-contact-links { width: 100%; gap: 8px; } }
+.about-page .about-intro a{color:inherit;text-decoration:underline;text-underline-offset:.2em}

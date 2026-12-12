@@ -24,6 +24,7 @@ const originalPartnerMarks = Object.freeze({
 });
 
 export function partnerLogo(partner) {
+  if (partner.tournamentId === 'mir-tankov-3x3-2026') return { src: partner.logoUrl, inverse: ['aula','drweb'].includes(partner.id) };
   if (originalPartnerMarks[partner.id]) return originalPartnerMarks[partner.id];
   // Prefer the original vector wordmark over the old raster on this page.
   const src = partner.homeLogoUrl || partner.logoUrl;

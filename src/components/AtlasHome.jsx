@@ -54,9 +54,11 @@ function Partner({ partner, official = false }) {
 }
 
 function HomePartners({ home }) {
+  if (!home.partners.length && !home.officialSupport.length && !home.finalPartners.length) return null;
   return <section className="atlas-home-section atlas-home-partners-section" aria-labelledby="atlas-partners-title">
-      <SectionHeading number="04" title="Партнёры сезона" id="atlas-partners-title"><InternalLink href="/partners">Проект в цифрах <span aria-hidden="true">→</span></InternalLink></SectionHeading>
-      <div className="atlas-home-partners" aria-label="Партнёры турнира">{home.partners.map((partner) => <Partner key={partner.id || partner.name} partner={partner} />)}</div>
+      <SectionHeading number="04" title={`Партнёры · ${home.featuredTournament.discipline}`} id="atlas-partners-title"><InternalLink href="/partners">Проект в цифрах <span aria-hidden="true">→</span></InternalLink></SectionHeading>
+      <p className="atlas-home-date">{home.featuredTournament.title} · {home.featuredTournament.dates?.display}</p>
+      {home.partners.length > 0 && <div className="atlas-home-partners" aria-label="Партнёры турнира">{home.partners.map((partner) => <Partner key={partner.id || partner.name} partner={partner} />)}</div>}
       {home.finalPartners.length > 0 && <div className="atlas-home-final-partners"><h3>Спасибо партнёрам финала</h3><ul>{home.finalPartners.map((partner) => { const url = safeHttps(partner.homeUrl || partner.url); return <li key={partner.id}>{url ? <a href={url} target="_blank" rel="noopener noreferrer">{partner.name} ↗</a> : partner.name}</li>; })}</ul></div>}
       {home.officialSupport.length > 0 && <div className="atlas-home-official-support"><h3>При поддержке</h3><div>{home.officialSupport.map((partner) => <Partner key={partner.id || partner.name} partner={partner} official />)}</div></div>}
     </section>;

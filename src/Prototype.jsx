@@ -146,7 +146,8 @@ function PageFrame({ children, navigate, path, theme, onThemeChange }) {
 
 
 function Footer({ path = '/' }) {
-  const tournament = getNavigationTournament(path) || currentTournament;
+  const tournament = getNavigationTournament(path);
+  const rules = tournament && regulationsByTournament[tournament.id];
   return <footer className="legal-footer container">
     <div className="legal-footer-grid">
       <div><p className="legal-company">{projectLegal.companyName}</p>
@@ -158,7 +159,7 @@ function Footer({ path = '/' }) {
         <a href="/about#requisites">Контакты и реквизиты</a>
         <a href="/webmcp">Данные для ИИ</a>
         <a href={projectLegal.privacyUrl} target="_blank" rel="noopener noreferrer">Политика обработки персональных данных <ArrowUpRight aria-hidden="true" /></a>
-        <a href={(tournament.eventCover && regulationsByTournament[tournament.id]?.url) || `/tournaments/${tournament.slug}#format`}>Регламент турнира</a>
+        {tournament ? <a href={rules?.url || `/tournaments/${tournament.slug}#format`}>{rules?.url ? rules.label : 'Условия турнира'}</a> : <a href="/tournaments">Турниры и регламенты</a>}
       </nav>
     </div>
     <p className="legal-copyright">{projectLegal.copyright}</p>
@@ -701,19 +702,13 @@ export function Prototype({ initialPath = "/" }) {
   }, []);
 
   useEffect(() => {
-    if (path === "/corporate") {
-      setTheme("corporate");
-      saveTheme("corporate");
-    }
-  }, [path]);
-
-  useEffect(() => {
     applyPageMetadata(isHomePath(path) && theme === "corporate" ? "/corporate" : path);
   }, [path, theme]);
 
   useEffect(() => {
     if (!window.location.hash) return;
-    const id = decodeURIComponent(window.location.hash.slice(1));
+    let id;
+    try { id = decodeURIComponent(window.location.hash.slice(1)); } catch { return; }
     const frame = window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ block: "start" }));
     return () => window.cancelAnimationFrame(frame);
   }, [path]);
@@ -726,7 +721,7 @@ export function Prototype({ initialPath = "/" }) {
     if (target.startsWith("#")) {
       window.history.pushState({}, "", target);
       window.dispatchEvent(new Event("hashchange"));
-      const element = document.querySelector(target);
+      const element = document.getElementById(target.slice(1));
       if (element) element.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
@@ -734,11 +729,12 @@ export function Prototype({ initialPath = "/" }) {
     if (destination.pathname === path && destination.hash) {
       window.history.pushState({}, "", `${destination.pathname}${destination.search}${destination.hash}`);
       window.dispatchEvent(new Event("hashchange"));
-      const id = decodeURIComponent(destination.hash.slice(1));
+      let id;
+      try { id = decodeURIComponent(destination.hash.slice(1)); } catch { return; }
       window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
       return;
     }
-    if (target === path) {
+    if (target === path && !window.location.search && !window.location.hash) {
       window.scrollTo({ top: 0, behavior: "smooth" });
       return;
     }

@@ -28,3 +28,50 @@
 .mt-cover:before{background:linear-gradient(90deg,#0e0e0e 36%,rgba(14,14,14,.38) 49%,transparent 73%)}.mt-cover-copy{width:100%;padding:20px 16px;min-height:271px;display:flex;flex-direction:column;justify-content:flex-end}.mt-brand{flex-direction:column;align-items:flex-start;gap:8px}.mt-brand img{width:126px}.mt-tournament .mt-cover h1{font-size:clamp(45px,9.8vw,56px);margin:18px 0 16px}.mt-actions{gap:10px 14px}.mt-actions a:not(.mt-register){font-size:14px}.mt-tournament .mt-register{min-height:40px;padding:9px 12px;font-size:16px}
 .mt-facts{grid-template-columns:1.24fr 1fr;padding:2px 16px}.mt-facts div{padding:8px 0;border:0}.mt-facts div:nth-child(n+3){border-top:1px solid #383a3c}.mt-facts dd{font-size:16px}.mt-facts dt{font-size:13px}.mt-body{padding-block:22px 29px}.mt-intro,.mt-rewards{grid-template-columns:1fr;gap:16px}.mt-partners{grid-template-columns:repeat(6,1fr)}.mt-partners div{grid-column:span 3}.mt-partners div:nth-child(n+3){grid-column:span 2}.mt-partners img{height:34px}
 }
+/* This event keeps its own palette, including when a light site theme is active. */
+.site-shell[data-ycs-theme][data-event-cover="mir-tankov"] .mt-tournament {
+  --ycs-text:#f9f9f9;
+  --inside-text:#f9f9f9;
+  color-scheme:dark;
+  color:var(--ycs-text);
+}
+.site-shell[data-theme] .mt-tournament :is(h1,h2,h3){color:#fafafa}
+.mt-tournament :is(a,button,select):focus-visible{outline:3px solid #ffc797;outline-offset:3px}
+.mt-tournament .mt-tabs a:focus-visible{outline-offset:-3px}
+.mt-tournament .mt-tabs a[aria-current]{color:#fff;border-color:#ff691f}
+.mt-tournament .mt-tabs a:hover{color:#ffb991}
+.mt-tabs{scroll-padding-inline:1rem}
+.mt-tournament [id]{scroll-margin-top:5rem}
+.mt-pdf-pending{display:inline-flex;align-items:center;gap:6px;color:#dedede;font:500 15px MTEvent,Arial,sans-serif}
+.mt-cover:before{background:linear-gradient(90deg,#0e0e0e 34%,rgba(14,14,14,.91) 42%,rgba(14,14,14,.64) 49%,transparent 66%)}
+.mt-actions{max-width:535px}
+.mt-jumps{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:18px}
+.mt-rules{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(20px,5vw,85px)}
+.mt-rules p{margin-top:14px;max-width:65ch}
+.mt-rules a,.mt-jumps a,.mt-back{color:#ffaf87;text-underline-offset:4px;text-decoration:underline}
+.mt-back{margin-top:16px;background:none;border:none;padding:6px 0;font:inherit;cursor:pointer}
+.mt-example{align-self:start;padding:20px;background:#1a1c20;border-top:3px solid #ff691f}
+.mt-example label,.mt-example dl>div{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.mt-example label{font:650 20px MTEvent,sans-serif;margin-bottom:12px;flex-wrap:wrap}
+.mt-example select{border:1px solid #878a90;color:white;background:#101115;font:500 17px MTEvent,sans-serif;padding:9px}
+.mt-example dl>div{border-bottom:1px solid #44474d;padding:7px 0}
+.mt-example dd{font:700 29px MTEvent,sans-serif;color:#ffa171}.mt-example p{font-size:14px}
+.mt-mvp>div{min-width:0}.mt-mvp p{margin-top:6px;line-height:1.35}
+@media(max-width:980px){
+  .mt-actions{max-width:320px}
+  .mt-cover:before{background:linear-gradient(90deg,#0e0e0e 30%,rgba(14,14,14,.82) 52%,transparent 82%)}
+  .mt-mvp img{width:37%}.mt-info dl>div{grid-template-columns:105px minmax(0,1fr)}
+}
+@media(max-width:700px){
+  .mt-cover:before{background:linear-gradient(90deg,#0e0e0e 21%,rgba(14,14,14,.81) 54%,rgba(14,14,14,.56) 72%,transparent 96%),linear-gradient(transparent 46%,#0e0e0e 89%)}
+  .mt-cover h1{text-shadow:0 1px 5px #090909}
+  .mt-rules{grid-template-columns:1fr}
+  .mt-pdf-pending{font-size:14px}
+  .mt-tournament .mt-register{white-space:normal;text-align:center;max-width:100%}
+  .mt-tournament .mt-tabs{padding-inline:16px}
+  .mt-info dl>div{grid-template-columns:100px minmax(0,1fr)}
+  .mt-intro dl>div:last-child{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+  .mt-info .mt-register{font-size:15px}
+  .mt-facts dd{font-size:clamp(14px,4.35vw,16px)}
+}
+.site-shell[data-ycs-theme][data-event-cover="mir-tankov"] .legal-footer{margin-top:0}

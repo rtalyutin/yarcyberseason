@@ -8,6 +8,18 @@ export const projectLegal = Object.freeze({
   privacyUrl: 'https://ycs.bar/docs/' + encodeURIComponent('Политика_в_отношении_обработки_персональных_данных.pdf'),
 });
 
+// The five logos and the award descriptions are from the tournament's own page.
+export const tankPartners = Object.freeze([
+  ['aula', 'AULA', 'Клавиатуры и мыши для призёров'],
+  ['drweb', 'Dr.Web', 'Лицензии для участников'],
+  ['fragstore', 'FragStore', 'Кресло для MVP турнира'],
+  ['curling', 'Ярославский кёрлинг-клуб'],
+  ['ministry', 'Министерство спорта Ярославской области'],
+].map(([id, name, description]) => Object.freeze({
+  id, name, description, tournamentId: 'mir-tankov-3x3-2026', scope: 'tournament', confirmed: true,
+  logoUrl: '/assets/mir-tankov-3x3/' + id + '.png',
+})));
+
 const currentPartnerTournamentId = 'dota2-autumn-2026';
 const partner = (record) => Object.freeze({
   confirmed: true,

@@ -1,3 +1,4 @@
+import { regulationReady } from './scripts/tanks-regulation.mjs';
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { createWebMcpDataVersion } from './scripts/data-version.mjs';
@@ -8,6 +9,7 @@ const buildGeneratedAt = process.env.YCS_BUILD_GENERATED_AT || new Date().toISOS
 
 export default defineConfig({
   define: {
+    __TANKS_V4_READY__: JSON.stringify(regulationReady()),
     __YCS_DATA_VERSION__: JSON.stringify(dataVersion),
     __YCS_BUILD_GENERATED_AT__: JSON.stringify(buildGeneratedAt),
   },

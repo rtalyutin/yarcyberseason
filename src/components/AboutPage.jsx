@@ -24,7 +24,7 @@ export function AboutPage({ people = organizers }) {
       <div className="about-hero-copy">
         <p className="about-kicker">ЯрКиберСезон / О проекте</p>
         <h1 id="about-title">Ярославль<br /><span>играет.</span></h1>
-        <p className="about-intro">ЯрКиберСезон — проект киберспортивных турниров по Dota 2 и CS2 в Ярославле. Здесь собраны расписание, команды, турнирные сетки, результаты и трансляции.</p>
+        <p className="about-intro">Проводим турниры в Ярославле и онлайн. В <a href="/results">архиве</a> собраны матчи по Dota 2 и CS2. Зимой 2026/27 в программу вошёл <a href="/tournaments/mir-tankov-3x3-2026">«Мир танков» 3×3</a>. <a href="/partners#next-season">Планы на 2027 год</a> публикуем отдельно.</p>
         <a className="about-jump" href="#organizers">Организаторы <ArrowDownRight aria-hidden="true" /></a>
       </div>
       <div className="about-manifesto" aria-hidden="true">

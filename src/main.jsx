@@ -17,7 +17,7 @@ async function boot() {
       await mountMiniApp(root);
     } else {
       const [{ App }] = await Promise.all([import("./App.jsx"), import("./styles.css")]);
-      const app = <React.StrictMode><App initialPath={window.location.pathname} /></React.StrictMode>;
+      const app = <React.StrictMode><App initialPath={window.location.pathname} initialTheme={rootNode.dataset.initialTheme} /></React.StrictMode>;
       if (prerendered) root = hydrateRoot(rootNode, app);
       else root.render(app);
     }

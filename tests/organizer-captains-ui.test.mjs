@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { prerenderToNodeStream } from 'react-dom/static';
+import { text } from 'node:stream/consumers';
 import { createServer } from 'vite';
 
 test('organizer aliases expose only the login shell and stay outside indexing', async () => {
@@ -10,7 +12,8 @@ test('organizer aliases expose only the login shell and stay outside indexing', 
     const { App } = await server.ssrLoadModule('/src/App.jsx');
     const { getPageMetadata } = await server.ssrLoadModule('/src/lib/page-metadata.js');
     for (const path of ['/org', '/orgs', '/org/']) {
-      const html = renderToStaticMarkup(React.createElement(App, { initialPath: path }));
+      const { prelude } = await prerenderToNodeStream(React.createElement(App, { initialPath: path }));
+      const html = await text(prelude);
       assert.match(html, /Доступ организаторов/);
       assert.doesNotMatch(html, /orgs-captain-registry/);
       assert.doesNotMatch(html, /Страница не найдена/);

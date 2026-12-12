@@ -1,3 +1,4 @@
+import { standardTextFaces } from './scripts/ycs-fonts.mjs';
 import {reviewEnabled,reviewArt} from './scripts/ycs-review.mjs';
 import { archive, archiveVersion, migrated, stripUnverifiedLinks } from './scripts/ycs-archive.mjs';
 import { regulationReady } from './scripts/tanks-regulation.mjs';
@@ -32,5 +33,6 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
+  css: { postcss: { plugins: [standardTextFaces()] } },
   plugins: [reviewArt(),stripUnverifiedLinks(),react()],
 });

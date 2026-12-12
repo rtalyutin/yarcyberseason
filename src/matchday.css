@@ -137,7 +137,7 @@
 [data-theme="dota2"] .md2-date-navigation { background: #0c1b18; border: 1px solid var(--md2-rule); box-shadow: inset 0 0 0 4px #070e0b; }
 [data-theme="dota2"] .md2-days [aria-selected="true"] { box-shadow: inset 0 0 0 2px #68be9970; }
 [data-theme="dota2"] .md2-panel { background-image: var(--md2-material); background-size: cover; background-blend-mode: soft-light; box-shadow: inset 0 0 0 4px #070e0b, inset 0 0 0 5px #8f794149; border-color: #a18a55; }
-[data-theme="dota2"] .md2-panel::after { content: ''; position: absolute; inset: 0; border: 14px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.png') 210 / 20px; pointer-events: none; }
+[data-theme="dota2"] .md2-panel::after { content: ''; position: absolute; inset: 0; border: 14px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.webp') 210 / 20px; pointer-events: none; }
 [data-theme="dota2"] :is(.md2-section-heading h2, .md2-sidebar h2, .md2-empty h2) { text-transform: none; font-weight: 400; font-size: clamp(27px, 2.4vw, 40px); }
 [data-theme="dota2"] .md2-section-heading > span { background-image: url('/assets/atlas/decorSVG/dota2-divider.svg'); }
 [data-theme="dota2"] .md2-time time { color: #f0d590; font-family: var(--md2-title); font-weight: 400; }

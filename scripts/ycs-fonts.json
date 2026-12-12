@@ -1,0 +1,30 @@
+{
+  "ranges": "U+0000-00FF,U+016B,U+0300-036F,U+0400-045F,U+0490-0491,U+2000-206F,U+20AC,U+20BD,U+2116,U+2122,U+2190-2199,U+21B5,U+2212,U+221E,U+2248,U+2260,U+2264-2265,U+25A0,U+25CF,U+2605-2606,U+2713-2717,U+2726,U+FEFF,U+FFFD",
+  "files": {
+    "DejaVuSans-Bold.woff2": {
+      "source": "56ede5fca944e50dfffbea68b0bd33513338dbc995557d27241ff5b3b4b48234",
+      "subset": "436cee3dd0cbcafaae0f7c57959f59d09457ca2d7aad26803001d16f1bcc1c59",
+      "characters": 523
+    },
+    "DejaVuSans-Regular.woff2": {
+      "source": "59e21151cfbbb1ada86e1db778c69aca42014d8781e96a5a1d2e59e9e975a5b7",
+      "subset": "879bba2f05fcca046f1cb1527003ea04b3845dc209379f5f86874dbdd1cd476a",
+      "characters": 523
+    },
+    "DejaVuSerif.woff2": {
+      "source": "6f5cf928a23b6b2e0ba0a454e9f47e3c74de60bb0b816bb423e561e39ee7b3e9",
+      "subset": "9fe9a9b4ad37f43c18351d14c674e0e4d0e270faf0c91b47f62646fce975eca1",
+      "characters": 470
+    },
+    "RobotoCondensed-Italic.woff2": {
+      "source": "7e395a2e4fea7a37c7f88ee8956fdece61a90edcf747cbdcded0812e9bee6aec",
+      "subset": "1f9c2897b181229a86a0eae5f661116d80a7458dbad001250fc25822c6c4d135",
+      "characters": 349
+    },
+    "RobotoCondensed.woff2": {
+      "source": "83fcc1910d501a96dd91b9d322bbe27172eb3dc61c6d87b2b338b9510d6d9fe0",
+      "subset": "0f2ca9e73c789d25b63a301009f01f2c1eb54b1ba863bc52215953f96c47ae73",
+      "characters": 349
+    }
+  }
+}

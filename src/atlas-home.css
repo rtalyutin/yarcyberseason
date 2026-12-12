@@ -83,7 +83,7 @@
 .site-shell[data-theme='cs2'] .atlas-home-button { clip-path: polygon(9px 0, 100% 0, 100% calc(100% - 9px), calc(100% - 9px) 100%, 0 100%, 0 9px); }
 .site-shell[data-theme='cs2'] .atlas-home-card-scene { opacity: .65; }
 .site-shell[data-theme='dota2'] .atlas-home h1, .site-shell[data-theme='dota2'] .atlas-home h2, .site-shell[data-theme='dota2'] .atlas-home h3, .site-shell[data-theme='dota2'] .atlas-home-score { font-weight: 400; font-synthesis: none; }
-.site-shell[data-theme='dota2'] .atlas-home-panel { border: 10px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.png') 210 / 24px / 0 stretch; padding: 17px 20px; }
+.site-shell[data-theme='dota2'] .atlas-home-panel { border: 10px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.webp') 210 / 24px / 0 stretch; padding: 17px 20px; }
 .site-shell[data-theme='dota2'] .atlas-home-section-heading { border-bottom-color: var(--ycs-bronze); }
 .site-shell[data-theme='dota2'] .atlas-home-section-heading::after { content: ''; position: absolute; left: 50%; bottom: -5px; width: 9px; height: 9px; background: var(--ycs-bronze); transform: rotate(45deg); }
 .site-shell[data-theme='dota2'] .atlas-home-section-heading > span { color: var(--ycs-bronze); font-weight: 400; }

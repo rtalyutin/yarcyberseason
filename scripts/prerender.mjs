@@ -4,6 +4,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { pageHead } from './ycs-page-assets.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const clientDirectory = path.join(root, 'dist/client');
@@ -18,6 +19,8 @@ const server = await createServer({
   server: { middlewareMode: true },
 });
 const { listPublicRoutes, normalizePublicPath, PUBLIC_ORIGIN } = await server.ssrLoadModule('/src/lib/public-routes.js');
+const { getTournament } = await server.ssrLoadModule('/src/data/tournaments/index.js');
+const resources = JSON.parse(process.env.YCS_RENDER_ASSETS || '{}');
 const { getPageMetadata } = await server.ssrLoadModule('/src/lib/page-metadata.js');
 
 function escapeHtml(value) {
@@ -37,12 +40,12 @@ function withMetadata(source, metadata) {
   ].map(([key, value]) => `<meta property="${key}" content="${escapeHtml(value)}" />`).join('\n    ');
   const robots = metadata.noindex ? '<meta name="robots" content="noindex,follow" />' : '';
   return source
-    .replace(/\s*<title>[\s\S]*?<\/title>/i, `\n    ${title}`)
-    .replace(/\s*<meta name="description"[^>]*>/i, `\n    ${description}`)
+    .replace(/\s*<title>[\s\S]*?<\/title>/i, () => `\n    ${title}`)
+    .replace(/\s*<meta name="description"[^>]*>/i, () => `\n    ${description}`)
     .replace(/\s*<link rel="canonical"[^>]*>/i, '')
     .replace(/\s*<meta property="og:[^"]+"[^>]*>/gi, '')
     .replace(/\s*<meta name="robots"[^>]*>/i, '')
-    .replace('</head>', `    ${canonical}\n    ${openGraph}\n    ${robots}\n  </head>`);
+    .replace('</head>', () => `    ${canonical}\n    ${openGraph}\n    ${robots}\n  </head>`);
 }
 
 function outputPath(pathname) {
@@ -86,10 +89,33 @@ try {
     const pathname = normalizePublicPath(item.pathname);
     const markup = await renderPage(React.createElement(React.StrictMode, null,
       React.createElement(App, { initialPath: pathname })));
+    const alternatives = [];
+    if (pathname === '/') {
+      // Only the home layouts are substantially different. Inert templates use the
+      // identical snapshot, no network and the same component as hydration.
+      for (const initialTheme of ['dota2', 'corporate']) {
+        const content = await renderPage(React.createElement(React.StrictMode, null,
+          React.createElement(App, { initialPath: pathname, initialTheme })));
+        alternatives.push('<template id="home-' + initialTheme + '">' + content + '</template>');
+      }
+      alternatives.push(`<script>
+        (() => {
+          try {
+            const theme = localStorage.getItem('ycs-theme');
+            if (theme !== 'dota2' && theme !== 'corporate') return;
+            const root = document.getElementById('root');
+            root.replaceChildren(document.getElementById('home-' + theme).content);
+            root.dataset.initialTheme = theme;
+          } catch { /* The default remains fully usable without storage. */ }
+        })();
+      </script>`);
+    }
     const metadata = getPageMetadata(pathname);
-    const html = withMetadata(shell, metadata).replace(
+    const head = pageHead(resources, pathname, getTournament);
+    const styled = shell.replace('</head>', '    ' + head + '\n  </head>');
+    const html = withMetadata(styled, metadata).replace(
       '<div id="root"></div>',
-      `<div id="root" data-prerendered="true" data-prerender-path="${escapeHtml(pathname)}">${markup}</div>`,
+      () => `<div id="root" data-prerendered="true" data-prerender-path="${escapeHtml(pathname)}">${markup}</div>${alternatives.join('')}`,
     );
     if (!html.includes('data-prerendered="true"')) throw new Error(`Could not insert prerendered root for ${pathname}`);
     const target = outputPath(pathname);

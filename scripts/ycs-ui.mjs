@@ -45,7 +45,78 @@ async function audit(page, label, theme, width, image = true) {
       animations: 'disabled',
     });
 }
+async function staticContent() {
+  const context = await browser.newContext({
+    javaScriptEnabled: false,
+    viewport: { width: 360, height: 820 },
+  });
+  const page = await context.newPage();
+  await context.route('**/*', (r) => (new URL(r.request().url()).origin === base ? r.continue() : r.abort()));
+  for (const path of ['/', '/corporate', root, '/matches', '/orgs', '/webmcp']) {
+    await page.goto(base + path);
+    const theme = path === '/corporate' ? 'corporate' : 'cs2';
+    assert.equal(await page.locator('.site-shell').count(), 1);
+    assert.ok((await page.locator('head link[rel=stylesheet]').count()) >= 3);
+    if (path === '/orgs') {
+      await page.getByLabel('Логин').waitFor();
+      assert.equal(await page.locator('tbody').count(), 0);
+    }
+    if (path === root) await page.locator('.mt-register').first().waitFor();
+    if (path === '/') {
+      assert.equal(await page.locator('main').count(), 1);
+      assert.equal(
+        await page.locator('head link[href*="OrganizerPage"],head link[href*="TournamentOrder"]').count(),
+        0,
+      );
+    }
+    if (path === '/corporate') await page.locator('#order').waitFor();
+    await audit(page, 'static-' + (path.slice(1).replaceAll('/', '-') || 'home'), theme, 360, false);
+  }
+  await context.close();
+}
+async function independentLoads() {
+  const context = await browser.newContext({
+    viewport: { width: 1440, height: 940 },
+    reducedMotion: 'reduce',
+  });
+  const page = await context.newPage();
+  context.setDefaultTimeout(7500);
+  await page.clock.setFixedTime(new Date('2026-12-12T09:00:00Z'));
+  let dropped = false;
+  await context.route('**/*', (r) => {
+    const url = new URL(r.request().url());
+    if (url.origin !== base) return r.abort();
+    if (/\/TournamentOrder-[\w-]+\.js$/.test(url.pathname)) {
+      dropped = true;
+      return r.abort();
+    }
+    return r.continue();
+  });
+  await page.goto(base + '/');
+  await page.getByRole('heading', { level: 1 }).first().waitFor();
+  const fonts = await page.evaluate(async () => {
+    const load = async (text) =>
+      (await document.fonts.load('16px "YCS Sans"', text)).map((f) => f.unicodeRange);
+    return { normal: await load('Кубок ЯКС'), extra: await load('α') };
+  });
+  assert.ok(fonts.normal.length > 0 && fonts.extra.length > 0);
+  assert.notDeepEqual(fonts.normal, fonts.extra);
+  assert.equal(dropped, false);
+  await page.goto(base + '/corporate');
+  await page
+    .locator('.ycs-loading-section[role=alert]')
+    .getByRole('link', { name: 'Написать организатору' })
+    .waitFor();
+  assert.ok(dropped);
+  await page.locator('.operator-hero h1').waitFor();
+  await page.locator('.operator-hero a[href^="https://t.me/"]').first().waitFor();
+  assert.equal(await page.locator('input[type=password]').count(), 0);
+  await audit(page, 'service-unavailable', 'corporate', 1440, false);
+  await context.close();
+}
 try {
+  await staticContent();
+  await independentLoads();
   for (const width of [360, 768, 1440]) {
     const context = await browser.newContext({
       viewport: { width, height: width === 360 ? 820 : 1000 },
@@ -71,6 +142,8 @@ try {
       };
       await open(theme === 'corporate' ? '/corporate' : '/');
       await audit(page, 'home', theme, width);
+      if (theme === 'dota2')
+        assert.equal(await page.locator('#root').getAttribute('data-initial-theme'), 'dota2');
       const official = page.locator('a[href="' + tank.primaryAction.target + '"]');
       await official.first().waitFor();
       assert.equal(await official.first().getAttribute('target'), '_blank');

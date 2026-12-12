@@ -4,7 +4,7 @@ import { enabled as catalogEnabled } from './api/ycs/transport.js';
 import { PublicReady } from './api/ycs/public.js';
 import { useCatalog } from './api/ycs/useCatalog.js';
 import { communityRoute } from './lib/community-routes.js';
-import { CalendarPage } from './components/CalendarPage.jsx';
+import { LazySection } from './components/LazySection.jsx';
 import { CatalogNotice, EmptyCatalog } from './components/CatalogNotice.jsx';
 import { useLceResults } from './lib/lce-results-client.js';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -34,7 +34,7 @@ import { AboutPage } from "./components/AboutPage.jsx";
 import { PreparationPage } from "./components/PreparationPage.jsx";
 import { preparationPath } from "./lib/preparation.js";
 import { casterSchoolPath } from "./lib/caster-school.js";
-import { PartnersPage } from "./components/PartnersPage.jsx";
+
 import { BroadcastLinks, MatchCasters } from "./components/BroadcastLinks.jsx";
 import { getTournamentBroadcasts, isClosedBroadcast } from "./lib/home-board.js";
 import "./content-refresh.css";
@@ -58,6 +58,8 @@ import {
 } from "./data/tournaments/index.js";
 
 const isHomePath = (path) => path === "/" || path === "/corporate";
+const CalendarPage = lazy(() => import('./components/CalendarPage.jsx').then(module => ({default: module.CalendarPage})));
+const PartnersPage = lazy(() => import('./components/PartnersPage.jsx').then(module => ({default: module.PartnersPage})));
 const CommunitySection=lazy(()=>import('./components/CommunitySection.jsx'));
 const CasterSchoolPage = lazy(() => import('./components/CasterSchoolPage.jsx'));
 
@@ -684,9 +686,9 @@ function NotFound({ navigate }) {
   return <main><PageIntro eyebrow="404" title={<>Маршрут<br /><span>не найден</span></>} body="Откройте список турниров и выберите нужный сезон." action={{ label: "Все турниры", target: "/tournaments" }} navigate={navigate} /></main>;
 }
 
-export function Prototype({ initialPath = "/" }) {
+export function Prototype({ initialPath = "/", initialTheme = "cs2" }) {
   const [path, setPath] = useLocationPath(initialPath);
-  const [preferredTheme, setTheme] = useState("cs2");
+  const [preferredTheme, setTheme] = useState(() => normalizeTheme(initialTheme));
   const theme = path === "/corporate" ? "corporate" : preferredTheme;
   const view=useCatalog(path);
   const dotaResults = useDotaResults(!catalogEnabled);
@@ -765,14 +767,14 @@ export function Prototype({ initialPath = "/" }) {
     if ((!currentTournament && path === '/broadcasts') || (!nextTournament && path === '/tournaments/next')) return <TournamentDirectory />;
     if (isHomePath(path)) return <><AtlasHome theme={theme} /><Footer /></>;
     const section=catalogEnabled&&communityRoute(path);
-    if(section)return <Suspense fallback={<main className="season-page" role="status">Загружаем раздел…</main>}><CommunitySection key={path} section={section} /></Suspense>;
-    if (path === "/matches") return <CalendarPage />;
+    if(section)return <LazySection key={path} loading="Загружаем раздел…"><CommunitySection section={section} /></LazySection>;
+    if (path === "/matches") return <LazySection key={path} loading="Загружаем календарь…"><CalendarPage /></LazySection>;
     if (path === "/tournaments") return <TournamentDirectory key="all-tournaments" />;
     if (path === "/results") return <TournamentDirectory key="archived-tournaments" archivedOnly />;
     if (path === "/broadcasts") return <BroadcastsPage navigate={navigate} />;
     if (path === casterSchoolPath) return <Suspense fallback={<p role="status">Загружаем школу кастеров…</p>}><CasterSchoolPage /></Suspense>;
     if (path === preparationPath) return <PreparationPage />;
-    if (path === "/partners") return <PartnersPage navigate={navigate} />;
+    if (path === "/partners") return <LazySection key={path} loading="Загружаем информацию о партнёрах…"><PartnersPage navigate={navigate} /></LazySection>;
     if (path.replace(/\/$/, "") === "/about") return <AboutPage />;
     if (path === "/tournaments/next") return <TournamentPage tournament={nextTournament} navigate={navigate} theme={theme} />;
     const matchdayRoute = path.match(/^\/tournaments\/([a-z0-9-]+)\/matchday\/?$/);

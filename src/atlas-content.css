@@ -117,7 +117,7 @@
   border: 12px solid transparent; border-image: url('/assets/atlas/decorSVG/cs2-panel.svg') 28 / 12px stretch;
 }
 .site-shell[data-theme='dota2'] :is(.directory-card,.tn-podium li,.tn-final-result,.tn-arena-match,.tn-participant-list li,.tournament-perk-card,.tp-entry,.tp-match,.tp-trophies,.partner-audience-source,.partner-registry-card,.broadcast-match-card,.mc-series-award,.mc-map-tile,.mc-map-summary,.mc-mvp,.mc-clip,.dota-mvp-identity,.sp-rules,.sp-inspector) {
-  border: 12px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.png') 210 / 22px stretch;
+  border: 12px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.webp') 210 / 22px stretch;
 }
 .site-shell[data-theme='corporate'] :is(.directory-card,.tn-podium li,.tn-final-result,.tn-arena-match,.tn-participant-list li,.tournament-perk-card,.tp-entry,.tp-match,.tp-trophies,.partner-audience-source,.partner-registry-card,.broadcast-match-card,.mc-series-award,.mc-map-tile,.mc-map-summary,.mc-mvp,.mc-clip,.dota-mvp-identity,.sp-rules,.sp-inspector) {
   border: 0; border-top: 2px solid var(--ac-text); border-bottom: 1px solid var(--ac-rule); background: transparent; box-shadow: none;
@@ -174,7 +174,7 @@
 .site-shell[data-theme='corporate'] .ds-path--5 { --ds-accent: #71469c; }
 .site-shell[data-theme] .ds-table-frame { padding: 12px; background: var(--ac-surface); border: 1px solid var(--ac-edge); }
 .site-shell[data-theme='cs2'] .ds-table-frame { border: 12px solid transparent; border-image: url('/assets/atlas/decorSVG/cs2-panel.svg') 28 / 12px stretch; }
-.site-shell[data-theme='dota2'] .ds-table-frame { border: 12px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.png') 210 / 22px stretch; }
+.site-shell[data-theme='dota2'] .ds-table-frame { border: 12px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.webp') 210 / 22px stretch; }
 .site-shell[data-theme='corporate'] .ds-table-frame { padding: 0; border: 0; border-top: 2px solid var(--ac-text); }
 .site-shell[data-theme] .ds-table caption { color: var(--ac-text); background: var(--ac-surface); font-family: var(--ac-heading); }
 .site-shell[data-theme] .ds-footnote { color: var(--ac-muted); }
@@ -264,7 +264,7 @@
 .site-shell[data-theme='dota2'] .match-center .mc-title { font-weight: 400; }
 .site-shell[data-theme] .match-center .mc-scoreboard { width: 100%; margin: 0; padding: 22px; gap: 22px; grid-template-columns: minmax(0,1fr) minmax(160px,.7fr) minmax(0,1fr); color: var(--ac-text); text-shadow: none; background: var(--ac-surface); border: 1px solid var(--ac-edge); }
 .site-shell[data-theme='cs2'] .match-center .mc-scoreboard { border: 12px solid transparent; border-image: url('/assets/atlas/decorSVG/cs2-panel.svg') 28 / 12px stretch; background-image: url('/assets/atlas/textures/cs2-metal.webp'); background-size: cover; }
-.site-shell[data-theme='dota2'] .match-center .mc-scoreboard { border: 12px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.png') 210 / 24px stretch; background-image: url('/assets/atlas/textures/dota2-stone.webp'); background-size: cover; }
+.site-shell[data-theme='dota2'] .match-center .mc-scoreboard { border: 12px solid transparent; border-image: url('/assets/atlas/decor/dota2-frame.webp') 210 / 24px stretch; background-image: url('/assets/atlas/textures/dota2-stone.webp'); background-size: cover; }
 .site-shell[data-theme='corporate'] .match-center .mc-scoreboard { border: 0; border-top: 2px solid var(--ac-text); border-bottom: 1px solid var(--ac-rule); background: transparent; }
 .site-shell[data-theme] .match-center .mc-team { padding-top: 0; }
 .site-shell[data-theme] .match-center .mc-team>a,.site-shell[data-theme] .match-center .mc-team>span { flex-direction: row; justify-content: center; gap: 16px; }

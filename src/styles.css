@@ -4099,3 +4099,6 @@ a {
  .legal-requisites dd { margin-bottom:14px; }
  .registration-documents > div { flex-direction:column; gap:10px; }
 }
+
+.ycs-loading-section {width:min(68rem, 92%); margin:2rem auto; padding:24px; color:var(--ycs-text, inherit); line-height:1.55; overflow-wrap:anywhere}
+.ycs-loading-section a {display:inline-flex; margin:12px 24px 0 0; color:inherit; text-decoration:underline; text-underline-offset:4px}

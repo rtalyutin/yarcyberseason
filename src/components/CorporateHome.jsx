@@ -1,7 +1,7 @@
-import { TournamentOrder } from './TournamentOrder.jsx';
+import { LazySection } from './LazySection.jsx';
 import { initialOrder, orderHref } from '../lib/tournament-order.js';
 import { PreparationLink } from './PreparationLink.jsx';
-import { useRef } from 'react';
+import { lazy, useRef } from 'react';
 import { ArrowUpRight, X } from '@phosphor-icons/react';
 import { projectContent } from '../data/project-content.js';
 import { getTournament } from '../data/tournaments/index.js';
@@ -17,6 +17,9 @@ import {
 import { homeSeason, publicResult } from '../lib/home-season.js';
 
 // Editorial selection. Dates, participants, fixtures and outcomes stay with the tournament.
+const TournamentOrder = lazy(() =>
+  import('./TournamentOrder.jsx').then(module => ({ default: module.TournamentOrder })),
+);
 const cases = [
   { slug: 'cs2-lce-november-2026', title: 'Лига цифровой экономики' },
   { slug: 'dota2-autumn-2026', title: 'ЯрКиберСезон · Осень' },
@@ -162,7 +165,12 @@ export function CorporateHome({ children }) {
       {season.notices.map((t) => (
         <SeasonNotice key={t.id} t={t} liveGames={season.liveGames} />
       ))}
-      <TournamentOrder examples={examples} />
+      <LazySection
+        loading="Загружаем варианты заказа…"
+        fallback={<a id="order" href={projectContent.contactTelegramUrl} rel="noreferrer" target="_blank">Написать организатору</a>}
+      >
+        <TournamentOrder examples={examples} />
+      </LazySection>
       {examples.length > 0 && (
         <section className="operator-cases" aria-labelledby="operator-cases-title">
           <header>

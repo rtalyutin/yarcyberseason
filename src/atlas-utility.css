@@ -71,12 +71,12 @@
 .atlas-utility-shell[data-theme] .webmcp-page h2 { padding-bottom:14px; border-bottom:1px solid var(--utility-rule); }
 .atlas-utility-shell[data-theme] .webmcp-catalog article { background:var(--utility-panel); border:1px solid var(--utility-rule); border-top:3px solid var(--utility-accent); padding:20px; min-width:0; }
 .atlas-utility-shell[data-theme="cs2"] .webmcp-catalog article { background-image:url('/assets/atlas/textures/cs2-metal.webp'); background-size:cover; }
-.atlas-utility-shell[data-theme="dota2"] .webmcp-catalog article { border:12px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.png') 210 / 20px stretch; padding:16px; }
+.atlas-utility-shell[data-theme="dota2"] .webmcp-catalog article { border:12px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.webp') 210 / 20px stretch; padding:16px; }
 .atlas-utility-shell[data-theme="corporate"] .webmcp-catalog article { background:transparent; border-inline:0; border-top:2px solid var(--utility-text); }
 .atlas-utility-shell[data-theme="dota2"] .webmcp-page h2 { border-image:url('/assets/atlas/decorSVG/dota2-divider.svg') 0 0 8 / 0 0 8px stretch; }
 /* Organizer authentication, rows and operations keep the existing contracts. */
 .atlas-utility-shell[data-theme] .orgs-login { background:var(--utility-panel); border:1px solid var(--utility-rule); border-top:3px solid var(--utility-accent); padding:32px; max-width:460px; margin-block:64px; }
-.atlas-utility-shell[data-theme="dota2"] .orgs-login { border:16px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.png') 210 / 28px stretch; background-image:url('/assets/atlas/textures/dota2-stone.webp'); background-size:cover; }
+.atlas-utility-shell[data-theme="dota2"] .orgs-login { border:16px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.webp') 210 / 28px stretch; background-image:url('/assets/atlas/textures/dota2-stone.webp'); background-size:cover; }
 .atlas-utility-shell[data-theme="corporate"] .orgs-login { background:transparent; border-inline:0; border-bottom:0; border-top:2px solid var(--utility-text); padding-inline:0; }
 .atlas-utility-shell[data-theme] :is(.orgs-login>p:not(.orgs-eyebrow),.orgs-page label,.orgs-title p:not(.orgs-eyebrow),.orgs-sync small,.orgs-table-caption,.orgs-table small,.orgs-table .orgs-note,.orgs-missing,.orgs-cell-label,.orgs-common .orgs-names,.orgs-columns-heading p,.orgs-captain-heading p,.orgs-captain-team small,.orgs-captain-match header>small,.orgs-captain-time small,.orgs-captain-claims small,.orgs-captain-claims h4) { color:var(--utility-muted); }
 .atlas-utility-shell[data-theme] :is(.orgs-table-caption>span:first-child,.orgs-columns-list label,.orgs-captain-claims li p) { color:var(--utility-text); }
@@ -102,7 +102,7 @@
 .atlas-utility-shell[data-theme] :is(.fm-intro p,.fm-fields label,.fm-total span,.fm-meta,.fm-round-title>span,.fm-table-head,.fm-pair small,.fm-note,.fm-footer,.fm-summary span,.fm-status,.fm-bars>div) { color:var(--utility-muted); }
 .atlas-utility-shell[data-theme] :is(.fm-form fieldset,.fm-case) { background:var(--utility-panel); border-color:var(--utility-rule); border-radius:var(--utility-radius); }
 .atlas-utility-shell[data-theme] .fm-form fieldset { border-top:3px solid var(--utility-accent); padding:22px; }
-.atlas-utility-shell[data-theme="dota2"] :is(.fm-form fieldset,.fm-case) { border:12px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.png') 210 / 22px stretch; }
+.atlas-utility-shell[data-theme="dota2"] :is(.fm-form fieldset,.fm-case) { border:12px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.webp') 210 / 22px stretch; }
 .atlas-utility-shell[data-theme="corporate"] :is(.fm-form fieldset,.fm-case) { background:transparent; border-inline:0; border-top:2px solid var(--utility-text); }
 .atlas-utility-shell[data-theme] :is(.fm-rules,.fm-bars,.fm-match) { border-color:var(--utility-rule); }
 .atlas-utility-shell[data-theme] :is(.fm-loss,.fm-summary .fm-delta) { background:var(--utility-raised); color:var(--utility-muted); border-radius:var(--utility-radius); }
@@ -123,7 +123,7 @@
 .site-shell--about[data-theme="dota2"] .about-page :is(h1,h2,h3) { text-transform:none; font-weight:400; letter-spacing:-.025em; }
 .site-shell--about[data-theme="corporate"] .about-hero h1 { text-transform:none; }
 .site-shell--about[data-theme] .about-manifesto { background:var(--utility-panel); color:var(--utility-text); border:1px solid var(--utility-rule); border-top:3px solid var(--utility-accent); }
-.site-shell--about[data-theme="dota2"] .about-manifesto { background-image:url('/assets/atlas/textures/dota2-stone.webp'); background-size:cover; border:16px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.png') 210 / 28px stretch; }
+.site-shell--about[data-theme="dota2"] .about-manifesto { background-image:url('/assets/atlas/textures/dota2-stone.webp'); background-size:cover; border:16px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.webp') 210 / 28px stretch; }
 .site-shell--about[data-theme="corporate"] .about-manifesto { background:var(--utility-action); color:#fff; border:0; }
 .site-shell--about[data-theme] :is(.about-manifesto-bottom,.about-contact-links a) { border-color:var(--utility-rule); }
 .site-shell--about[data-theme] .about-contact-links a { padding-block:12px; border-bottom:1px solid var(--utility-rule); font-size:clamp(16px,1.9vw,26px); }
@@ -143,7 +143,7 @@
 .site-shell--player-league[data-theme] .league-logo { background:#fff; padding:6px; border-radius:3px; }
 .site-shell--player-league[data-theme] :is(.player-card,.player-form,.player-upload,.player-discipline,.player-form legend>span) { background:var(--utility-panel); border-color:var(--utility-rule); border-radius:var(--utility-radius); box-shadow:none; }
 .site-shell--player-league[data-theme] :is(.player-card,.player-form) { border-top:3px solid var(--utility-accent); }
-.site-shell--player-league[data-theme="dota2"] :is(.player-card,.player-form) { border:12px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.png') 210 / 22px stretch; }
+.site-shell--player-league[data-theme="dota2"] :is(.player-card,.player-form) { border:12px solid transparent; border-image:url('/assets/atlas/decor/dota2-frame.webp') 210 / 22px stretch; }
 .site-shell--player-league[data-theme="corporate"] .player-form { background:transparent; border-inline:0; border-top:2px solid var(--utility-text); border-bottom:0; padding-inline:0; }
 .site-shell--player-league[data-theme] .player-card::before { background:var(--utility-accent); }
 .site-shell--player-league[data-theme] .player-card-foot img { background:#fff; padding:4px; border-radius:2px; }

@@ -32,9 +32,10 @@ export async function refreshDotaResults(fetcher = fetch) {
   return state;
 }
 
-export function useDotaResults() {
+export function useDotaResults(enabled=true) {
   const [current, setCurrent] = useState(state);
   useEffect(() => {
+    if (!enabled) return;
     listeners.add(setCurrent);
     refreshDotaResults();
     const timer = window.setInterval(() => refreshDotaResults(), 60_000);
@@ -44,6 +45,6 @@ export function useDotaResults() {
     document.addEventListener("visibilitychange", onVisible);
     return () => { listeners.delete(setCurrent); window.clearInterval(timer);
       window.removeEventListener("focus", onFocus); document.removeEventListener("visibilitychange", onVisible); };
-  }, []);
+  }, [enabled]);
   return current;
 }

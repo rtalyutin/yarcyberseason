@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { updateLceTournament } from '../data/tournaments/index.js';
 import { rebuildCommunity } from '../data/community.js';
 import { LCE_ID, lceFixtures } from './lce-tournament.js';
-const base = (import.meta.env?.VITE_YCS_ORGS_API_URL || 'https://rtalyutin-tg-mcp-4776.twc1.net').replace(/\/+$/, '');
+import { apiBase as base } from '../api/ycs/transport.js';
 let latest = null, state = { revision: 0, availability: 'pending' }, pending;
 const listeners = new Set();
 const emit = next => { state = next; listeners.forEach(fn => fn(next)); };
@@ -30,13 +30,14 @@ export async function refreshLceResults(fetcher = fetch) {
   })().finally(() => { pending = null; });
   return pending;
 }
-export function useLceResults() {
+export function useLceResults(enabled=true) {
   const [value, setValue] = useState(state);
   useEffect(() => {
+    if (!enabled) return;
     listeners.add(setValue); refreshLceResults();
     const timer = window.setInterval(refreshLceResults, 60000);
     const focus = () => refreshLceResults(); window.addEventListener('focus', focus);
     return () => { listeners.delete(setValue); window.clearInterval(timer); window.removeEventListener('focus', focus); };
-  }, []);
+  }, [enabled]);
   return value;
 }

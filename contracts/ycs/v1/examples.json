@@ -1,0 +1,236 @@
+{
+  "empty": {
+    "schemaVersion": 1,
+    "catalogRevision": 1,
+    "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "sequence": 1,
+    "generatedAt": "2026-12-12T09:00:00.000Z",
+    "freshness": "current",
+    "events": [
+      {
+        "tournamentId": "pilot",
+        "slug": "pilot",
+        "aliases": [],
+        "disciplineId": "dota2",
+        "discipline": "Dota 2",
+        "seasonId": "test-season",
+        "season": "Стенд",
+        "title": "Тестовый турнир",
+        "summary": null,
+        "catalogOnly": true,
+        "status": "registration_open",
+        "statusLabel": "Регистрация открыта",
+        "dates": {
+          "start": "2026-12-14",
+          "end": "2026-12-25",
+          "display": "14–25 декабря 2026"
+        },
+        "format": null,
+        "prize": null,
+        "participation": null,
+        "registration": {
+          "status": "open",
+          "url": "https://forms.yandex.ru/u/synthetic-demo/",
+          "closesAt": null
+        },
+        "capabilities": {
+          "matches": false,
+          "media": false,
+          "lfg": null,
+          "reason": "awaiting_draw"
+        },
+        "participants": [
+          {
+            "teamId": "alpha",
+            "displayName": "Команда А",
+            "status": null,
+            "logo": null
+          },
+          {
+            "teamId": "beta",
+            "displayName": "Команда Б",
+            "status": null,
+            "logo": null
+          }
+        ],
+        "stages": [
+          {
+            "id": "group",
+            "title": "Группа",
+            "type": "match_schedule",
+            "notice": null,
+            "rounds": null,
+            "groups": null
+          }
+        ],
+        "results": null,
+        "logos": [],
+        "matchCount": 0,
+        "sourceRevision": null,
+        "freshness": "current"
+      }
+    ],
+    "matches": [],
+    "selection": {
+      "registration": [
+        "pilot"
+      ],
+      "playing": [],
+      "upcoming": [],
+      "completed": [],
+      "recent": [],
+      "refreshMs": null,
+      "automatic": false,
+      "live": [],
+      "nextChange": null
+    }
+  },
+  "full": {
+    "schemaVersion": 1,
+    "catalogRevision": 1,
+    "revision": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "sequence": 1,
+    "generatedAt": "2026-12-12T09:00:00.000Z",
+    "freshness": "current",
+    "events": [
+      {
+        "tournamentId": "pilot",
+        "slug": "pilot",
+        "aliases": [],
+        "disciplineId": "dota2",
+        "discipline": "Dota 2",
+        "seasonId": "test-season",
+        "season": "Стенд",
+        "title": "Тестовый турнир",
+        "summary": null,
+        "catalogOnly": true,
+        "status": "registration_open",
+        "statusLabel": "Регистрация открыта",
+        "dates": {
+          "start": "2026-12-14",
+          "end": "2026-12-25",
+          "display": "14–25 декабря 2026"
+        },
+        "format": null,
+        "prize": null,
+        "participation": null,
+        "registration": {
+          "status": "open",
+          "url": "https://forms.yandex.ru/u/synthetic-demo/",
+          "closesAt": null
+        },
+        "capabilities": {
+          "matches": true,
+          "media": false,
+          "lfg": null,
+          "reason": null
+        },
+        "participants": [
+          {
+            "teamId": "alpha",
+            "displayName": "Команда А",
+            "status": null,
+            "logo": null
+          },
+          {
+            "teamId": "beta",
+            "displayName": "Команда Б",
+            "status": null,
+            "logo": null
+          }
+        ],
+        "stages": [
+          {
+            "id": "group",
+            "title": "Группа",
+            "type": "match_schedule",
+            "notice": null,
+            "rounds": null,
+            "groups": null
+          }
+        ],
+        "results": null,
+        "logos": [],
+        "matchCount": 1,
+        "sourceRevision": null,
+        "freshness": "current"
+      }
+    ],
+    "matches": [
+      {
+        "tournamentId": "pilot",
+        "matchId": "upper-1",
+        "revision": "fef2a533a9b1d0ecfe3d1cefbd63bbcddc66817e669c770b1a7ff602b59f079e",
+        "disciplineId": "dota2",
+        "seasonId": "test-season",
+        "tournamentSlug": "pilot",
+        "tournamentTitle": "Тестовый турнир",
+        "stageId": "group",
+        "stageTitle": "Группа",
+        "roundId": "group",
+        "roundTitle": "Группа",
+        "index": 0,
+        "team1": "Команда А",
+        "team2": "Команда Б",
+        "team1Id": "alpha",
+        "team2Id": "beta",
+        "status": "scheduled",
+        "bestOf": "BO3",
+        "date": "2026-12-14",
+        "dateDisplay": null,
+        "time": "20:30",
+        "scheduledAt": "2026-12-14T20:30:00+03:00",
+        "resultConfirmed": false,
+        "score": null,
+        "sourceScore": null,
+        "series": null,
+        "winnerSide": null,
+        "scoreKind": "unknown",
+        "displayRoundScore": false,
+        "winnerTeamId": null,
+        "technical": false,
+        "outcome": "unknown",
+        "maps": [],
+        "mapLinks": [],
+        "map": null,
+        "mapId": null,
+        "technicalMapNumbers": [],
+        "faceitUrl": null,
+        "replayUrl": null,
+        "broadcast": {
+          "links": [
+            {
+              "platform": "twitch",
+              "label": "Twitch",
+              "href": "https://example.org/twitch"
+            },
+            {
+              "platform": "vk",
+              "label": "VK",
+              "href": "https://example.org/vk"
+            }
+          ],
+          "live": false
+        },
+        "casters": []
+      }
+    ],
+    "selection": {
+      "registration": [
+        "pilot"
+      ],
+      "playing": [],
+      "upcoming": [],
+      "completed": [],
+      "recent": [],
+      "refreshMs": null,
+      "automatic": false,
+      "live": [],
+      "nextChange": null
+    }
+  },
+  "error": {
+    "error": "service_unavailable",
+    "operationId": "00000000000000000000000000000000"
+  }
+}

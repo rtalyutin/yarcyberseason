@@ -1,3 +1,5 @@
+import { enabled, initialArchive } from '../../api/ycs/transport.js';
+import { projectSnapshot, selectionOf } from '../../api/ycs/projection.js';
 import tanks from "./mir-tankov-3x3-2026.json" with { type: "json" };
 import registry from '../teams.json' with { type: 'json' };
 import lce from "./cs2-lce-november-2026.json" with { type: "json" };
@@ -8,7 +10,11 @@ import cs2February from "./cs2-february-2026.json" with { type: "json" };
 import dota2Qual from "./dota2-qual-2026.json" with { type: "json" };
 import { isArchive } from '../../lib/tournament.js';
 
-export const tournaments = [currentCs2, currentDotaTournament, dota2Main, cs2February, dota2Qual, lce, tanks];
+const templates = [currentCs2, currentDotaTournament, dota2Main, cs2February, dota2Qual, lce, tanks];
+export const tournaments = enabled ? [] : [...templates];
+export let catalogSnapshot=null;
+export let seasonSelection=null;
+export let tankEvent=enabled?null:tanks;
 
 export const tournamentBySlug = Object.fromEntries(
   tournaments.map((tournament) => [tournament.slug, tournament]),
@@ -27,10 +33,26 @@ function refreshCatalog() {
   nextTournament = announced.find((tournament) => ['upcoming', 'registration_open'].includes(tournament.status))
     || tournaments.find((tournament) => tournament.status === 'registration_open') || null;
 }
-refreshCatalog();
+export function applySnapshot(snapshot) {
+  const items=snapshot ? projectSnapshot(snapshot,templates) : [];
+  const selected=snapshot ? selectionOf(items,snapshot.selection) : null;
+  tournaments.splice(0,tournaments.length,...items);
+  for(const slug of Object.keys(tournamentBySlug)) delete tournamentBySlug[slug];
+  for(const t of items) for(const slug of [t.slug,...t.aliases]) tournamentBySlug[slug]=t;
+  archivedTournaments.splice(0,archivedTournaments.length,...items.filter(isArchive).sort(newestFirst));
+  currentTournament=selected?.current || null;
+  nextTournament=selected?.next || null;
+  tankEvent=tournamentBySlug[tanks.slug]||null;
+  const dota=items.find(t=>t.id===templates[1].id);
+  if(dota) setCurrentDotaTournament(dota);
+  seasonSelection=selected;
+  catalogSnapshot=snapshot;
+}
+if(enabled)applySnapshot(initialArchive);
+else refreshCatalog();
 
 export function getTournament(slug) {
-  return tournamentBySlug[slug];
+  return Object.hasOwn(tournamentBySlug,slug)?tournamentBySlug[slug]:undefined;
 }
 
 export function updateDotaTournament(tournament) {

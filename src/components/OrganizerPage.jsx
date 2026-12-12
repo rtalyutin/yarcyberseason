@@ -8,7 +8,8 @@ import OrganizerCaptains from './OrganizerCaptains.jsx';
 import OrganizerMedia from './OrganizerMedia.jsx';
 import '../organizer.css';
 
-const apiBase = (import.meta.env.VITE_YCS_ORGS_API_URL || 'https://rtalyutin-tg-mcp-4776.twc1.net').replace(/\/+$/, '');
+import { client, enabled as migrated } from '../api/ycs/transport.js';
+import { readOrganizer } from '../api/ycs/client.js';
 const errors = {
   invalid_credentials: 'Неверный логин или пароль.', unauthorized: 'Сессия закончилась. Войдите снова.',
   too_many_attempts: 'Слишком много попыток. Повторите вход через минуту.',
@@ -32,21 +33,15 @@ const errors = {
   media_save_unknown: 'Не удалось подтвердить сохранение.',
   media_capacity_reached: 'Хранилище материалов заполнено. Обратитесь к администратору.',
 };
-async function api(path, { token, signal, body } = {}) {
-  const response = await fetch(`${apiBase}/api/orgs/${path}`, {
-    method: body ? 'POST' : 'GET', cache: 'no-store', signal,
-    headers: { ...(body ? { 'Content-Type': 'application/json' } : {}),
-      ...(token ? { Authorization: `Bearer ${token}` } : {}) },
-    ...(body ? { body: JSON.stringify(body) } : {}),
-  });
-  if (response.status === 204) return null;
-  let result;
-  try { result = await response.json(); }
-  catch { throw Object.assign(new Error('Сервис организаторов недоступен.'), { status: response.status, code: 'invalid_response' }); }
-  if (!response.ok) throw Object.assign(new Error(errors[result.error] || (path === 'lce-results' ? result.error : null) || 'Сервис организаторов недоступен.'), { status: response.status, code: result.error });
-  return result;
+async function api(path, options={}) {
+  try {
+    return await (path==='matches' ? readOrganizer(options) : client.legacy(path,options));
+  } catch (error) {
+    if(error.name==='AbortError')throw error;
+    error.message=errors[error.code] || (path==='lce-results' && error.code) || 'Сервис организаторов недоступен.';
+    throw error;
+  }
 }
-
 function Names({ items, empty }) {
   if (!items.length) return empty ? <span className="orgs-missing">{empty}</span> : null;
   return <ul className="orgs-names">{items.map((person, i) => <li key={`${person.name}/${i}`}>
@@ -70,6 +65,20 @@ export function OrganizerCell({ column, row }) {
 
 export default function OrganizerPage() {
   const [token, setToken] = useState(null);
+  const [expiresAt,setExpiresAt]=useState(null);
+  const [features,setFeatures]=useState(null);
+  function expire() {
+    setToken(null);setData(null);setSection('matches');setBusy(false);setFeatures(null);setError(errors.unauthorized);
+  }
+  useEffect(()=>{
+    if(!token || !Number.isFinite(expiresAt))return;
+    const timer=window.setTimeout(expire,Math.max(0,expiresAt-Date.now()));
+    const controller=new AbortController();
+    if(migrated)client.private('capabilities',{token,signal:controller.signal}).then(value=>{
+      if(!controller.signal.aborted)setFeatures(value);
+    }).catch(error=>{if(!controller.signal.aborted&&error.status===401)expire();});
+    return ()=>{window.clearTimeout(timer);controller.abort();};
+  },[token,expiresAt]);
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -102,7 +111,7 @@ export default function OrganizerPage() {
       } catch (failure) {
         if (active && failure.name !== 'AbortError') {
           setError(failure.message);
-          if (failure.status === 401) { setToken(null); setData(null); setSection('matches'); }
+          if (failure.status === 401) expire();
         }
       } finally { running = false; if (active) setBusy(false); }
     };
@@ -124,12 +133,12 @@ export default function OrganizerPage() {
       const result = await api('login', { signal: controller.signal,
         body: { login: fields.get('login'), password: fields.get('password') } });
       form.reset();
-      setToken(result.token);
+      if(!controller.signal.aborted){ setToken(result.token);setExpiresAt(result.expiresAt); }
     } catch (failure) { if (failure.name !== 'AbortError') setError(failure.message); }
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
   function logout() {
-    const previous = token;
+    const previous = token;setFeatures(null);setExpiresAt(null);setFilters({tournament:'',round:'',broadcast:'',query:''});
     setToken(null); setData(null); setError(''); setBusy(false); setSection('matches');
     // Clear the screen immediately; the token lives only in this mounted page.
     api('logout', { token: previous, body: {} }).catch(() => {});
@@ -183,15 +192,19 @@ export default function OrganizerPage() {
         <button type="button" aria-current={section === 'lce' ? 'page' : undefined} onClick={() => setSection('lce')}>CS2 · Лига цифровой экономики</button>
         <button type="button" aria-current={section === 'media' ? 'page' : undefined} onClick={() => setSection('media')}>Клипы и записи</button>
       </nav>
-      {section === 'lce' && <OrganizerLce key={token} token={token} api={api} onSessionExpired={() => { setToken(null); setData(null); setError(errors.unauthorized); setSection('matches'); }} />}
-      <div hidden={section !== 'captains'}><OrganizerCaptains key={token} token={token} api={api} onSessionExpired={() => { setToken(null); setData(null); setError(errors.unauthorized); setSection('matches'); }} /></div>
-      {section === 'media' && <OrganizerMedia key={token} token={token} api={api} onSessionExpired={() => { setToken(null); setData(null); setError(errors.unauthorized); setSection('matches'); }} />}
+      {section === 'lce' && <OrganizerLce key={token} token={token} api={api} onSessionExpired={expire} />}
+      <div hidden={section !== 'captains'}><OrganizerCaptains key={token} token={token} api={api} onSessionExpired={expire} /></div>
+      {section === 'media' && <OrganizerMedia key={token} token={token} api={api} onSessionExpired={expire} />}
       <div hidden={section !== 'matches'}>
       <section className="orgs-title"><div><p className="orgs-eyebrow">Рабочая таблица</p><h1>Матчи и эфиры</h1><p>Только просмотр · время в МСК · обновление каждую минуту</p></div>
         <div className="orgs-sync"><button type="button" disabled={busy} onClick={() => setRefresh((n) => n + 1)}>{busy ? 'Обновляем…' : 'Обновить'}</button>
           {data && <small>Получено {new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit' }).format(new Date(data.generatedAt))} МСК</small>}
         </div>
       </section>
+      {migrated && features?.blocked.length>0 && <details className="orgs-notice">
+        <summary>Разделы, ожидающие согласования</summary>
+        <ul>{features.blocked.map(({section,reason})=><li key={section}>{{requests:'Поиск команды',identities:'Игроки и команды',rankings:'Рейтинги',stories:'Истории',media:'Видеотека',hall:'Зал славы',achievements:'Достижения',drafts:'Черновики ИИ',quote:'Расчёт цены'}[section]||section} · {reason}</li>)}</ul>
+      </details>}
       <div className="orgs-filters" aria-label="Фильтры матчей">
         <label>Турнир<select value={filters.tournament} onChange={(e) => setFilter('tournament', e.target.value)}><option value="">Все турниры</option>{data?.tournaments.map((t) => <option value={t.id} key={t.id}>{t.title} · {t.season || t.id}</option>)}</select></label>
         <label>Тур / стадия<select value={filters.round} onChange={(e) => setFilter('round', e.target.value)}><option value="">Все туры</option>{rounds.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
@@ -200,7 +213,7 @@ export default function OrganizerPage() {
       </div>
       {error && <p className="orgs-error" role="alert">{error}{data && ' Показаны последние полученные данные.'}</p>}
       {data?.lceResults?.availability === 'unavailable' && <p className="orgs-notice" role="status">Обновление результатов CS2 · Лига цифровой экономики недоступно. Показано последнее доступное состояние.</p>}
-      {data?.results.availability === 'unavailable' && <p className="orgs-notice" role="status">Обновление результатов задерживается. {data.results.revision ? 'Сохранены последние подтверждённые результаты.' : 'Показаны опубликованные данные турниров.'}</p>}
+      {data?.results?.availability === 'unavailable' && <p className="orgs-notice" role="status">Обновление результатов задерживается. {data.results.revision ? 'Сохранены последние подтверждённые результаты.' : 'Показаны опубликованные данные турниров.'}</p>}
       <div className="orgs-table-caption"><span aria-live="polite">{rows.length} из {data?.rows.length || 0} матчей</span><div className="orgs-table-tools"><span>Назначения и общая поддержка указаны отдельно</span><button type="button" aria-expanded={columnsOpen} aria-controls="orgs-columns" onClick={() => setColumnsOpen((open) => !open)}>Столбцы · {visibleColumns.length}/{organizerColumns.length}</button></div></div>
       {columnsOpen && <section id="orgs-columns" className="orgs-columns" aria-label="Настройка столбцов">
         <div className="orgs-columns-heading"><p>Перетаскивайте заголовки таблицы или меняйте порядок кнопками. Оставьте хотя бы один столбец.</p><button type="button" onClick={() => { setColumnOrder(defaultColumnOrder); setHiddenColumns([]); endColumnDrag(); setColumnMessage('Восстановлены все столбцы и исходный порядок.'); }}>Сбросить</button></div>
@@ -222,7 +235,7 @@ export default function OrganizerPage() {
             onDragEnd={endColumnDrag}><span className="orgs-drag-grip" aria-hidden="true">⠿</span>{column.label}</th>)}</tr></thead>
           <tbody>{rows.map((row) => <tr key={row.key} className={row.broadcast.planned ? 'orgs-row-broadcast' : ''}>
             {visibleColumns.map((column) => <td key={column.id} className={column.className}><OrganizerCell column={column.id} row={row} /></td>)}
-          </tr>)}{!rows.length && <tr><td colSpan={visibleColumns.length} className="orgs-empty" role="status">{busy && !data ? 'Загружаем матчи…' : data ? 'По выбранным фильтрам матчей нет.' : 'Данные матчей пока недоступны.'}</td></tr>}</tbody>
+          </tr>)}{!rows.length && <tr><td colSpan={visibleColumns.length} className="orgs-empty" role="status">{busy && !data ? 'Загружаем матчи…' : data?.tournaments.find(t=>t.id===filters.tournament)?.empty ? 'Расписание появится после жеребьёвки. Турнир есть в общем каталоге.' : data ? 'По выбранным фильтрам матчей нет.' : 'Данные матчей пока недоступны.'}</td></tr>}</tbody>
         </table>
       </div>
       </div>

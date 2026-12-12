@@ -40,6 +40,7 @@ export function getPageMetadata(pathname) {
 
   if (path === '/tournaments/next') {
     const target = nextTournament || currentTournament;
+    if (!target) return { ...base, title:'Турниры ЯрКиберСезона', description:'Выберите событие в каталоге.', canonicalPath:'/tournaments', noindex:true };
     return tournamentMetadata(target, `/tournaments/${encodeURIComponent(target.slug)}`);
   }
   const tournamentPath = path.match(/^\/tournaments\/([a-z0-9-]+)$/);
@@ -63,7 +64,7 @@ export function getPageMetadata(pathname) {
     const match = tournament && community.matches.get(`${tournament.id}/${decodeURIComponent(matchRoute[2])}`);
     if (match) {
       const summary = match.result.confirmed && match.result.score
-        ? `Подтверждённый счёт серии: ${match.result.score.join(' : ')}.`
+        ? `Подтверждённый счёт ${match.displayRoundScore && match.scoreKind==='rounds'?'по раундам':'серии'}: ${match.result.score.join(' : ')}.`
         : 'Статус, опубликованные сведения и подтверждённый счёт матча.';
       const date = match.dateDisplay || match.date;
       const status = matchStates[match.status] ? `Статус: ${matchStates[match.status]}.` : '';

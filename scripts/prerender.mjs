@@ -9,6 +9,8 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const clientDirectory = path.join(root, 'dist/client');
 const shellPath = path.join(clientDirectory, 'index.html');
 const shell = readFileSync(shellPath, 'utf8');
+if(process.env.VITE_YCS_V1==='1')writeFileSync(path.join(clientDirectory,'ycs-shell.html'),
+  shell.replace('</head>','<meta name="robots" content="noindex,follow"></head>'));
 const server = await createServer({
   configFile: path.join(root, 'vite.config.mjs'),
   root,

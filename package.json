@@ -4,6 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "ycs:sync": "node scripts/ycs-contract.mjs --sync",
+    "ycs:matrix": "node scripts/ycs-matrix.mjs",
+    "ycs:contract": "node scripts/ycs-contract.mjs",
+    "test:ycs": "node --test tests/ycs-*.test.mjs",
     "test:player-profile": "node --test tests/player-profile*.test.mjs",
     "data:check": "node scripts/community-build.mjs --check",
     "data:import-rosters": "node scripts/import-public-rosters.mjs",
@@ -33,6 +37,10 @@
   },
   "devDependencies": {
     "@aws-sdk/client-s3": "^3.1143.0",
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "openapi-typescript": "7.10.1",
+    "playwright-core": "1.58.2",
     "react-test-renderer": "19.2.0"
   }
 }

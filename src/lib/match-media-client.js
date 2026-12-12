@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { mediaId, mediaObject, validMediaClip, matchMediaHref } from './match-media.js';
 
-const base = (import.meta.env?.VITE_YCS_ORGS_API_URL || 'https://rtalyutin-tg-mcp-4776.twc1.net').replace(/\/+$/, '');
+import { apiBase as base } from '../api/ycs/transport.js';
 export function matchMediaUrl({ tournamentId, matchId }, apiBase = base) {
   if (!mediaId(tournamentId) || !mediaId(matchId)) throw new Error('Invalid match media scope');
   const url = new URL('/api/match-media', apiBase);
@@ -35,7 +35,7 @@ export function createMatchMediaClient(scope) {
       pending = (async () => {
         const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 12_000);
         try {
-          const response = await fetcher(url, { cache: 'no-store', signal: controller.signal });
+          const response = await fetcher(url, { cache: 'no-store', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer', signal: controller.signal });
           if (!response.ok) throw new Error();
           const value = validatePublicMatchMedia(await response.json(), scope);
           if (current && value.revision < current.revision) throw new Error();

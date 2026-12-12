@@ -1,3 +1,6 @@
+import { enabled as catalogEnabled } from './api/ycs/transport.js';
+import { useCatalog } from './api/ycs/useCatalog.js';
+import { CatalogNotice, EmptyCatalog } from './components/CatalogNotice.jsx';
 import { useLceResults } from './lib/lce-results-client.js';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { AtlasHome } from "./components/AtlasHome.jsx";
@@ -676,8 +679,9 @@ export function Prototype({ initialPath = "/" }) {
   const [path, setPath] = useLocationPath(initialPath);
   const [preferredTheme, setTheme] = useState("cs2");
   const theme = path === "/corporate" ? "corporate" : preferredTheme;
-  const dotaResults = useDotaResults();
-  const lceResults = useLceResults();
+  const view=useCatalog(path);
+  const dotaResults = useDotaResults(!catalogEnabled);
+  const lceResults = useLceResults(!catalogEnabled);
 
   const changeTheme = (value) => {
     const next = normalizeTheme(value);
@@ -703,7 +707,7 @@ export function Prototype({ initialPath = "/" }) {
 
   useEffect(() => {
     applyPageMetadata(isHomePath(path) && theme === "corporate" ? "/corporate" : path);
-  }, [path, theme]);
+  }, [path, theme, view.snapshot]);
 
   useEffect(() => {
     if (!window.location.hash) return;
@@ -746,6 +750,9 @@ export function Prototype({ initialPath = "/" }) {
 
   const page = useMemo(() => {
     if (path.replace(/\/$/, '') === '/player/profile') return <PlayerIntakePage />;
+    if (catalogEnabled && !view.snapshot && (isHomePath(path)||/^\/(tournaments|broadcasts|teams|matches|results)(\/|$)/.test(path))) return <EmptyCatalog />;
+    if (!currentTournament && isHomePath(path)) return <><EmptyCatalog /><Footer /></>;
+    if (!currentTournament && (path==='/broadcasts'||path==='/tournaments/next')) return <TournamentDirectory />;
     if (isHomePath(path)) return <><AtlasHome theme={theme} /><Footer /></>;
     if (path === "/tournaments") return <TournamentDirectory key="all-tournaments" />;
     if (path === "/results") return <TournamentDirectory key="archived-tournaments" archivedOnly />;
@@ -761,18 +768,19 @@ export function Prototype({ initialPath = "/" }) {
     const teamRoute = path.match(/^\/teams\/([a-z0-9-]+)\/?$/);
     if (teamRoute) return <TeamPage key={teamRoute[1]} teamId={teamRoute[1]} theme={theme} />;
     const matchRoute = path.match(/^\/tournaments\/([a-z0-9-]+)\/matches\/([a-z0-9-]+)\/?$/);
-    if (matchRoute) return <MatchPage key={path} tournamentSlug={matchRoute[1]} matchId={matchRoute[2]} theme={theme} />;
+    if (matchRoute) return <MatchPage key={path} tournamentSlug={getTournament(matchRoute[1])?.slug || matchRoute[1]} matchId={matchRoute[2]} theme={theme} />;
     if (path.startsWith("/tournaments/")) {
       const tournament = getTournament(path.slice("/tournaments/".length).replace(/\/+$/, ""));
       if (tournament) return <TournamentPage tournament={tournament} navigate={navigate} theme={theme} />;
     }
     return <NotFound navigate={navigate} />;
-  }, [path, theme, dotaResults.revision, lceResults.revision]);
+  }, [path, theme, view.snapshot, dotaResults.revision, lceResults.revision]);
 
   return <NavigationContext.Provider value={navigate}><PageFrame navigate={navigate} path={path} theme={theme} onThemeChange={changeTheme}>
+    {catalogEnabled && (isHomePath(path)||/^\/(tournaments|broadcasts|teams|matches|results)(\/|$)/.test(path)) && <CatalogNotice view={view} />}
     {path.includes('cs2-lce-november-2026') && lceResults.availability === 'unavailable' && <p className="orgs-notice" role="status">Результаты временно недоступны. {lceResults.revision ? 'Показано последнее подтверждённое состояние.' : 'Показано исходное расписание.'}</p>}
     {dotaResults.revision > 0 && dotaResults.availability === "unavailable" && (isHomePath(path) || path.includes("dota2-autumn-2026") ||
-      currentTournament.participants?.some((participant) => path === `/teams/${participant.teamId}`)) &&
+      currentTournament?.participants?.some((participant) => path === `/teams/${participant.teamId}`)) &&
       <p className="dota-results-notice" role="status">Результаты могут обновляться с задержкой.</p>}
     {page}
   </PageFrame></NavigationContext.Provider>;

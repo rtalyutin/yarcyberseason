@@ -5,6 +5,9 @@ import { buildCommunityModel, validateCommunity } from '../src/lib/community.js'
 import { validatePublicRosters } from '../src/lib/rosters.js';
 import { validateDataIntegrity } from '../src/lib/data-integrity.js';
 import { reconcilePublications, teamCalendar } from '../src/lib/calendar.js';
+import { archive, migrated } from './ycs-archive.mjs';
+import { projectSnapshot } from '../src/api/ycs/projection.js';
+import { withParticipants } from '../src/api/ycs/registry.js';
 import { PUBLIC_ORIGIN } from '../src/lib/public-origin.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
@@ -35,8 +38,11 @@ if (process.argv.includes('--sync')) {
   if (!process.argv.includes('--check')) {
     const target = resolve(root, 'dist/client/calendars/teams');
     mkdirSync(target, { recursive: true });
-    for (const team of model.teams.values()) writeFileSync(resolve(target, `${team.id}.ics`), teamCalendar(team, previous, PUBLIC_ORIGIN));
-    for (const [oldId, teamId] of model.teamAliases) writeFileSync(resolve(target, `${oldId}.ics`), teamCalendar(model.getTeam(teamId), previous, PUBLIC_ORIGIN));
+    const items=migrated ? (archive?projectSnapshot(archive,tournaments):[]) : tournaments;
+    const visible=migrated ? buildCommunityModel(items,withParticipants(registry,items),rosters) : model;
+    const records=migrated ? reconcilePublications([...visible.matches.values()],{records:previous.records.filter(r=>visible.matches.has(r.matchKey))},archive?.generatedAt||new Date().toISOString()) : previous;
+    for (const team of visible.teams.values()) writeFileSync(resolve(target, `${team.id}.ics`), teamCalendar(team, records, PUBLIC_ORIGIN));
+    for (const [oldId, teamId] of visible.teamAliases) writeFileSync(resolve(target, `${oldId}.ics`), teamCalendar(visible.getTeam(teamId), records, PUBLIC_ORIGIN));
   }
   console.log(`Validated ${model.teams.size} team records and ${model.matches.size} matches; calendars ready.`);
 }

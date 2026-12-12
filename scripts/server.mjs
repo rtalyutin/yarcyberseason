@@ -57,10 +57,16 @@ export function createAppServer({ directory = path.join(root, "dist/client"), lo
       const url = new URL(incoming.url, "http://localhost");
       if (await playerProxy(incoming, outgoing, url)) return;
       const request = new Request(url, { method: incoming.method, headers: incoming.headers });
-      const response = url.pathname === "/healthz" && ["GET", "HEAD"].includes(request.method)
+      let response = url.pathname === "/healthz" && ["GET", "HEAD"].includes(request.method)
         ? new Response(request.method === "HEAD" ? null : '{"status":"ok"}',
           { headers: { "content-type": "application/json", "cache-control": "no-store" } })
         : await site.fetch(request, bindings);
+      // Only known public route shapes may fall back to the neutral runtime shell.
+      if(response.status===404 && ['GET','HEAD'].includes(request.method) &&
+         /^\/(?:tournaments\/[a-z0-9-]+(?:\/matches\/[a-z0-9-]+)?|(?:teams|players|stories)\/[a-z0-9-]+)\/?$/.test(url.pathname)) {
+        const shell=await bindings.ASSETS.fetch(new Request(new URL('/ycs-shell.html',url),{method:request.method}));
+        if(shell.status===200)response=shell;
+      }
       outgoing.writeHead(response.status, Object.fromEntries(response.headers));
       if (incoming.method === "HEAD" || !response.body) outgoing.end();
       else await pipeline(Readable.fromWeb(response.body), outgoing);

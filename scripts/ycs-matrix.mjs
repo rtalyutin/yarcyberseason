@@ -1,0 +1,97 @@
+import { execFileSync } from 'node:child_process';
+import { mkdtemp, mkdir, readFile, symlink, writeFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
+import { join, resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+import { catalogInput } from './ycs-catalog.mjs';
+import { verifyContract } from './ycs-contract.mjs';
+
+const root = fileURLToPath(new URL('../', import.meta.url));
+const api = resolve(process.argv[2] || '../Tg-mcp');
+const scratch = await mkdtemp(join(tmpdir(), 'ycs-matrix-'));
+const out = resolve(process.argv[3] || join(scratch, 'report'));
+await mkdir(out, { recursive: true });
+const original = {
+  web: '81c27b0955ed53b1e25b5ffe14d5c2372fdcb003',
+  api: '527718d5030b4fa78fc7b15969a9730ad115edb1',
+};
+const sha = (value) => createHash('sha256').update(value).digest('hex');
+const run = (cwd, command, args, extra = {}) =>
+  execFileSync(command, args, {
+    cwd,
+    stdio: 'inherit',
+    env: {
+      ...process.env,
+      VITE_YCS_V1: '0',
+      VITE_YCS_ORGS_API_URL: 'http://127.0.0.1:4174',
+      YCS_PUBLIC_SNAPSHOT: '',
+      ...extra,
+    },
+  });
+const locked = await verifyContract();
+const hashOf = async (file) => sha(await readFile(file));
+if (
+  locked.contract !== (await hashOf(join(api, 'contracts/ycs/v1/openapi.json'))) ||
+  locked.examples !== (await hashOf(join(api, 'contracts/ycs/v1/examples.json')))
+)
+  throw Error('Different contract artifacts.');
+const git = (cwd, ...args) => execFileSync('git', args, { cwd, encoding: 'utf8' }).trim();
+const head = (dir) => git(dir, 'rev-parse', 'HEAD');
+const revisions = { web: head(root), api: head(api) };
+async function checkout(dir, revision, folder) {
+  const dest = join(scratch, folder);
+  await mkdir(dest);
+  const tar = join(scratch, folder + '.tar');
+  run(dir, 'git', ['archive', '--format=tar', '-o', tar, revision]);
+  run(dest, 'tar', ['-xf', tar]);
+  await symlink(join(dir, 'node_modules'), join(dest, 'node_modules'), 'dir');
+  return dest;
+}
+if (
+  !process.env.YCS_ALLOW_DIRTY_TEST &&
+  (git(root, 'status', '--porcelain') || git(api, 'status', '--porcelain'))
+)
+  throw Error('Use two clean local code snapshots. YCS_ALLOW_DIRTY_TEST is for development only.');
+const previousApi = await checkout(api, original.api, 'old-api');
+const previousWeb = await checkout(root, original.web, 'old-web');
+run(previousApi, 'node_modules/.bin/tsc', ['-p', 'tsconfig.build.json']);
+run(previousWeb, 'npm', ['run', 'build']);
+run(api, 'node', ['scripts/ycs-baseline.mjs', root]);
+run(api, 'npm', ['run', 'ycs:contract']);
+run(api, 'npm', ['run', 'check']);
+run(api, 'npm', ['run', 'build']);
+run(api, 'npm', ['run', 'test:ycs']);
+const { demonstration } = await import(pathToFileURL(join(api, 'test/ycs-stand.ts')).href);
+const source = catalogInput(1);
+const demo = await demonstration(source);
+const file = join(scratch, 'snapshot.json');
+try {
+  await demo.save(file);
+  await writeFile(join(out, 'import.json'), JSON.stringify(demo.first, null, 2) + '\n');
+} finally {
+  await demo.db.close();
+}
+const build = (vars = {}) => run(root, 'npm', ['run', 'build'], vars);
+try {
+  build({ VITE_YCS_V1: '1' });
+  build({ VITE_YCS_V1: '1', YCS_PUBLIC_SNAPSHOT: file });
+  run(root, 'node', ['scripts/ycs-pair.mjs', api, previousApi, join(previousWeb, 'dist/client'), out]);
+} finally {
+  // End the rehearsal with the regular build. Neither localhost nor fixtures go into the release files.
+  run(root, 'npm', ['run', 'build'], { VITE_YCS_ORGS_API_URL: '' });
+}
+run(root, 'npm', ['run', 'test:ycs']);
+const receipt = {
+  original,
+  revisions,
+  dirty: Boolean(process.env.YCS_ALLOW_DIRTY_TEST),
+  ...locked,
+  source: sha(JSON.stringify(source)),
+  snapshot: await hashOf(file),
+  matrix: await hashOf(join(out, 'matrix.json')),
+  migration: await hashOf(join(out, 'import.json')),
+  manifest: await hashOf(join(api, 'ycs-dota/captain-manifest.json')),
+};
+await writeFile(join(out, 'receipt.json'), JSON.stringify(receipt, null, 2) + '\n');
+console.log('YCS matrix', out, receipt);

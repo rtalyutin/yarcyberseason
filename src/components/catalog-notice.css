@@ -1,0 +1,36 @@
+.catalog-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.7rem clamp(1.1rem, 3.2vw, 4rem);
+  background: #101722;
+  border-bottom: 1px solid #49586c;
+  color: #e4ecfc;
+  font:
+    500 0.9rem/1.5 system-ui,
+    sans-serif;
+}
+.catalog-notice button {
+  appearance: none;
+  background: none;
+  border: 0;
+  color: #b5d4ff;
+  padding: 0.25rem 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.catalog-notice button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+[data-theme='corporate'] .catalog-notice {
+  background: #f1f5fb;
+  color: #142c49;
+  border-color: #c3d1e4;
+}
+[data-theme='corporate'] .catalog-notice button {
+  color: #174a9e;
+}

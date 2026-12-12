@@ -25,11 +25,11 @@ const pair = (a, b) => Number.isInteger(a) && Number.isInteger(b) && a >= 0 && b
 
 export function normalizeResult(match, discipline = '') {
   const raw = pair(match.score1, match.score2);
-  const confirmed = match.resultConfirmed === true && finishedStatuses.has(match.status);
-  const technical = ['walkover', 'bye'].includes(match.status) ||
+  const confirmed = match.resultConfirmed === true && (match.authoritative || finishedStatuses.has(match.status));
+  const technical = match.authoritative ? match.technical : ['walkover', 'bye'].includes(match.status) ||
     ['series_forfeit', 'double_no_show'].includes(match.outcome) || match.scoreKind === 'technical';
   const kind = match.scoreKind || 'unknown';
-  const series = kind === 'series' ? raw : kind === 'rounds' && match.bestOf === 'BO1' && raw && raw[0] !== raw[1] ? [Number(raw[0] > raw[1]), Number(raw[1] > raw[0])] : null;
+  const series = match.authoritative ? match.series : kind === 'series' ? raw : kind === 'rounds' && match.bestOf === 'BO1' && raw && raw[0] !== raw[1] ? [Number(raw[0] > raw[1]), Number(raw[1] > raw[0])] : null;
   let maps = (match.maps || []).map((map, i) => ({
     id: map.id || null,
     name: map.name || `Карта ${i + 1}`, score: pair(map.score1, map.score2),
@@ -42,15 +42,15 @@ export function normalizeResult(match, discipline = '') {
   }));
   if (kind === 'rounds' && raw && !maps.length) maps = [{ id: match.mapId || null, name: match.map || 'Карта 1', score: raw, unit: 'Раунды', outcome: null }];
   const known = kind !== 'unknown' && Boolean(raw);
-  const score = confirmed && known ? technical ? raw : series : null;
+  const score = match.authoritative ? match.score : confirmed && known ? technical ? raw : series : null;
   return {
     confirmed, technical, known, sourceScore: raw, series: confirmed && !technical ? series : null,
     score: confirmed && match.displayRoundScore === true && kind === 'rounds' ? raw : score, maps: confirmed ? maps : [],
-    winnerSide: !confirmed || match.outcome === 'double_no_show' ? null
+    winnerSide: match.authoritative ? match.winnerSide : !confirmed || match.outcome === 'double_no_show' ? null
       : match.winnerTeamId && match.winnerTeamId === match.team1Id ? 1
       : match.winnerTeamId && match.winnerTeamId === match.team2Id ? 2
       : score && score[0] !== score[1] ? (score[0] > score[1] ? 1 : 2) : null,
-    draw: Boolean(score && !technical && score[0] === score[1]),
+    draw: match.authoritative ? match.outcome==='draw' : Boolean(score && !technical && score[0] === score[1]),
     label: match.outcome === 'double_no_show' ? 'Обоюдная неявка' : match.outcome === 'series_forfeit' ? `Техническая победа: ${match.winner || 'по решению судьи'}` : technical ? matchStates[match.status] : match.displayRoundScore === true && kind === 'rounds' ? 'Раунды' : 'Счёт серии',
     canDownload: Boolean(confirmed && score),
   };

@@ -21,6 +21,7 @@ function quantity(value, forms) {
 }
 
 function TournamentCase({ tournament, title }) {
+  if (!tournament) return null;
   const root = `/tournaments/${tournament.slug}`;
   const matches = getTournamentModel(tournament).matches;
   const final = getTournamentOutcome(tournament)?.final;
@@ -55,14 +56,14 @@ export function CorporateHome({ children }) {
         <p className="operator-intro">Организуем турниры по Dota 2, CS2 и игре «Мир танков» для компаний и сообщества. Собираем команды, составляем расписание и ведём трансляции.</p>
         <div className="operator-actions">
           <a className="operator-primary" href={projectContent.contactTelegramUrl} onClick={openContact} aria-haspopup="dialog">Обсудить свой турнир</a>
-          <InternalLink className="operator-link" href={tanksInfo}>«{tanks.discipline}» 3×3</InternalLink>
+          {tanks && <InternalLink className="operator-link" href={tanksInfo}>«{tanks.discipline}» 3×3</InternalLink>}
           <PreparationLink program="first-tournament" source="/corporate">Провести пробную игру для сотрудников</PreparationLink>
         </div>
       </div>
       <img className="operator-stage" src="/assets/corporate-tournament-stage.webp" width="931" height="576"
         alt="Турнир в разрезе. Команды за игровыми столами, комментаторы у микрофонов и режиссёр за пультом трансляции." fetchPriority="high" />
     </section>
-    <div className="operator-announcements mt-announcement">
+    {tanks && <div className="operator-announcements mt-announcement">
       <div>
         <h2><InternalLink className="mt-announcement-title" href={tanksInfo}>{tanks.title}</InternalLink></h2>
         <p>{tanks.dates.display} · {tanks.statusLabel}</p>
@@ -72,7 +73,7 @@ export function CorporateHome({ children }) {
         <TanksRegistration className="mt-announcement-register" />
         <a href={projectContent.telegramUrl} target="_blank" rel="noopener noreferrer">Канал ЯКС в Telegram <ArrowUpRight aria-hidden="true" /></a>
       </div>
-    </div>
+    </div>}
     <section className="operator-cases" aria-labelledby="operator-cases-title">
       <header><h2 id="operator-cases-title">Проведённые турниры</h2><InternalLink className="operator-link" href="/results">Весь архив</InternalLink></header>
       <ul>{cases.map(({ slug, title }) => <TournamentCase key={slug} title={title} tournament={getTournament(slug)} />)}</ul>

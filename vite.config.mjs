@@ -1,14 +1,17 @@
+import { archive, archiveVersion, migrated, stripUnverifiedLinks } from './scripts/ycs-archive.mjs';
 import { regulationReady } from './scripts/tanks-regulation.mjs';
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { createWebMcpDataVersion } from './scripts/data-version.mjs';
 
 // Version the complete public snapshot and the code that interprets it.
-const dataVersion = createWebMcpDataVersion();
+const dataVersion = archiveVersion || createWebMcpDataVersion();
 const buildGeneratedAt = process.env.YCS_BUILD_GENERATED_AT || new Date().toISOString();
 
 export default defineConfig({
   define: {
+    __YCS_V1__: JSON.stringify(migrated),
+    __YCS_ARCHIVE__: JSON.stringify(archive),
     __TANKS_V4_READY__: JSON.stringify(regulationReady()),
     __YCS_DATA_VERSION__: JSON.stringify(dataVersion),
     __YCS_BUILD_GENERATED_AT__: JSON.stringify(buildGeneratedAt),
@@ -27,5 +30,5 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
-  plugins: [react()],
+  plugins: [stripUnverifiedLinks(),react()],
 });

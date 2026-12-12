@@ -188,8 +188,8 @@ export function PartnersPage({ tournament = getTournament('dota2-autumn-2026') }
   const tanks = getTournament('mir-tankov-3x3-2026');
   const { snapshot, availability: audienceAvailability } = useAudienceSnapshot();
   const { project, availability: projectAvailability } = usePartnerProject();
-  const partners = getConfirmedPartners(tournament);
-  const finalAssigned = getMatchPartners(tournament, 'final-1').length > 0;
+  const partners = tournament ? getConfirmedPartners(tournament) : [];
+  const finalAssigned = tournament && getMatchPartners(tournament, 'final-1').length > 0;
   const groups = [
     { scope: 'tournament', title: 'Партнёры турнира', description: 'Поддержка всего турнира.' },
     { scope: 'official', title: 'При поддержке', description: 'Официальная поддержка турнира.' },
@@ -229,7 +229,7 @@ export function PartnersPage({ tournament = getTournament('dota2-autumn-2026') }
       <div className="partner-quick-view">
         <div className="partner-quick-history"><span className="partner-kicker">Уже провели</span><div>{project && <strong>{number(teamParticipationCount(project))}</strong>}<p>{project ? <>командных участия<br />в исторической выборке</> : 'Загружаем историю проекта…'}</p></div><small>{project?.sourceLabel}</small></div>
         <div className="partner-quick-links"><a href="#history">История проекта <ArrowRight size={18} aria-hidden="true" /></a><a href="#audience">Аудитория и источники <ArrowRight size={18} aria-hidden="true" /></a></div>
-        <PartnerStrip tournament={tournament} partners={partners.filter((partner) => partner.scope === 'tournament')} />
+        {tournament && <PartnerStrip tournament={tournament} partners={partners.filter((partner) => partner.scope === 'tournament')} />}
       </div>
     </section>
 

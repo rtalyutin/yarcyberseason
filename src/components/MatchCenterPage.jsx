@@ -120,7 +120,7 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
   const seriesMvp = dota ? getDotaSeriesMvp({ tournament, match, ...dotaState }) : null;
   const players = mvp?.players || [], leaders = mvp?.leaders || [];
   const media = useMatchMedia({ tournamentId: tournament.id, matchId: match.id });
-  const clips = selected ? getMatchMapClips(media.clips, selected) : [];
+  const clips = selected && media.availability==='current' ? getMatchMapClips(media.clips, selected) : [];
   const broadcasts = getMatchBroadcastLinks(match), vod = safeHttps(match.vodUrl || match.replayUrl);
   const highlights = (match.highlights || []).map((item) => ({ ...item, href: safeHttps(item.url) })).filter((item) => item.href);
   const winner = match.result.winnerSide ? match[`team${match.result.winnerSide}`] : null;

@@ -14,7 +14,7 @@ function seasonDate(tournament) {
 }
 
 export function Cs2HomeCover() {
-  const recent = filterTournamentDirectory(tournaments).filter(t => t.id !== tanks.id).slice(0, 2);
+  const recent = filterTournamentDirectory(tournaments).filter(t => t.id !== tanks?.id).slice(0, 2);
   return <>
     <section className="cs2-cover" aria-labelledby="home-title">
       <img className="cs2-cover-player" src="/assets/ycs-home-jersey.webp" width="928" height="755" alt="Игрок в форме ЯрКиберСезона перед турнирной сценой" fetchPriority="high" />
@@ -23,7 +23,7 @@ export function Cs2HomeCover() {
         <h1 id="home-title" aria-label="ЯрКиберСезон"><span>ЯрКибер</span><span>Сезон</span></h1>
         <p>Твой город. Твоя лига.</p>
         <div className="cs2-cover-actions">
-          <InternalLink href={tanksInfo} className="cs2-cover-action">Турнир «{tanks.discipline}» 3×3 <ArrowUpRight aria-hidden="true" /></InternalLink>
+          <InternalLink href={tanks?tanksInfo:'/tournaments'} className="cs2-cover-action">{tanks?'Турнир «'+tanks.discipline+'» 3×3':'Выбрать турнир'} <ArrowUpRight aria-hidden="true" /></InternalLink>
           <PreparationLink source="/">Подготовка к турнирам</PreparationLink>
         </div>
       </div>
@@ -31,11 +31,11 @@ export function Cs2HomeCover() {
     <section className="cs2-index" aria-labelledby="atlas-tournaments-title">
       <header><h2 id="atlas-tournaments-title">Турниры</h2><InternalLink href="/results">Весь архив ↗</InternalLink></header>
       <ul>
-        <li className="mt-index-row">
+        {tanks && <li className="mt-index-row">
           <span className="cs2-index-date mt-index-date">{tanks.dates.display}<small>{tanks.statusLabel}</small></span>
           <div className="mt-index-title"><strong><InternalLink href={tanksInfo}>{tanks.discipline} · Турнир 3×3</InternalLink></strong><small>{tanksConditions}</small></div>
           <TanksRegistration className="mt-index-register">Подать заявку</TanksRegistration>
-        </li>
+        </li>}
         {recent.map(t => <li key={t.id}><InternalLink href={`/tournaments/${t.slug}`}>
         <span className="cs2-index-date">{seasonDate(t)}</span>
         <strong>{t.title.replace(/^CS2 · /, '').replace(/^(CS2|Dota 2) \/ YCS$/, 'ЯрКиберСезон')}</strong>

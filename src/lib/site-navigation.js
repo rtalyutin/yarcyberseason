@@ -11,10 +11,10 @@ export function getNavigationTournament(path) {
 export function getSiteNavigation(path) {
   const normalized = path.replace(/\/+$/, '') || '/';
   const tournament = getNavigationTournament(normalized) || currentTournament;
-  const matchday = tournament.matchday?.route || `/tournaments/${tournament.slug}?section=matches&phase=all`;
+  const matchday = tournament ? tournament.matchday?.route || `/tournaments/${tournament.slug}?section=matches&phase=all` : '/tournaments';
   return [
     { label: 'Турниры', href: '/tournaments', active: normalized === '/tournaments' || normalized.startsWith('/tournaments/') && !normalized.endsWith('/matchday') },
-    { label: 'Матчи', href: matchday, active: normalized.endsWith('/matchday') },
+    { label: 'Матчи', href: matchday, active: normalized === '/matches' || normalized.endsWith('/matchday') },
     { label: 'Архив', href: '/results' },
     { label: 'Трансляции', href: '/broadcasts' },
     { label: 'Школа кастеров', href: casterSchoolPath },

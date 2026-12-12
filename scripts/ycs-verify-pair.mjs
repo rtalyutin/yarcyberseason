@@ -117,7 +117,9 @@ assert.deepEqual(
 assert.ok(accessibility.every((c) => c.pass > 0 && !c.findings.length));
 const ordinary = json('accessibility');
 assert.ok(ordinary.axe && ordinary.browser);
-assert.equal(ordinary.checks.length, 86);
+assert.equal(ordinary.checks.length, 92);
+assert.equal(ordinary.surfaces.length, 36);
+assert.ok(ordinary.surfaces.every((row) => row.pixels > 0 && row.runs > 0 && (row.small || row.large)));
 const screens = new Set(ordinary.checks.map((row) => row.width + '/' + row.screen));
 assert.equal(screens.size, ordinary.checks.length);
 assert.ok(ordinary.checks.every((row) => row.pass > 0 && !row.findings.length));
@@ -130,6 +132,7 @@ for (const width of [360, 1440]) {
       'registration',
       'rules',
       'quota',
+      'final',
       'dota',
       'cs2',
       'calendar',

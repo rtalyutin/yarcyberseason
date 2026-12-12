@@ -1,3 +1,4 @@
+import { paintedContrast } from './ycs-ink.mjs';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
@@ -5,10 +6,6 @@ import { resolve, join } from 'node:path';
 import { startApp } from './server.mjs';
 import { getTournament } from '../src/data/tournaments/index.js';
 
-// Diagnostic measurements at DPR 1. Do not infer CFG-QA approval from these numbers.
-// Compare the rendered page with the same page with invisible glyphs. Sample the
-// actual composited background (including the cover) only where the glyph painted.
-// Compute WCAG relative luminance using the CSS ink, not antialiased edge pixels.
 const output = resolve(process.argv[2] || 'dist/contrast');
 const widths = process.argv[3] ? process.argv[3].split(',').map(Number) : [360, 768, 1440];
 const directory = resolve(process.argv[4] || 'dist/client');
@@ -58,48 +55,10 @@ async function capture(page, state) {
   });
   const result = await page.evaluate(() => {
     const node = document.querySelector('.mt-tournament');
-    const roles = [
-      ['h1', '.mt-cover h1'],
-      ['logo', '.mt-brand'],
-      ['registration', '.mt-register'],
-      ['PDF', '.mt-actions a:not(.mt-register),.mt-pdf-pending'],
-      ['tab', '.mt-tabs a'],
-      ['facts', '.mt-facts'],
-      ['contact', '.mt-contact'],
-      ['prize', '.mt-mvp'],
-      ['heading', '.mt-body h2,.mt-body h3'],
-      ['hint', '.mt-example'],
-      ['link', 'a,button'],
-      ['copy', '.mt-tournament'],
-    ];
-    const ink = [];
-    const tree = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
-    while (tree.nextNode()) {
-      const current = tree.currentNode;
-      if (!current.textContent.trim()) continue;
-      const element = current.parentElement;
-      if (element.closest('svg,option,[aria-hidden=true]')) continue;
-      const style = getComputedStyle(element);
-      if (style.visibility !== 'visible') continue;
-      const selection = document.createRange();
-      selection.selectNodeContents(current);
-      const rects = [...selection.getClientRects()]
-        .filter((r) => r.width > 0 && r.height > 0)
-        .map((r) => [r.x, r.y, r.right, r.bottom]);
-      if (!rects.length) continue;
-      const tone = (style.webkitTextFillColor || style.color).match(/[\d.]+/g).map(Number);
-      let opacity = tone[3] ?? 1;
-      for (let el = element; el; el = el.parentElement) opacity *= Number(getComputedStyle(el).opacity);
-      const size = parseFloat(style.fontSize);
-      const large = size >= 24 || (size >= 18.66 && Number(style.fontWeight) >= 700);
-      const part = roles.find(([, selector]) => element.closest(selector))[0];
-      ink.push({ part, rects, tone, opacity, size, large, text: current.textContent.trim().slice(0, 35) });
-    }
     const selected = node.querySelector('.mt-tabs [aria-current=page]');
     const clip = selected.closest('.mt-tabs').getBoundingClientRect();
     const box = selected.getBoundingClientRect();
     return {
-      ink,
       width: innerWidth,
       theme: node.closest('[data-theme]').dataset.theme,
       section: node.dataset.section,
@@ -114,7 +73,7 @@ async function capture(page, state) {
       pending: !!node.querySelector('.mt-pdf-pending'),
     };
   });
-  const { ink, actions, labels: titles, documents, pending, ...brief } = result;
+  const { actions, labels: titles, documents, pending, ...brief } = result;
   const key = [brief.width, brief.theme, brief.section, state].join('-');
   assert.equal(brief.tabs, 5);
   assert.ok(actions.length > 0 && actions.every((url) => url === captain));
@@ -128,88 +87,21 @@ async function capture(page, state) {
   }
   if (brief.overflow > 1) errors.push([key, 'overflow']);
   if (!brief.activeTabInView) errors.push([key, 'active tab clipped']);
-  const options = { fullPage: true, animations: 'disabled', caret: 'hide', scale: 'css' };
-  const rendered = await page.screenshot({ ...options, path: join(output, key + '.png') });
-  const plain = await page.screenshot({
-    ...options,
-    style:
-      '.mt-tournament,.mt-tournament *{-webkit-text-fill-color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important}',
-  });
-  const report = await page.evaluate(
-    async ({ ink, rendered, plain }) => {
-      const luminance = (rgb) =>
-        rgb
-          .slice(0, 3)
-          .map((c) => c / 255)
-          .map((v) => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4))
-          .reduce((sum, v, i) => sum + v * [0.2126, 0.7152, 0.0722][i], 0);
-      async function pixels(value) {
-        const array = Uint8Array.from(atob(value), (v) => v.charCodeAt(0));
-        const bitmap = await createImageBitmap(new Blob([array], { type: 'image/png' }));
-        const { width, height } = bitmap;
-        const c = new OffscreenCanvas(width, height).getContext('2d', { willReadFrequently: true });
-        c.drawImage(bitmap, 0, 0);
-        bitmap.close();
-        return c.getImageData(0, 0, width, height);
-      }
-      const a = await pixels(rendered),
-        b = await pixels(plain);
-      if (a.width !== b.width || a.height !== b.height) throw Error('Different render dimensions');
-      const rows = [];
-      for (const { part, rects, tone, opacity, large, text } of ink) {
-        let min = 22,
-          light = 0,
-          dark = 1,
-          total = 0;
-        let background;
-        for (const [x, y, r, d] of rects) {
-          for (let top = Math.max(0, Math.floor(y)); top < Math.min(a.height, Math.ceil(d)); top++)
-            for (let left = Math.max(0, Math.floor(x)); left < Math.min(a.width, Math.ceil(r)); left++) {
-              const start = (top * a.width + left) * 4;
-              if (![0, 1, 2].some((i) => Math.abs(a.data[start + i] - b.data[start + i]) >= 12)) continue;
-              const rgb = [b.data[start], b.data[start + 1], b.data[start + 2]];
-              const bg = luminance(rgb),
-                fg = luminance(rgb.map((v, i) => tone[i] * opacity + v * (1 - opacity)));
-              const score = (Math.max(bg, fg) + 0.05) / (Math.min(bg, fg) + 0.05);
-              if (score < min) {
-                min = score;
-                background = rgb;
-              }
-              light = Math.max(light, bg);
-              dark = Math.min(dark, bg);
-              total++;
-            }
-        }
-        if (total >= 5)
-          rows.push({
-            part,
-            large,
-            contrast: Number(min.toFixed(2)),
-            dark: Number(dark.toFixed(4)),
-            light: Number(light.toFixed(4)),
-            tone,
-            background,
-            total,
-            text,
-          });
-      }
-      const least = (items) => items.slice().sort((x, y) => x.contrast - y.contrast)[0];
-      const byPart = Object.fromEntries(
-        [...new Set(rows.map((r) => r.part))].map((part) => [
-          part,
-          least(rows.filter((r) => r.part === part)).contrast,
-        ]),
-      );
-      return {
-        runs: rows.length,
-        pixels: rows.reduce((n, r) => n + r.total, 0),
-        small: least(rows.filter((r) => !r.large)),
-        large: least(rows.filter((r) => r.large)),
-        byPart,
-      };
-    },
-    { ink, rendered: rendered.toString('base64'), plain: plain.toString('base64') },
-  );
+  const roles = [
+    ['h1', '.mt-cover h1'],
+    ['logo', '.mt-brand'],
+    ['registration', '.mt-register'],
+    ['PDF', '.mt-actions a:not(.mt-register),.mt-pdf-pending'],
+    ['tab', '.mt-tabs a'],
+    ['facts', '.mt-facts'],
+    ['contact', '.mt-contact'],
+    ['prize', '.mt-mvp'],
+    ['heading', '.mt-body h2,.mt-body h3'],
+    ['hint', '.mt-example'],
+    ['link', 'a,button'],
+    ['copy', '.mt-tournament'],
+  ];
+  const report = await paintedContrast(page, '.mt-tournament', roles, join(output, key + '.png'));
   for (const required of ['h1', 'registration', 'PDF', 'tab', 'facts'])
     if (!report.byPart[required]) errors.push([key, 'no pixels for ' + required]);
   const row = { ...brief, state, document: pending ? 'pending' : 'verified-link', ...report };

@@ -20,7 +20,7 @@
 .prep :is(a,button,input,textarea,select,summary):focus-visible { outline: 3px solid var(--ycs-focus); outline-offset: 3px; }
 .prep-hero { background: #030c15; color: #f4f7fa; position: relative; isolation: isolate; overflow: hidden; margin-inline: calc(-1 * clamp(1rem, 3.8vw, 4rem)); }
 .prep-jersey { position: absolute; z-index: -2; right: 0; top: 0; width: 68%; height: 100%; object-fit: cover; object-position: 50% 47%; }
-.prep-hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#030c15 23%,#030c15ed 31%,#030c1566 47%,transparent 64%); }
+.prep-hero::before { content: ''; position: absolute; z-index: -1; inset: 0; background: linear-gradient(90deg,#030c15 23%,#030c15ed 31%,#030c158f 61%,transparent 74%); }
 .prep-hero-copy { padding: clamp(3.75rem, 7.5vw, 8rem) clamp(1rem, 5vw, 5rem); }
 .prep-hero h1 { font-size: clamp(3.8rem, 8.6vw, 8.3rem); line-height: .94; color: #f7f9fc; }
 .prep-hero p { color: #eef4fa; margin-block: 1.2rem; }
@@ -67,10 +67,10 @@
 @media (max-width: 700px) {
   .prep-grid,.prep-review-row,.prep-request { grid-template-columns: 1fr; }
   .prep-hero-copy { padding: 2.8rem 1rem; }
-  .prep-hero h1 { font-size: clamp(2.9rem, 10vw, 4.65rem); }
+  .prep-hero h1 { font-size: clamp(2.35rem, 11vw, 4.65rem); }
   .prep-hero p { font-size: 1rem; max-width: 53%; }
   .prep-jersey { width: 65%; object-position: 57% center; }
-  .prep-hero::before { background: linear-gradient(90deg,#030c15 18%,#030c15ec 31%,#030c1588 46%,transparent 74%); }
+  .prep-hero::before { background: linear-gradient(0deg,transparent 35%,#030c158f 59%),linear-gradient(90deg,#030c15 18%,#030c15ec 31%,#030c159f 52%,transparent 78%); }
   .prep-card { padding: 1.25rem 1rem; }
   .prep-form { padding-left: 0; border-left: 0; }
 }

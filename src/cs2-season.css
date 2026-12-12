@@ -161,6 +161,11 @@
   .cs2-cover::before { inset: 0; z-index: 0; background: linear-gradient(0deg,#05070b 0%,#05070bde 12%,transparent 64%),linear-gradient(90deg,#03060caa,transparent 70%); }
   .cs2-cover-player { width: 100%; height: 69%; object-position: 50% 44%; mask-image: linear-gradient(#000 74%,transparent); }
   .cs2-cover-copy { z-index: 1; width: 100%; max-width: none; padding: 0 var(--club-gutter) 22px; }
+  .cs2-cover-copy::before {
+    content: ''; position: absolute; z-index: -1; pointer-events: none; inset: -46px 0 0;
+    background: linear-gradient(90deg,#03060c99 20%,#03060c7a 55%,transparent 87%);
+    mask-image: linear-gradient(transparent,black 46px,black 30%,transparent 60%);
+  }
   .cs2-cover-copy > p { font-size: 15px; }
   .site-shell[data-theme='cs2'] .atlas-home .cs2-cover h1 { margin: 7px 0; font-size: clamp(58px,13vw,94px); line-height: .87; transform: scaleX(.84); }
   .cs2-cover-action { margin-top: 12px; }

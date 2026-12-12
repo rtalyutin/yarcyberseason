@@ -609,3 +609,17 @@ test('public media client: mutable catalog empty→701→702→removed→restore
     app.s3.assertOtherObjectsUnchanged();
   } finally { await app.stop(); }
 });
+
+test('VID • inventory gets public clips and keys in one read, no inactive URLs or write receipts', async () => {
+  const hidden = clip({ id: '2'.repeat(32), mapKey: 'id:702', mapId: '702', url:'https://example.org/withdrawn' });
+  let reads = 0;
+  const service = createMatchMediaService({
+    store: { read: async () => { reads++; return { value:document(1,[clip(),hidden]) }; } },
+    getCatalog: async () => [{tournamentId:clip().tournamentId,id:clip().matchId,maps:[clip()]}],
+  });
+  const result = await service.inventory();
+  assert.equal(reads,1);
+  assert.deepEqual(result.keys.map(row=>row.current),[true,false]);
+  assert.equal(result.clips.length,1);
+  assert.doesNotMatch(JSON.stringify(result),/withdrawn|requests|fingerprint/);
+});

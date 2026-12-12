@@ -66,6 +66,20 @@ export function createMatchMediaService({ env = process.env, store = createMatch
       maps: row.maps.map((map) => ({ mapKey: map.mapKey, mapNumber: map.mapNumber, mapId: map.mapId, name: map.name })) })),
     clips: currentClips(value, rows).map((clip) => ({ ...publicClip(clip), tournamentId: clip.tournamentId, matchId: clip.matchId })) });
   return {
+    // Internal adapter for the versioned video library. A single conditional source
+    // remains authoritative for old map clips. Never forward the receipt ledger.
+    async inventory() {
+      const rows = await catalog();
+      const { value } = await store.read();
+      const visible = currentClips(value, rows);
+      const visibleIds = new Set(visible.map(clip => clip.id));
+      return {
+        revision: value.revision,
+        keys: value.clips.map(({ id, tournamentId, matchId, mapKey }) =>
+          ({ id, tournamentId, matchId, mapKey, current: visibleIds.has(id) })),
+        clips: visible.map(clip => ({ ...publicClip(clip), tournamentId: clip.tournamentId, matchId: clip.matchId })),
+      };
+    },
     async publicRead({ tournamentId, matchId } = {}) {
       if (!mediaId(tournamentId) || !mediaId(matchId)) mediaFail('media_invalid_request', 400);
       const rows = await catalog();

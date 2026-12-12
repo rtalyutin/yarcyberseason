@@ -74,3 +74,93 @@ test('Q02 • global calendar and scoped matchday links, closed stale event, tim
   assert.equal(selection.final.id, 'dota2-autumn-2026');
   assert.equal(selection.intro, t);
 });
+
+test('SEA • active fixtures retain confirmed units, omit scores on byes and order exact games before undated slots', async () => {
+  const { homeFixtures, publicResult } = await import('../src/lib/home-season.js');
+  const bo1 = {
+    id: 'decided',
+    status: 'completed',
+    resultConfirmed: true,
+    scoreKind: 'rounds',
+    bestOf: 'BO1',
+    team1: 'North',
+    team2: 'South',
+    score1: 13,
+    score2: 7,
+  };
+  const tournament = {
+    id: 'cs2',
+    discipline: 'Counter-Strike 2',
+    stages: [
+      {
+        id: 'one',
+        title: 'Группа',
+        matches: [
+          { ...bo1, status: 'scheduled', resultConfirmed: false, id: 'missing', date: '2026-12-13' },
+          { ...bo1, status: 'postponed', resultConfirmed: false, id: 'change' },
+          {
+            ...bo1,
+            status: 'scheduled',
+            resultConfirmed: false,
+            id: 'late',
+            scheduledAt: '2026-12-13T23:59:00+03:00',
+          },
+          {
+            ...bo1,
+            status: 'scheduled',
+            resultConfirmed: false,
+            id: 'early',
+            scheduledAt: '2026-12-13T11:00:00+03:00',
+          },
+          { ...bo1, status: 'live', resultConfirmed: false, id: 'playing', broadcast: { live: false } },
+          { ...bo1, status: 'live', resultConfirmed: false, id: 'broadcast', broadcast: { live: true } },
+          bo1,
+        ],
+      },
+    ],
+  };
+  const selected = homeFixtures(tournament, now);
+  assert.deepEqual(
+    selected.games.map((m) => m.id),
+    ['playing', 'early'],
+  );
+  assert.equal(selected.last.id, 'decided');
+  assert.deepEqual(selected.result, { label: 'Раунды', score: [13, 7] });
+  assert.equal(publicResult({ ...bo1, status: 'scheduled', resultConfirmed: false }), null);
+  assert.deepEqual(publicResult({ ...bo1, status: 'bye' }), { label: 'Проход без игры', score: null });
+  assert.deepEqual(publicResult({ ...bo1, outcome: 'double_no_show' }), {
+    label: 'Обоюдная неявка',
+    score: null,
+  });
+  assert.deepEqual(publicResult({ ...bo1, scoreKind: 'series', score1: 2, score2: 0 }), {
+    label: 'Счёт серии',
+    score: [2, 0],
+  });
+});
+
+test('SEA • without a priority rule, multiple registration or live options never select an unrelated tournament', async () => {
+  const { selectionOf } = await import('../src/api/ycs/projection.js');
+  const events = ['a', 'b', 'c', 'd', 'e', 'f', 'g'].map((id) => ({ id, stages: [] }));
+  const choices = {
+    automatic: false,
+    playing: ['c', 'd'],
+    registration: ['b', 'a'],
+    upcoming: ['e'],
+    recent: [],
+    completed: ['f', 'g'],
+    live: [],
+  };
+  const result = selectionOf(events, choices);
+  assert.equal(result.next, null);
+  assert.equal(result.current, null);
+  const home = homeSeason(events, result, result.next, result.current);
+  assert.equal(home.final, null);
+  assert.equal(home.intro, null);
+  assert.deepEqual(
+    home.notices.map((t) => t.id),
+    ['b', 'a', 'c', 'd', 'e'],
+  );
+  const confirmed = selectionOf(events, { ...choices, automatic: true });
+  assert.equal(confirmed.next.id, 'b');
+  assert.equal(confirmed.current.id, 'c');
+});

@@ -1,5 +1,6 @@
 import { getTournamentModel, getTournamentOutcome } from './tournament.js';
-import { matchKey } from './community.js';
+import { matchKey, normalizeResult, exactStart } from './community.js';
+import { getMoscowDate } from './home-board.js';
 
 export function homeSeason(tournaments, selected, next, current) {
   // The disabled service retains the editorial home. Once enabled the server supplies
@@ -13,8 +14,10 @@ export function homeSeason(tournaments, selected, next, current) {
     live: [],
   };
   const notices = [...list.registration, ...list.playing, ...list.upcoming];
-  const final = list.recent[0] || list.completed[0] || null;
-  const intro = next || list.playing[0] || null;
+  const first = (items) => (!selected || list.automatic || items.length === 1 ? items[0] : null);
+  const recent = first(list.recent);
+  const final = recent || first(list.completed) || null;
+  const intro = next || first(list.playing) || null;
   const live = new Set(list.live.map((m) => matchKey(m.tournamentId, m.matchId)));
   const liveGames = list.playing.flatMap((t) =>
     getTournamentModel(t)
@@ -25,10 +28,55 @@ export function homeSeason(tournaments, selected, next, current) {
     notices,
     intro,
     final,
+    recent,
     liveGames,
     playing: list.playing,
     offSeason: !notices.length && !list.recent.length,
     history: tournaments.filter((t) => !notices.some((e) => e.id === t.id) && getTournamentOutcome(t)),
+  };
+}
+export function publicResult(m, discipline) {
+  if (!m) return null;
+  const result = normalizeResult(m, discipline);
+  if (!result.confirmed) return null;
+  if (result.technical)
+    return {
+      label:
+        m.status === 'bye'
+          ? 'Проход без игры'
+          : m.outcome === 'double_no_show'
+            ? 'Обоюдная неявка'
+            : 'Технический исход',
+      score: null,
+    };
+  if (m.scoreKind === 'rounds' && result.sourceScore) return { label: 'Раунды', score: result.sourceScore };
+  if (result.series) return { label: 'Счёт серии', score: result.series };
+  return { label: 'Счёт уточняется', score: null };
+}
+
+export function homeFixtures(tournament, now) {
+  const model = getTournamentModel(tournament);
+  const today = getMoscowDate(now);
+  const games = model.matches.filter((m) => {
+    if (m.broadcast?.live || m.resultConfirmed) return false;
+    if (m.status === 'live') return true;
+    if (m.status !== 'scheduled') return false;
+    if (exactStart(m.scheduledAt)) return Date.parse(m.scheduledAt) >= Number(now);
+    return !/^\d{4}-\d{2}-\d{2}$/.test(m.date || '') || m.date >= today;
+  });
+  const rank = (m) => (m.status === 'live' ? 0 : exactStart(m.scheduledAt) ? 1 : 2);
+  games.sort(
+    (a, b) =>
+      rank(a) - rank(b) || (rank(a) === 1 ? Date.parse(a.scheduledAt) - Date.parse(b.scheduledAt) : 0),
+  );
+  const last = model.matches.find(
+    (m) => m.resultConfirmed && ['completed', 'walkover', 'bye'].includes(m.status),
+  );
+  return {
+    model,
+    games: games.slice(0, 2),
+    last,
+    result: publicResult(last, tournament.discipline),
   };
 }
 export function eventDescription(t) {

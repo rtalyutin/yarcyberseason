@@ -1,9 +1,9 @@
-import { currentTournament, getTournament, nextTournament } from '../data/tournaments/index.js';
+import { getTournament, nextTournament } from '../data/tournaments/index.js';
 import { casterSchoolPath } from './caster-school.js';
 
 export function getNavigationTournament(path) {
   const normalized = path.replace(/\/+$/, '') || '/';
-  if (normalized === '/tournaments/next') return nextTournament || currentTournament;
+  if (normalized === '/tournaments/next') return nextTournament;
   const slug = normalized.match(/^\/tournaments\/([a-z0-9-]+)(?:\/|$)/)?.[1];
   return slug ? getTournament(slug) || null : null;
 }

@@ -11,15 +11,24 @@ export function useCatalog(path) {
   }));
   useEffect(() => {
     if (!enabled) {
-      const check=()=>{if(expireLegacyEvents()){rebuildCommunity();setView({status:'legacy',snapshot:null,expired:true});}};
+      const check = () => {
+        if (expireLegacyEvents()) {
+          rebuildCommunity();
+          setView({ status: 'legacy', snapshot: null, expired: true });
+        }
+      };
       check();
-      const timer=window.setInterval(check,60000);
-      window.addEventListener('focus',check);
-      return ()=>{window.clearInterval(timer);window.removeEventListener('focus',check);};
+      const timer = window.setInterval(check, 60000);
+      window.addEventListener('focus', check);
+      return () => {
+        window.clearInterval(timer);
+        window.removeEventListener('focus', check);
+      };
     }
     let active = true,
       controller,
-      timer;
+      timer,
+      reading = false;
     const commit = (snapshot, status) => {
       if (snapshot !== catalogSnapshot) {
         applySnapshot(snapshot);
@@ -39,6 +48,7 @@ export function useCatalog(path) {
       window.clearTimeout(timer);
       controller?.abort();
       const request = (controller = new AbortController());
+      reading = true;
       const signal = AbortSignal.any([request.signal, AbortSignal.timeout(15000)]);
       // Expired actions disappear immediately, even when the network is slow.
       if (
@@ -47,7 +57,7 @@ export function useCatalog(path) {
       )
         commit(archiveOf(catalogSnapshot), 'loading');
       try {
-        const data = await readSnapshot(path, signal);
+        const data = await readSnapshot(path, signal, undefined, catalogSnapshot);
         if (!active || request.signal.aborted) return;
         if (data.sequence < (catalogSnapshot?.sequence || 0)) throw Error('Stale response');
         const status = data.freshness === 'current' ? 'current' : 'delayed';
@@ -58,11 +68,14 @@ export function useCatalog(path) {
         if (!active || request.signal.aborted) return;
         commit(archiveOf(catalogSnapshot), catalogSnapshot ? 'archive' : 'unavailable');
       } finally {
-        if (active && request === controller) plan();
+        if (active && request === controller) {
+          reading = false;
+          plan();
+        }
       }
     }
     const visible = () => {
-      if (document.visibilityState === 'visible') update();
+      if (document.visibilityState === 'visible' && !reading) update();
     };
     update();
     window.addEventListener('focus', visible);

@@ -762,7 +762,7 @@ export function Prototype({ initialPath = "/" }) {
     if (isHomePath(path) && theme==='corporate') return <><AtlasHome theme={theme} /><Footer /></>;
     if (catalogEnabled && !view.snapshot && (isHomePath(path)||/^\/(tournaments|broadcasts|teams|matches|results)(\/|$)/.test(path))) return <EmptyCatalog />;
     if (path==='/broadcasts' && catalogEnabled) return <VideoLibrary />;
-    if (!currentTournament && (path==='/broadcasts'||path==='/tournaments/next')) return <TournamentDirectory />;
+    if ((!currentTournament && path === '/broadcasts') || (!nextTournament && path === '/tournaments/next')) return <TournamentDirectory />;
     if (isHomePath(path)) return <><AtlasHome theme={theme} /><Footer /></>;
     const section=catalogEnabled&&communityRoute(path);
     if(section)return <Suspense fallback={<main className="season-page" role="status">Загружаем раздел…</main>}><CommunitySection key={path} section={section} /></Suspense>;
@@ -774,7 +774,7 @@ export function Prototype({ initialPath = "/" }) {
     if (path === preparationPath) return <PreparationPage />;
     if (path === "/partners") return <PartnersPage navigate={navigate} />;
     if (path.replace(/\/$/, "") === "/about") return <AboutPage />;
-    if (path === "/tournaments/next") return <TournamentPage tournament={nextTournament || currentTournament} navigate={navigate} theme={theme} />;
+    if (path === "/tournaments/next") return <TournamentPage tournament={nextTournament} navigate={navigate} theme={theme} />;
     const matchdayRoute = path.match(/^\/tournaments\/([a-z0-9-]+)\/matchday\/?$/);
     const matchdayTournament = matchdayRoute && getTournament(matchdayRoute[1]);
     if (matchdayTournament?.matchday) return <MatchdayPage tournament={matchdayTournament} navigate={navigate} />;

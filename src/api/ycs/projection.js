@@ -98,9 +98,12 @@ export function selectionOf(events, selection) {
   const byId = new Map(events.map((t) => [t.id, t]));
   const group = (ids) => ids.flatMap((id) => (byId.has(id) ? [byId.get(id)] : []));
   const pickOne = (ids) => (selection.automatic || ids.length === 1 ? byId.get(ids[0]) : null);
-  const next = pickOne(selection.registration) || pickOne(selection.upcoming);
+  const next = pickOne(selection.registration.length ? selection.registration : selection.upcoming);
   return {
-    current: pickOne(selection.playing) || pickOne(selection.recent) || next || pickOne(selection.completed),
+    automatic: selection.automatic,
+    current: selection.playing.length
+      ? pickOne(selection.playing)
+      : pickOne(selection.recent) || next || pickOne(selection.completed),
     next,
     registration: group(selection.registration),
     playing: group(selection.playing),

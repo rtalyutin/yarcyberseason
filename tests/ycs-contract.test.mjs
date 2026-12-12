@@ -147,3 +147,57 @@ test('Q11–14 • the public build refuses forbidden fields, missing keys, chan
     assert.throws(() => archiveSnapshot(target));
   }
 });
+test('ARCH-05 • confirm the catalog on return, reuse only current fixtures and recheck detail rights', async () => {
+  const clean = mock();
+  const first = await readSnapshot('/matches', undefined, clean.client);
+  assert.equal(clean.calls.length, 2);
+  const same = await readSnapshot('/results', undefined, clean.client, first);
+  assert.equal(clean.calls.length, 3);
+  assert.equal(same.matches[0], first.matches[0]);
+  await readSnapshot(route, undefined, clean.client, same);
+  assert.equal(clean.calls.length, 5);
+  assert.ok(clean.calls.at(-1).url.includes('/pilot/matches/upper-1'));
+  const next = structuredClone(first);
+  next.revision = '1'.repeat(64);
+  next.matches[0].revision = '2'.repeat(64);
+  next.matches[0].broadcast.links = [];
+  const updated = mock(next);
+  const refreshed = await readSnapshot('/matches', undefined, updated.client, same);
+  assert.equal(updated.calls.length, 2);
+  assert.equal(refreshed.matches[0].broadcast.links.length, 0);
+  const old = mock();
+  await readSnapshot('/matches', undefined, old.client, archiveOf(first));
+  assert.equal(old.calls.length, 2);
+  const bad = mock(examples.full, (path, n) =>
+    n === 2 ? reply({ error: 'source_changed' }, 409) : undefined,
+  );
+  assert.deepEqual(await readSnapshot(route, undefined, bad.client, same), same);
+  assert.equal(bad.calls.length, 5);
+});
+test('ARCH-05 • refuse inconsistent or unsafe live data before updating the registry', async () => {
+  for (const edit of [
+    (s) => {
+      s.events[0].stages = null;
+    },
+    (s) => {
+      s.selection.registration.push('absent');
+    },
+    (s) => {
+      s.matches[0].seasonId = 'another';
+    },
+    (s) => {
+      s.matches[0].broadcast.live = true;
+    },
+    (s) => {
+      s.matches[0].broadcast.links.push(s.matches[0].broadcast.links[0]);
+    },
+    (s) => {
+      s.matches[0].status = 'postponed';
+      s.matches[0].resultConfirmed = true;
+    },
+  ]) {
+    const changed = structuredClone(examples.full);
+    edit(changed);
+    await assert.rejects(readSnapshot('/matches', undefined, mock(changed).client), /invalid_response/);
+  }
+});

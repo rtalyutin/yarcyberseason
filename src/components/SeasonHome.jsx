@@ -1,8 +1,7 @@
 import { ArrowUpRight } from '@phosphor-icons/react';
 import { useState, useEffect } from 'react';
-import { eventDescription, registrationLink, timeRemaining } from '../lib/home-season.js';
+import { eventDescription, registrationLink, timeRemaining, homeFixtures } from '../lib/home-season.js';
 import { InternalLink } from './CommunityLinks.jsx';
-import { getTournamentModel } from '../lib/tournament.js';
 import { matchDateLabel } from '../lib/community.js';
 import { getMatchBroadcastLinks } from '../lib/broadcast-links.js';
 import './season-home.css';
@@ -68,6 +67,8 @@ export function SeasonNotice({ t, liveGames = [] }) {
             <div key={m.id} className="season-actions">
               <span>
                 {m.team1 || 'Уточняется'} — {m.team2 || 'Уточняется'}
+                {m.bestOf && ' · ' + m.bestOf}
+                {m.casters?.length > 0 && ' · Комментируют ' + m.casters.map((p) => p.name).join(', ')}
               </span>
               {getMatchBroadcastLinks(m).map((l) => (
                 <a
@@ -123,16 +124,7 @@ export function PlayingNow({ season, now }) {
       ))}
       {season.playing.map((t) => {
         const root = '/tournaments/' + t.slug,
-          model = getTournamentModel(t);
-        const eventMatch = model.matches
-          .filter(
-            (m) =>
-              !m.broadcast?.live &&
-              (m.status === 'live' ||
-                (m.status === 'scheduled' && (!m.scheduledAt || Date.parse(m.scheduledAt) >= Number(now)))),
-          )
-          .slice(0, 2);
-        const last = model.matches.find((m) => m.resultConfirmed);
+          { model, games: eventMatch, last, result } = homeFixtures(t, now);
         const stage = model.sections.find((s) =>
           ['round_robin', 'swiss', 'single_elimination', 'double_elimination'].includes(s.stage?.type),
         );
@@ -143,7 +135,8 @@ export function PlayingNow({ season, now }) {
             {eventMatch.map((m) => (
               <p key={m.id}>
                 <InternalLink href={root + '/matches/' + m.id}>
-                  {m.team1} — {m.team2} · {matchDateLabel(m)} · К матчу
+                  {m.team1 || 'Участник уточняется'} — {m.team2 || 'Участник уточняется'} ·{' '}
+                  {m.status === 'live' ? 'Идёт матч' : matchDateLabel(m)} · К матчу
                 </InternalLink>
               </p>
             ))}
@@ -151,7 +144,8 @@ export function PlayingNow({ season, now }) {
               <p>
                 Последний результат ·{' '}
                 <InternalLink href={root + '/matches/' + last.id}>
-                  {last.team1} {last.score?.join(' : ') || '—'} {last.team2}
+                  {last.team1 || 'Участник уточняется'} {result?.score?.join(' : ') || '—'} {last.team2} ·{' '}
+                  {result?.label}
                 </InternalLink>
               </p>
             )}

@@ -3,7 +3,7 @@ import { preparationPath } from './preparation.js';
 import { casterSchoolCover, casterSchoolPath } from './caster-school.js';
 import { community } from '../data/community.js';
 import { matchPath, matchStates, teamPath } from './community.js';
-import { currentTournament, getTournament, nextTournament } from '../data/tournaments/index.js';
+import { getTournament, nextTournament } from '../data/tournaments/index.js';
 import { normalizePublicPath, PUBLIC_ORIGIN } from './public-routes.js';
 
 const defaultImage = `${PUBLIC_ORIGIN}/assets/ycs-logo.jpg`;
@@ -44,7 +44,7 @@ export function getPageMetadata(pathname) {
   if (matchdayTournament?.matchday?.route === path) return { ...base, title: `Matchday · ${matchdayTournament.title} — ЯрКиберСезон`, description: `Расписание и опубликованные результаты матчей турнира ${matchdayTournament.title}.` };
 
   if (path === '/tournaments/next') {
-    const target = nextTournament || currentTournament;
+    const target = nextTournament;
     if (!target) return { ...base, title:'Турниры ЯрКиберСезона', description:'Выберите событие в каталоге.', canonicalPath:'/tournaments', noindex:true };
     return tournamentMetadata(target, `/tournaments/${encodeURIComponent(target.slug)}`);
   }

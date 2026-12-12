@@ -14,7 +14,7 @@ import {
   currentTournament,
   nextTournament,
 } from '../data/tournaments/index.js';
-import { homeSeason } from '../lib/home-season.js';
+import { homeSeason, publicResult } from '../lib/home-season.js';
 
 // Editorial selection. Dates, participants, fixtures and outcomes stay with the tournament.
 const cases = [
@@ -36,6 +36,7 @@ function TournamentCase({ tournament, title }) {
   const outcome = getTournamentOutcome(tournament);
   const titleMatch = matches.find((m) => m.id === 'lce-final');
   const final = outcome?.final;
+  const result = publicResult(final, tournament.discipline);
   const fixture = final || titleMatch;
   const section = outcome
     ? 'results'
@@ -84,10 +85,10 @@ function TournamentCase({ tournament, title }) {
           <summary>Результат финала</summary>
           <InternalLink href={`${root}/matches/${final.id}`}>
             {final.team1}{' '}
-            <b aria-label={`Счёт серии ${final.score1}:${final.score2}`}>
-              {final.score1}:{final.score2}
+            <b aria-label={result?.score ? result.label + ' ' + result.score.join(':') : result?.label}>
+              {result?.score?.join(':') || '—'}
             </b>{' '}
-            {final.team2} · Страница матча
+            {final.team2} · {result?.label} · Страница матча
           </InternalLink>
         </details>
       )}
@@ -175,7 +176,9 @@ export function CorporateHome({ children }) {
               <TournamentCase key={t.id} title={t.title} tournament={t} />
             ))}
           </ul>
-          <InternalLink className="operator-link" href="/tournaments">Каталог турниров и условия участия <ArrowUpRight aria-hidden="true" /></InternalLink>
+          <InternalLink className="operator-link" href="/tournaments">
+            Каталог турниров и условия участия <ArrowUpRight aria-hidden="true" />
+          </InternalLink>
         </section>
       )}
       <div className="atlas-home operator-partners">{children}</div>

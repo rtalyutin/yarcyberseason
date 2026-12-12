@@ -70,7 +70,7 @@ async function jsonBody(request) {
 }
 
 export function createOrganizerHandler({ env = process.env, now = Date.now, captainService,
-  lceService = createLceResultsService({ env }), getData = createOrganizerDataSource({ lceService }), mediaService = createMatchMediaService({ env }) } = {}) {
+  lceService = createLceResultsService({ env }), ycsApi, getData = ycsApi?.table ?? createOrganizerDataSource({ lceService }), mediaService = createMatchMediaService({ env }) } = {}) {
   const sessions = new Map();
   const attempts = new Map();
   const allowedOrigin = env.YCS_ORGS_ALLOWED_ORIGIN || officialOrigin;
@@ -89,7 +89,8 @@ export function createOrganizerHandler({ env = process.env, now = Date.now, capt
       response.setHeader('access-control-allow-origin', origin);
       response.setHeader('vary', 'Origin');
     }
-    if (!['/api/orgs/lce-results', '/api/orgs/login', '/api/orgs/matches', '/api/orgs/logout', '/api/orgs/captains', '/api/orgs/media'].includes(url.pathname)) return send(404, { error: 'not_found' });
+    const ycsPath = url.pathname.startsWith('/api/orgs/ycs/v1/') && ycsApi?.accepts(url.pathname);
+    if (!ycsPath && !['/api/orgs/lce-results', '/api/orgs/login', '/api/orgs/matches', '/api/orgs/logout', '/api/orgs/captains', '/api/orgs/media'].includes(url.pathname)) return send(404, { error: 'not_found' });
     if (request.method === 'OPTIONS') return send(204, null, {
       'access-control-allow-methods': 'GET, POST, OPTIONS',
       'access-control-allow-headers': 'Content-Type, Authorization',
@@ -126,6 +127,8 @@ export function createOrganizerHandler({ env = process.env, now = Date.now, capt
     const token = request.headers.authorization?.match(/^Bearer ([a-f0-9]{64})$/)?.[1];
     const sessionKey = token && hash(token).toString('hex');
     if (!sessionKey || !sessions.has(sessionKey)) return send(401, { error: 'unauthorized' });
+    if (ycsPath) return ycsApi.respond(request, response, url,
+      () => (sessions.get(sessionKey) ?? 0) > now());
     if (url.pathname === '/api/orgs/logout') {
       if (request.method !== 'POST') return send(405, { error: 'method_not_allowed' }, { allow: 'POST, OPTIONS' });
       sessions.delete(sessionKey);

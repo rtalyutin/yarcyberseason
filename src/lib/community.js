@@ -26,7 +26,8 @@ const pair = (a, b) => Number.isInteger(a) && Number.isInteger(b) && a >= 0 && b
 export function normalizeResult(match, discipline = '') {
   const raw = pair(match.score1, match.score2);
   const confirmed = match.resultConfirmed === true && finishedStatuses.has(match.status);
-  const technical = ['walkover', 'bye'].includes(match.status);
+  const technical = ['walkover', 'bye'].includes(match.status) ||
+    ['series_forfeit', 'double_no_show'].includes(match.outcome) || match.scoreKind === 'technical';
   const kind = match.scoreKind || 'unknown';
   const series = kind === 'series' ? raw : kind === 'rounds' && match.bestOf === 'BO1' && raw && raw[0] !== raw[1] ? [Number(raw[0] > raw[1]), Number(raw[1] > raw[0])] : null;
   let maps = (match.maps || []).map((map, i) => ({
@@ -45,7 +46,10 @@ export function normalizeResult(match, discipline = '') {
   return {
     confirmed, technical, known, sourceScore: raw, series: confirmed && !technical ? series : null,
     score: confirmed && match.displayRoundScore === true && kind === 'rounds' ? raw : score, maps: confirmed ? maps : [],
-    winnerSide: score && score[0] !== score[1] ? (score[0] > score[1] ? 1 : 2) : confirmed && match.outcome === 'series_forfeit' ? (match.winnerTeamId === match.team1Id ? 1 : 2) : null,
+    winnerSide: !confirmed || match.outcome === 'double_no_show' ? null
+      : match.winnerTeamId && match.winnerTeamId === match.team1Id ? 1
+      : match.winnerTeamId && match.winnerTeamId === match.team2Id ? 2
+      : score && score[0] !== score[1] ? (score[0] > score[1] ? 1 : 2) : null,
     draw: Boolean(score && !technical && score[0] === score[1]),
     label: match.outcome === 'double_no_show' ? 'Обоюдная неявка' : match.outcome === 'series_forfeit' ? `Техническая победа: ${match.winner || 'по решению судьи'}` : technical ? matchStates[match.status] : match.displayRoundScore === true && kind === 'rounds' ? 'Раунды' : 'Счёт серии',
     canDownload: Boolean(confirmed && score),
@@ -80,7 +84,7 @@ export function buildCommunityModel(tournaments, registry, rosters = { records: 
     if (!match.id || matches.has(key)) throw new Error(`Duplicate or missing match ID: ${key}`);
     const record = { ...match, key, team1Id: match.team1Id ?? resolveTeam(match.tournamentId, match.team1)?.id ?? null, team2Id: match.team2Id ?? resolveTeam(match.tournamentId, match.team2)?.id ?? null, result: normalizeResult(match, match.discipline) };
     matches.set(key, record);
-    for (const id of new Set([record.team1Id, record.team2Id].filter(Boolean))) teams.get(id).matches.push(record);
+    for (const id of new Set([record.team1Id, record.team2Id].filter(Boolean))) teams.get(id)?.matches.push(record);
   }
   const participationBindings = [...registry.bindings, ...tournaments.flatMap((t) => (t.participants || []).map((p) => ({ tournamentId: t.id, sourceName: p.displayName, teamId: p.teamId })))];
   for (const binding of participationBindings) {

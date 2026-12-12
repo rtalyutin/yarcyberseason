@@ -1,0 +1,42 @@
+✔ screenshot schedule: 13 fixtures, ten unique pairs, four games/team, exact times/channels (1.696469ms)
+✔ round scores, overtime, sequential BO3/BO5, technical maps and no-show validation (0.937229ms)
+✔ 13:9 earns a point/+4; no-show excludes rounds; group seeding waits for all ten (1.861097ms)
+✔ completed group fills semifinals; 2:0 advances; 3:0 crowns champion; upstream correction blocked (1.756739ms)
+✔ equal mini-table produces round-robin tiebreaks, then judge draw, separate from group totals (1.923642ms)
+✔ service retries once, rejects stale revision and preserves state across service restart (4.018263ms)
+✔ dedicated S3 document uses CAS, private ACL and cold restart readback (9.118744ms)
+✔ HTTP result writes require organizer session; public read is anonymous and same revision (58.018379ms)
+✔ head-to-head ranks two equal teams; mini-table round difference ranks three equal teams (1.329052ms)
+✔ renaming by stable team ID updates all displays without changing results (0.782845ms)
+✔ tiebreak scheduling and judge draw reject invalid scope, conflicting slots and premature draw (3.410092ms)
+✔ media store: creation/readback/restart use only dedicated key and preserve private captain/results/MVP bytes (9.951274ms)
+✔ media store: stale ETag cannot silently overwrite another accepted edit (7.846653ms)
+✔ media store: quoted ETag compatibility changes representation only, including an intervening writer (9.301807ms)
+✔ media store: lost PUT response is confirmed by retained fingerprint, unknown outcome never reports success (1.601594ms)
+✔ media store: denied/corrupt/incompatible/missing-ETag objects fail closed without an empty reset (6.307253ms)
+✔ public clip projection: exact map identity, safe URL and external timestamp never change source media/sports (10.134261ms)
+✔ media service: create/edit/delete persist exactly one map, public DTO omits receipts and private operational state (10.92242ms)
+✔ media service: exact retry is idempotent, changed payload conflicts, global stale/absent ABA never resets media (2.973221ms)
+✔ media service: simultaneous edits accept one CAS winner; fresh retry keeps both unrelated maps (2.230877ms)
+✔ media service: invalid URLs, time ranges, extra fields and unsupported actions never commit (1.558128ms)
+✔ media service: fixture/map/clip scopes are mandatory, unknown and future maps cannot receive a highlight (3.206824ms)
+✔ media service: changed map identity/order hides obsolete link without moving it to another map or editing sports (1.679172ms)
+✔ media catalog: links never invent a map and technical/no-play keeps zero selectable maps (2.176665ms)
+✔ media HTTP: organizer auth precedes data reads; Origin, methods, logout and expiry apply to new route (67.111949ms)
+✔ media HTTP: public reads expose only selected fixture and reject mutation, duplicate query, bad Origin and unknown scope (25.520783ms)
+✔ media HTTP: malformed organizer writes and storage failures have explicit errors, never public provider details (14.056709ms)
+✔ public media client: a cold client loads the persisted public GET without organizer session or memory inheritance (6.711349ms)
+✔ public media client: older/conflicting revisions retain confirmed clips; a real newer deletion clears them (13.658311ms)
+✔ public media validator/client: wrong fixture and private/unknown payload fields fail and preserve last accepted state (1.708396ms)
+✔ public media recording: zero start is valid, invalid end rejects; deep links keep exact editorial timing metadata (1.710549ms)
+✔ public media client: mutable catalog empty→701→702→removed→restored refreshes at one media revision; same-hash tampering rejects (29.470552ms)
+✔ VID • inventory gets public clips and keys in one read, no inactive URLs or write receipts (0.750836ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 662.151409
+

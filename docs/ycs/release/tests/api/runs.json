@@ -1,0 +1,136 @@
+{
+  "component": "API",
+  "head": "1a52c528103373ed6bb6dbc5612a2232bf5882b7",
+  "branch": "work",
+  "lock": "faf09fbb0107d2d2e81294680717383865d4a60bcce0823d003e163976f79d2b",
+  "node": "v24.22.1",
+  "npm": "11.9.0",
+  "os": "Debian GNU/Linux 13 (trixie)",
+  "runs": [
+    {
+      "command": "npm run check",
+      "start": "2026-12-12T06:43:45.620Z",
+      "finish": "2026-12-12T06:43:47.443Z",
+      "exit": 0,
+      "sha256": "d15ec5b5d32a794676a245487914cc9d814cf3ac4611123baf6cac75d7471503"
+    },
+    {
+      "command": "npm run build",
+      "start": "2026-12-12T06:43:47.444Z",
+      "finish": "2026-12-12T06:43:53.876Z",
+      "exit": 0,
+      "sha256": "611d16512927797ba6704871ff505ff00ba7c7becb5bf0e2cfeb389bd3b187bb",
+      "summary": [
+        "YCS_DOTA_ASSETS_VALID",
+        "YCS_CAPTAIN_ASSETS_VALID",
+        "YCS_MATCH_MEDIA_ASSETS_VALID",
+        "YCS_LCE_ASSETS_VALID",
+        "YCS_PLAYER_INTAKE_ASSETS_VALID"
+      ]
+    },
+    {
+      "command": "npm test",
+      "start": "2026-12-12T06:43:53.876Z",
+      "finish": "2026-12-12T06:45:41.780Z",
+      "exit": 0,
+      "tests": 421,
+      "suites": 0,
+      "pass": 421,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 107770.393166,
+      "sha256": "229a7ebb7bf1626206f88bc01f944b1b5387e3dbaed2ad9e7d83d2d128dd9de1"
+    },
+    {
+      "command": "node --test test/ycs-captain.test.ts test/ycs-lce-runtime.test.ts",
+      "start": "2026-12-12T06:45:41.781Z",
+      "finish": "2026-12-12T06:45:42.185Z",
+      "exit": 0,
+      "tests": 11,
+      "suites": 0,
+      "pass": 11,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 358.734158,
+      "sha256": "7e040d0d73fd5ce0b1aa12cb530454d37a597e257f02478887129acad4b779d1"
+    },
+    {
+      "command": "npm run ycs:contract",
+      "start": "2026-12-12T06:45:42.185Z",
+      "finish": "2026-12-12T06:45:42.734Z",
+      "exit": 0,
+      "sha256": "53cde182132093e4c176c9fa7ed330d5d88cf37f245892108e2afe0226fb275c"
+    },
+    {
+      "command": "node scripts/ycs-proof.mjs",
+      "start": "2026-12-12T06:45:42.735Z",
+      "finish": "2026-12-12T06:45:42.789Z",
+      "exit": 0,
+      "sha256": "2abeec92b13cac63e32c54adf407901d6f16db3887bff8a6068b4575c096739c"
+    },
+    {
+      "command": "node scripts/ycs-baseline.mjs ../yarcyberseason",
+      "start": "2026-12-12T06:45:42.789Z",
+      "finish": "2026-12-12T06:45:43.928Z",
+      "exit": 0,
+      "sha256": "975e208bc62e8bac80f32be61f86b1080f3243a4dcbff3187fed4d77251c7fcd"
+    },
+    {
+      "command": "npm run test:ycs:restore",
+      "start": "2026-12-12T06:45:43.934Z",
+      "finish": "2026-12-12T06:45:47.940Z",
+      "exit": 0,
+      "sha256": "1ddc64d00382817aea981445c0734cd517f91215e35ae9770b45741e352c21b0",
+      "summary": [
+        "Isolated PostgreSQL queue, confirmation race and receipt recovery passed.",
+        "YCS restore passed: 24 tables equal. Registration, decision, revocation and receipts survived. Intake stayed closed. No replays.",
+        "YCS PostgreSQL: migrations twice, isolated roles, forbidden generic access, conflicting switches and consistent read passed."
+      ]
+    },
+    {
+      "command": "npm run check:workspace",
+      "start": "2026-12-12T06:45:47.940Z",
+      "finish": "2026-12-12T06:45:52.723Z",
+      "exit": 0,
+      "sha256": "b094a4dfe8e57064cce06021d32420ec2bd13fdb67a90c1c849c5fe2f4e87d49"
+    },
+    {
+      "command": "npm run test:workspace",
+      "start": "2026-12-12T06:45:52.726Z",
+      "finish": "2026-12-12T06:47:07.349Z",
+      "exit": 0,
+      "tests": 128,
+      "suites": 0,
+      "pass": 128,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 74338.968846,
+      "sha256": "f1ac01c59d2d132452c7b9e026266b0031d85d93dcdb95ae1dbb5e8a3a241d88"
+    },
+    {
+      "command": "npm test --workspace=shared-workspace-ui",
+      "start": "2026-12-12T06:47:07.350Z",
+      "finish": "2026-12-12T06:47:08.474Z",
+      "exit": 0,
+      "tests": 30,
+      "suites": 0,
+      "pass": 30,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "duration_ms": 967.708365,
+      "sha256": "e18f3b4b0a3bf22efdbb36113e004faa2c406b936c603c2d3f61ed628eff24fd"
+    }
+  ],
+  "postgreSQL": {
+    "local": true,
+    "fresh": true
+  }
+}

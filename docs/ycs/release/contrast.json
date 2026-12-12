@@ -1,0 +1,2364 @@
+{
+  "browser": "156.0.8078.79",
+  "states": [
+    {
+      "width": 360,
+      "theme": "cs2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "default",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 71679,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          39
+        ],
+        "total": 1168,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 360,
+      "theme": "dota2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "switch",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 71669,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 360,
+      "theme": "dota2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "reload",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 71669,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 360,
+      "theme": "dota2",
+      "section": "matches",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 25769,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 360,
+      "theme": "dota2",
+      "section": "participants",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 27123,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 360,
+      "theme": "dota2",
+      "section": "table",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 37,
+      "pixels": 48028,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 360,
+      "theme": "dota2",
+      "section": "playoffs",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 38,
+      "pixels": 48986,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 360,
+      "theme": "corporate",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "switch",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 71669,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 360,
+      "theme": "corporate",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "reload",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 71669,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 360,
+      "theme": "corporate",
+      "section": "matches",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 25769,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 360,
+      "theme": "corporate",
+      "section": "participants",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 27123,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 360,
+      "theme": "corporate",
+      "section": "table",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 37,
+      "pixels": 48028,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 360,
+      "theme": "corporate",
+      "section": "playoffs",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 38,
+      "pixels": 48986,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          40
+        ],
+        "total": 1166,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 360,
+      "theme": "cs2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "switch",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 71679,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          39
+        ],
+        "total": 1168,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 360,
+      "theme": "cs2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "reload",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 71679,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          39
+        ],
+        "total": 1168,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 360,
+      "theme": "cs2",
+      "section": "matches",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 25779,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          39
+        ],
+        "total": 1168,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 360,
+      "theme": "cs2",
+      "section": "participants",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 27133,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          39
+        ],
+        "total": 1168,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 360,
+      "theme": "cs2",
+      "section": "table",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 37,
+      "pixels": 48038,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          39
+        ],
+        "total": 1168,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 360,
+      "theme": "cs2",
+      "section": "playoffs",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 38,
+      "pixels": 48996,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1309,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 4.78,
+        "dark": 0.0044,
+        "light": 0.0263,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          47,
+          45,
+          39
+        ],
+        "total": 1168,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.33,
+        "h1": 4.78,
+        "registration": 5.88,
+        "PDF": 14.35,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "cs2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "default",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 94543,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1385,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3469,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.18,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dota2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "switch",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 94903,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dota2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "reload",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 94903,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dota2",
+      "section": "matches",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 48358,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dota2",
+      "section": "participants",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 51984,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dota2",
+      "section": "table",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 37,
+      "pixels": 71025,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "dota2",
+      "section": "playoffs",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 38,
+      "pixels": 72245,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "corporate",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "switch",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 94903,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "corporate",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "reload",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 94903,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "corporate",
+      "section": "matches",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 48358,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "corporate",
+      "section": "participants",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 51984,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "corporate",
+      "section": "table",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 37,
+      "pixels": 71025,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "corporate",
+      "section": "playoffs",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 38,
+      "pixels": 72245,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1398,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3456,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.82,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "cs2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "switch",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 94543,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1385,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3469,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.18,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "cs2",
+      "section": "info",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "reload",
+      "document": "pending",
+      "runs": 56,
+      "pixels": 94543,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1385,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3469,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 10.19,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.18,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "contact": 10.72,
+        "prize": 7.48
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "cs2",
+      "section": "matches",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 47979,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1385,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3469,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.18,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "cs2",
+      "section": "participants",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 26,
+      "pixels": 51569,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1385,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3469,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 10.72,
+        "copy": 11.04,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.18,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "cs2",
+      "section": "table",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 37,
+      "pixels": 70536,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1385,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3469,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.18,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    },
+    {
+      "width": 1440,
+      "theme": "cs2",
+      "section": "playoffs",
+      "overflow": 0,
+      "tabs": 5,
+      "activeTabInView": true,
+      "state": "keyboard",
+      "document": "pending",
+      "runs": 38,
+      "pixels": 71733,
+      "small": {
+        "part": "registration",
+        "large": false,
+        "contrast": 5.88,
+        "dark": 0.27,
+        "light": 0.27,
+        "tone": [
+          21,
+          12,
+          8
+        ],
+        "background": [
+          255,
+          80,
+          0
+        ],
+        "total": 1385,
+        "text": "Зарегистрировать команду"
+      },
+      "large": {
+        "part": "h1",
+        "large": true,
+        "contrast": 6.7,
+        "dark": 0.0044,
+        "light": 0.0044,
+        "tone": [
+          255,
+          105,
+          31
+        ],
+        "background": [
+          14,
+          14,
+          14
+        ],
+        "total": 3469,
+        "text": "3×3"
+      },
+      "byPart": {
+        "link": 12.42,
+        "copy": 12.27,
+        "logo": 12.7,
+        "h1": 6.7,
+        "registration": 5.88,
+        "PDF": 13.18,
+        "facts": 8.59,
+        "tab": 10.96,
+        "heading": 18.23,
+        "hint": 8.6
+      }
+    }
+  ],
+  "errors": []
+}

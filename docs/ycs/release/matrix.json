@@ -1,0 +1,52 @@
+[
+  {
+    "pair": "old-old",
+    "dotaRows": 47,
+    "links": 0,
+    "logout": true,
+    "repeatLogin": true,
+    "miniAppShell": true,
+    "privateOriginRejected": true
+  },
+  {
+    "pair": "old-new",
+    "dotaRows": 47,
+    "links": 9,
+    "logout": true,
+    "repeatLogin": true,
+    "miniAppShell": true,
+    "privateOriginRejected": true
+  },
+  {
+    "pair": "new-old",
+    "dotaRows": 47,
+    "links": 0,
+    "logout": true,
+    "repeatLogin": true,
+    "miniAppShell": true,
+    "privateOriginRejected": true
+  },
+  {
+    "pair": "new-new",
+    "dotaRows": 47,
+    "links": 9,
+    "rendered": {
+      "cards": 180,
+      "calendar": 180,
+      "matchday": 180
+    },
+    "public": {
+      "keys": 47,
+      "linked": 8,
+      "channels": 9
+    },
+    "result": "pilot/upper-1 · 2:1",
+    "rollback": "revocation persisted",
+    "eventAndMatchAliases": true,
+    "registrationStayedClosed": true,
+    "logout": true,
+    "repeatLogin": true,
+    "miniAppShell": true,
+    "privateOriginRejected": true
+  }
+]

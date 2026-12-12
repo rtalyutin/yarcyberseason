@@ -1,0 +1,20 @@
+✔ captain activation fails closed without all mandatory settings and never imports optional modules (1.754494ms)
+✔ one real captain service serves both APIs and cleanup before/after gateway activation with independent auth (80.968861ms)
+✔ shutdown drains active API and cleanup once and prevents new captain work (8.074878ms)
+✔ captain and collector manifests preserve independent source pins and fingerprints (21.114639ms)
+✔ readiness diagnostics stay passive and report only the last observed catalog (2.414604ms)
+✔ readiness diagnostics allowlist safe fields and fail closed for missing or invalid metadata (0.73985ms)
+✔ public cleanup diagnostics expose allowlisted codes, redact unknown failures and clear on success (4.972975ms)
+✔ safe storage diagnostics distinguish CAS failure from application conflict while preserving store calls (7.753442ms)
+✔ storage conflict details expose only enum fields and return detached copies (4.234157ms)
+✔ production captain router mounts LCE public read and authenticated saves with one shared service and exact CORS (78.252076ms)
+✔ missing optional LCE dependencies fail closed without swallowing other tournament paths (9.696703ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 358.734158
+

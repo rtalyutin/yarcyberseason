@@ -1,0 +1,13 @@
+✔ the tank tournament has a public registration route, its own regulation and all five sections (2.407271ms)
+✔ each home keeps its cover and embeds registration in the native announcement slot (2351.22854ms)
+✔ draft group thresholds describe only the published quotas and do not generate fixtures (1.109229ms)
+✔ registration opens on conditions, explicit empty matches and legacy anchors remain addressable (2.40485ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2561.514156
+

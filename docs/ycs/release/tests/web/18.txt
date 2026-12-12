@@ -1,0 +1,52 @@
+
+> ycs-site@0.0.0 test:ycs
+> node --test tests/ycs-*.test.mjs
+
+✔ CAL • preserve the tour and group on flat stages, including match cards and matchday (25.216487ms)
+✔ Q02 • Moscow boundary, duplicate local ID, chronology, no synthetic midnight, all five filters (21.030704ms)
+✔ Q02 • global calendar and scoped matchday links, closed stale event, timed registration (1.932604ms)
+✔ SEA • active fixtures retain confirmed units, omit scores on byes and order exact games before undated slots (1.412758ms)
+✔ SEA • without a priority rule, multiple registration or live options never select an unrelated tournament (0.870828ms)
+✔ Q02 • a shared date must represent a real calendar day (0.563032ms)
+✔ ID • reviewed aggregate coverage never includes underlying sports source ids or names (24.112ms)
+✔ PRO • explicit public paths, mobile deep links and generic changeable metadata (1.197222ms)
+✔ RANK • all pages from one revision, retry the whole read after concurrent review (0.639838ms)
+✔ ACH • long Cyrillic compounds, emoji sequence and public text do not bleed outside the card (30.801018ms)
+✔ Dota historical inputs remain pinned independently of the current published draw (5.636719ms)
+YCS 1.6.0 25d014e5afef25c55bce4fba62d367127c4e1a1ef5f35cd0899b92bb2d2ea5ba examples 5d210ea74235fc78ebbef9c103e32ea839f199bbda5c18abf8e4ad38796a0991
+✔ ARCH-04–05 • reproducible OpenAPI declarations, examples and private boundary (1256.599858ms)
+✔ Q11 • WEB accepts an HTTPS API origin or the isolated loopback stand and never echoes rejected settings (1.194468ms)
+✔ Q13 • new event needs no new local template, support zero fixtures and a second channel (5.975401ms)
+✔ ARCH-05 • one consistent retry, abort stale replies and never retry writes (3.835744ms)
+✔ Q11–14 • the public build refuses forbidden fields, missing keys, changed URL rights and current actions (522.518774ms)
+✔ ARCH-05 • confirm the catalog on return, reuse only current fixtures and recheck detail rights (3.662011ms)
+✔ ARCH-05 • refuse inconsistent or unsafe live data before updating the registry (5.334962ms)
+✔ EDIT • two sources, distinct event keys, exact profile links and neutral previews (6.596342ms)
+✔ AI • budget and status use GET, protected operation uses POST only on explicit request (39.779985ms)
+✔ HOF • curated lead, timeline independent of display order, scoped sections and unavailable direct URL (8.713205ms)
+✔ BIZ • 84 fixed rows transcribed from §7 independently of the shipped calculator, 252 modes (3.76068ms)
+✔ BIZ • the query contains public selectors only, no client message, recipient, contact or price (1.823919ms)
+✔ PRICE • exact formatting, no zero, expired or inverted estimate in the preview (15.436909ms)
+✔ SSG • dependency styles precede theme overrides and private routes are split from home (1.724079ms)
+✔ UX • both the original and the reduced first-use fonts are checked against the source inventory (16.112651ms)
+✔ Q11 • identical anonymous readers share one pending request and retain no data after settlement (4.038402ms)
+✔ Q11 • a detached read cannot resolve its replacement or coalesce writes, tokens or private requests (1.675445ms)
+✔ LFG • explicit agreement, no unrelated fields and no claim for a whole roster (5.918716ms)
+✔ LFG • POST-only guest without bearer, identifier lookups belong to the private client (70.929424ms)
+✔ UX / keyboard search is limited to the public season, with separate scopes even for duplicate IDs (4.352456ms)
+✔ UX / comparison receipts remain tied to the same inputs and actual screenshot bytes (84.619635ms)
+✔ VID • zero and empty ends, interval ceiling, compatible links and unambiguous people (16.277336ms)
+✔ VID • two links are one game, old or undated channels never imply an upcoming broadcast (0.621401ms)
+✔ legacy qualification includes all reviewed table bindings without inferring identity in future imports (6.573427ms)
+✔ a participant in another season cannot reappear through a removed event or stale static binding (1.60617ms)
+✔ catalog names and logos supersede old static fields, ambiguous text is never a team key (1.616897ms)
+✔ the six public tools expose the current revision, discipline and slug, and refuse a detached read (1.654584ms)
+ℹ tests 38
+ℹ suites 0
+ℹ pass 38
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2562.555511
+

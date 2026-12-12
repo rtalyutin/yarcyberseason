@@ -1,0 +1,42 @@
+[
+  {
+    "web": "previous",
+    "api": "previous",
+    "dotaRows": 47,
+    "links": 0,
+    "estimate": false,
+    "errors": 0
+  },
+  {
+    "web": "previous",
+    "api": "approved",
+    "dotaRows": 47,
+    "links": 9,
+    "estimate": false,
+    "errors": 0
+  },
+  {
+    "web": "price",
+    "api": "previous",
+    "dotaRows": 47,
+    "links": 0,
+    "estimate": false,
+    "errors": 0
+  },
+  {
+    "web": "price",
+    "api": "unapproved",
+    "dotaRows": 47,
+    "links": 9,
+    "estimate": false,
+    "errors": 0
+  },
+  {
+    "web": "price",
+    "api": "approved",
+    "dotaRows": 47,
+    "links": 9,
+    "estimate": true,
+    "errors": 0
+  }
+]

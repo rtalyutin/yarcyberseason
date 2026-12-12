@@ -1,0 +1,6 @@
+
+> ycs-site@0.0.0 ycs:contract
+> node scripts/ycs-contract.mjs
+
+YCS 1.6.0 25d014e5afef25c55bce4fba62d367127c4e1a1ef5f35cd0899b92bb2d2ea5ba examples 5d210ea74235fc78ebbef9c103e32ea839f199bbda5c18abf8e4ad38796a0991
+

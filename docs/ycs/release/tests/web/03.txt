@@ -1,0 +1,20 @@
+
+> ycs-site@0.0.0 test:data
+> node --test tests/data-integrity.test.mjs
+
+✔ technical map decisions require an organizer confirmation and cannot cover a played map (20.09272ms)
+✔ prior sporting values survive identity metadata and the approved KEGA logo update (23.151795ms)
+✔ stable links survive reordering; all submitted autumn rosters are published (12.954763ms)
+✔ broken identities, maps, unpublished records and results cannot pass validation (20.022342ms)
+✔ repeat import is idempotent and conflicting versions do not replace records (7.122923ms)
+✔ verifier regressions: hidden edges, source dates and collection metadata are checked (18.338816ms)
+✔ CLI validates before writing, imports once, and rejects private data and conflicts atomically (251.460025ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 420.975825
+

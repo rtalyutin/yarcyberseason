@@ -1,0 +1,42 @@
+
+> ycs-site@0.0.0 test:community
+> node --test tests/community*.test.mjs
+
+✔ replacement keeps sixteen current participants and the first Swiss round (15.756972ms)
+✔ first round pairs every registered team once, with Borisogleb–ARB on October 9 (20.812191ms)
+✔ Dota entries reuse CS identities without inheriting CS results (0.817998ms)
+✔ fourth round pairs every remaining team once within its record on October13, without rematches or invented times (0.742985ms)
+✔ discipline filter separates both played and upcoming games against a shared opponent (0.355818ms)
+✔ invalid participation and disciplines block the build; aliases do not duplicate entries (27.57903ms)
+✔ all published team and match templates render with real JSON (4164.930582ms)
+✔ public archive has provenance and keeps each roster within its source tournament (4.241788ms)
+✔ merged team aliases retain historical rosters without inheriting them in later events (0.395018ms)
+✔ new autumn submissions keep Mi Ne Pushim substitutes and Strela reserve scoped to the autumn tournament (0.23792ms)
+✔ organizer-confirmed WAYPROD. lineup reuses only the archived players and existing logo (0.346814ms)
+✔ autumn applications keep the replacement, roles, logo links and missing Tech Titans nickname honest (0.655451ms)
+✔ one public CS2 lineup cannot populate a shared team’s Dota history (5.416035ms)
+✔ invalid identities, duplicate snapshots and unapproved fields block the archive (9.482468ms)
+✔ migrated data preserves every original field and stable ID (20.202488ms)
+✔ BO1 rounds, series scores and final with missing maps remain distinct (0.551073ms)
+✔ no fictional opponents; confirmed identities span tournaments (3.139791ms)
+✔ confirmed merges preserve all old links and count matches and tournaments once (19.693198ms)
+✔ draws and technical decisions do not become sporting wins (0.487637ms)
+✔ unconfirmed and unknown scores cannot create cards or final statistics (0.15254ms)
+✔ conflicting canonical records and final placements block publication (11.52686ms)
+✔ review regressions: map disagreement, unreachable IDs and personal fields are rejected (41.446262ms)
+✔ merged calendar retains legacy events and follows future canonical events without duplicates (2.688528ms)
+✔ calendar uses real instants; yearless and timezone-free dates do not create events (1.003419ms)
+✔ calendar move, cancellation, unset time and reassignment retain event identity (0.715422ms)
+✔ old team receives a cancellation and new team gets the same UID (1.179175ms)
+✔ UTF-8 folding and escaping protect calendar records from text injection (0.815965ms)
+✔ calendar GET/HEAD returns a calendar and missing feeds never return HTML (29.914113ms)
+✔ team registration remains closed and participant registry excludes private contacts (0.303069ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4481.062055
+

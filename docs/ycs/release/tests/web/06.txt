@@ -1,0 +1,36 @@
+
+> ycs-site@0.0.0 test:tournament
+> node --test tests/tournament.test.mjs tests/lce-*.test.mjs
+
+✔ screenshot schedule: 13 fixtures, ten unique pairs, four games/team, exact times/channels (2.150592ms)
+✔ round scores, overtime, sequential BO3/BO5, technical maps and no-show validation (3.33866ms)
+✔ 13:9 earns a point/+4; no-show excludes rounds; group seeding waits for all ten (2.551328ms)
+✔ completed group fills semifinals; 2:0 advances; 3:0 crowns champion; upstream correction blocked (2.369554ms)
+✔ equal mini-table produces round-robin tiebreaks, then judge draw, separate from group totals (2.207819ms)
+✔ service retries once, rejects stale revision and preserves state across service restart (4.923877ms)
+✔ dedicated S3 document uses CAS, private ACL and cold restart readback (10.204984ms)
+✔ HTTP result writes require organizer session; public read is anonymous and same revision (62.569923ms)
+✔ head-to-head ranks two equal teams; mini-table round difference ranks three equal teams (1.377473ms)
+✔ renaming by stable team ID updates all displays without changing results (0.710725ms)
+✔ tiebreak scheduling and judge draw reject invalid scope, conflicting slots and premature draw (3.815441ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ organizer loads thirteen rows, locks playoff slots, preserves invalid input and retries the same request after network failure (300.275735ms)
+✔ public client keeps a confirmed revision on outage, stale response and conflicting same-revision payload (245.336644ms)
+✔ runtime results keep current team names and logos without changing scores (216.161093ms)
+✔ February archive shows all 33 published matches and the correct five latest playoff results (3.030844ms)
+✔ Search covers both opponents, respects the phase and handles missing results (2.266277ms)
+✔ Completed CS2 preserves final standings, results and technical 1:0 (1.205483ms)
+✔ Completed Dota exposes all five Swiss rounds and the confirmed playoff results (3.996304ms)
+✔ Arena keeps an unpublished schedule reachable without changing legacy empty tournaments (0.412283ms)
+✔ Legacy archives keep partial stages, stable unique match keys and yearless dates (13.883979ms)
+✔ Spring Dota archive keeps two confirmed divisions without inventing an open podium (12.435477ms)
+✔ Deep links and browser history resolve sections and filters without inventing a section (4.03308ms)
+ℹ tests 22
+ℹ suites 0
+ℹ pass 22
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1775.47056
+

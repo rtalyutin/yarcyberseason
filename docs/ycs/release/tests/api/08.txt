@@ -1,0 +1,8 @@
+
+> telegram-story-publisher@0.18.0 test:ycs:restore
+> node scripts/test-ycs-postgres.ts --restore
+
+Isolated PostgreSQL queue, confirmation race and receipt recovery passed.
+YCS restore passed: 24 tables equal. Registration, decision, revocation and receipts survived. Intake stayed closed. No replays.
+YCS PostgreSQL: migrations twice, isolated roles, forbidden generic access, conflicting switches and consistent read passed.
+

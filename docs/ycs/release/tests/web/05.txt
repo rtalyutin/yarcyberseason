@@ -1,0 +1,43 @@
+
+> ycs-site@0.0.0 test:content
+> node --test tests/*content-refresh.test.mjs tests/home-board.test.mjs tests/matchday.test.mjs
+
+✔ the assigned scheduled stream is retained when re-reading an elapsed calendar date (4.607668ms)
+✔ only an explicit live state produces live; planned canonical links remain available (0.739459ms)
+✔ an unconfirmed completion retains the stream without publishing a score; confirmation closes it (0.662152ms)
+✔ a next stream must have canonical links and advances only after confirmed closure (1.32255ms)
+✔ confirmed technical decisions close a stream; the completed event retains its final (0.921464ms)
+✔ current Dota Matchday retains all actual results, partial R2 dates and no empty playoff slots (22.398617ms)
+✔ Dota completion requires explicit organizer confirmation and conceals unconfirmed score data (1.283822ms)
+✔ published live assigned stream selects its Matchday despite an earlier scheduled fixture (0.474277ms)
+✔ closed assigned stream does not pin the opening day ahead of actual pending matches (0.424602ms)
+✔ unknown dates stay honest and source data is not changed by projection (0.473907ms)
+✔ previous day follows selected date, including completed days and month boundaries (19.08155ms)
+✔ previous results come from full history even when live date tabs hide older dates (0.81992ms)
+✔ source-order display keeps scores and map scores tied to the correct teams (0.286914ms)
+✔ completed matchday opens the grand final and retains every playoff date (1.659069ms)
+✔ winner-first display reverses map scores without modifying the source (0.34352ms)
+✔ technical wins and unavailable map scores are not fabricated (0.145911ms)
+✔ completed tournament retains its final result (1.697748ms)
+✔ direct stage matches work and absent dates remain absent (0.473215ms)
+✔ confirmed partner registry separates tournament support from match assignments (1.666831ms)
+✔ opening partners belong only to the assigned match and tournament (2.581464ms)
+✔ final agreement becomes a match assignment only for the published actual final (0.645586ms)
+✔ public partner projection uses existing logo assets and no private prize logistics (0.445063ms)
+✔ only populated safe canonical match links create platform actions (1.615033ms)
+✔ publication and assignments control discovery; elapsed schedule never changes selection (1.227046ms)
+✔ live priority, pending score hiding, confirmed completion and cancellation advance truthfully (0.513026ms)
+✔ opening headline is tied to the Moscow calendar date without inferred live state (8.262166ms)
+✔ shared home projects current Dota, completed CS2, scoped partners and no invented facts (2.204595ms)
+✔ a completed home never resurrects a historical stream after a clock change (0.695592ms)
+✔ accepted tournament binding overlays are reflected on the next shared home projection (2.888669ms)
+✔ Mini App match adapter reads canonical platforms, keeps replay and rejects legacy channel fallback (4.892309ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 196.272277
+

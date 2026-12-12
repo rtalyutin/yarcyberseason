@@ -1,0 +1,24 @@
+
+> ycs-site@0.0.0 test:webmcp
+> node --test tests/webmcp.test.mjs
+
+✔ all six tools read the shared snapshot and reject writes/invalid input (1.948748ms)
+✔ every public match is reachable once through pagination and detailed read (30.248994ms)
+✔ confirmed final, unknown scores, yearless dates and published Swiss rounds keep their meaning (4.360148ms)
+✔ aliases, historical names and disciplines resolve without duplicate teams (12.1401ms)
+✔ team rosters stay attached to their published tournament and URLs use the main domain (0.98419ms)
+✔ callers cannot mutate the source through nested response objects (28.457602ms)
+✔ published context and source attribution remain attached to every match (5.200319ms)
+✔ unpublished matches are absent from lists, detail, and tournament stage references (0.523212ms)
+✔ unsupported browser keeps the ordinary page usable (0.332193ms)
+✔ StrictMode async registration is serialized and unmount removes all tools (4.783218ms)
+✔ partial registration failure rolls back tools and reports the failure (0.609742ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 164.454432
+

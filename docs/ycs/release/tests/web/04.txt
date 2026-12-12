@@ -1,0 +1,14 @@
+
+> ycs-site@0.0.0 test:data-version
+> node --test tests/data-version.test.mjs
+
+✔ WebMCP data version tracks public rosters and the canonical broadcast projection (9.141355ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 1
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 77.786907
+

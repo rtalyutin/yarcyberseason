@@ -1,0 +1,6 @@
+
+> ycs-site@0.0.0 data:check
+> node scripts/community-build.mjs --check
+
+Validated 57 team records and 180 matches; calendars ready.
+

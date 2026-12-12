@@ -1,0 +1,20 @@
+
+> ycs-site@0.0.0 test:minesweeper
+> node --test tests/minesweeper.test.mjs
+
+✔ every first cell is safe, exact mine count, state immutable (52.573095ms)
+✔ corner and edge neighbours never wrap (0.805188ms)
+✔ fixed field counts, flood stops at wards, removal does not open (0.650004ms)
+✔ wards before start, limit, flags cannot win, first-open blockers (0.284911ms)
+✔ mine ends game, terminal operations and repeated open are no-ops (0.360175ms)
+✔ timer includes elapsed wall time, zero timestamp and rounding (0.207304ms)
+✔ record improves only, handles invalid and unavailable storage (0.411123ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.987569
+

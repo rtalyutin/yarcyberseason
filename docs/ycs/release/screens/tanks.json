@@ -1,0 +1,365 @@
+{
+  "browser": "156.0.8078.79",
+  "result": [
+    {
+      "file": "tanks-before-corporate-1440.jpg",
+      "theme": "corporate",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "d349193ff9f33a2a63d6cc3585c93459b0887179dd1566e425eebec65d4fdf25",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(17, 19, 24)"
+        ],
+        [
+          "О турнире",
+          "rgb(17, 19, 24)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(17, 19, 24)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(17, 19, 24)"
+        ]
+      ],
+      "width": 1440,
+      "height": 980,
+      "links": 2,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-before-cs2-1440.jpg",
+      "theme": "cs2",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "7438fa3028ea29cac4f284c9baa80585945d57b74f767ade8374eabd46348cd2",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(250, 251, 255)"
+        ],
+        [
+          "О турнире",
+          "rgb(250, 251, 255)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(250, 251, 255)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(250, 251, 255)"
+        ]
+      ],
+      "width": 1440,
+      "height": 980,
+      "links": 2,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-before-dota2-1440.jpg",
+      "theme": "dota2",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "71b6a2073b9663fc864b799f9e88979f3095096ad49a69d32b57a31fcc89f40a",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(246, 240, 219)"
+        ],
+        [
+          "О турнире",
+          "rgb(246, 240, 219)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(246, 240, 219)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(246, 240, 219)"
+        ]
+      ],
+      "width": 1440,
+      "height": 980,
+      "links": 2,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-before-corporate-360.jpg",
+      "theme": "corporate",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "a37de8838156f8e1567be564e973944f264e4022f43ca412d8756480ce5956b4",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(17, 19, 24)"
+        ],
+        [
+          "О турнире",
+          "rgb(17, 19, 24)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(17, 19, 24)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(17, 19, 24)"
+        ]
+      ],
+      "width": 360,
+      "height": 820,
+      "links": 2,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-before-cs2-360.jpg",
+      "theme": "cs2",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "8f6f7dc6dd292cc616c5123a7d1c4be750d0882eaf3d204af494d55c8ba3456f",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(250, 251, 255)"
+        ],
+        [
+          "О турнире",
+          "rgb(250, 251, 255)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(250, 251, 255)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(250, 251, 255)"
+        ]
+      ],
+      "width": 360,
+      "height": 820,
+      "links": 2,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-before-dota2-360.jpg",
+      "theme": "dota2",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "c2240665b170aae8e7106161150052ca06a183d0164827fe209111f8cf642372",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(246, 240, 219)"
+        ],
+        [
+          "О турнире",
+          "rgb(246, 240, 219)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(246, 240, 219)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(246, 240, 219)"
+        ]
+      ],
+      "width": 360,
+      "height": 820,
+      "links": 2,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-after-corporate-1440.jpg",
+      "theme": "corporate",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "c9ac71e350a21c25d44f16517dcabf3d7b4e9d1c978c28ba1600dc6d97d91f1a",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "О турнире",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(249, 249, 249)"
+        ]
+      ],
+      "width": 1440,
+      "height": 980,
+      "links": 0,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-after-cs2-1440.jpg",
+      "theme": "cs2",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "7c4c299670332d182b974d71bcfe78583e6e8b0cece3404df1e72f2203d2ed5f",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "О турнире",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(249, 249, 249)"
+        ]
+      ],
+      "width": 1440,
+      "height": 980,
+      "links": 0,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-after-dota2-1440.jpg",
+      "theme": "dota2",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "f53b3c9b719eac07d8da7289c6387b22ed6bfdf8ed700c894a356cbe875e751f",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "О турнире",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(249, 249, 249)"
+        ]
+      ],
+      "width": 1440,
+      "height": 980,
+      "links": 0,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-after-corporate-360.jpg",
+      "theme": "corporate",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "5e22ca45650c5344b63a1781f2a686e6904e1b436be49a97969aae4f7f706a92",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "О турнире",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(249, 249, 249)"
+        ]
+      ],
+      "width": 360,
+      "height": 820,
+      "links": 0,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-after-cs2-360.jpg",
+      "theme": "cs2",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "d236c43c26bc11d39d354c3b8ab08b33f32de19b464359a3065814fe75d3e351",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "О турнире",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(249, 249, 249)"
+        ]
+      ],
+      "width": 360,
+      "height": 820,
+      "links": 0,
+      "contactsVisible": false
+    },
+    {
+      "file": "tanks-after-dota2-360.jpg",
+      "theme": "dota2",
+      "where": "/tournaments/mir-tankov-3x3-2026?section=info",
+      "sha256": "e973b7cfc6a07bd9da605f21aded36fde1d99628650b39e438e760c588913f6a",
+      "title": "КОМАНДНЫЙ\nТУРНИР 3×3",
+      "overflow": 0,
+      "colors": [
+        [
+          "Командныйтурнир 3×3",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "О турнире",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Призы турнира",
+          "rgb(249, 249, 249)"
+        ],
+        [
+          "Партнёры турнира",
+          "rgb(249, 249, 249)"
+        ]
+      ],
+      "width": 360,
+      "height": 820,
+      "links": 0,
+      "contactsVisible": false
+    }
+  ]
+}

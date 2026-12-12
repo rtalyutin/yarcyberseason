@@ -1,0 +1,43 @@
+
+> shared-workspace-ui@1.1.0 test
+> node --test test/*.test.mjs
+
+✔ unset, unknown and no deadline remain three different stored values; dates require an explicit offset (2.14726ms)
+✔ metadata drives profile and conditional fields; zero and false count as present (0.358412ms)
+✔ patch contains only explicit edits and list cardinality is preserved (0.974435ms)
+✔ a stale response retains user edits, merges untouched fields and identifies concurrent edits (0.353935ms)
+✔ a 20-second detail read remains visible despite 15-second workspace updates (3.622702ms)
+✔ post-mutation reload waits for one fresh follow-up and repeated requests coalesce (0.378954ms)
+✔ switching targets ignores stale responses and reuses an unfinished same-id read (0.301406ms)
+✔ failed reads report the current error and a queued refresh can recover (1.000494ms)
+✔ connection reset suppresses old responses and queued reads (0.494027ms)
+✔ Moscow midnight, invalid dates and missing current task remain explicit (13.653761ms)
+✔ a descendant event/run belongs to its root; unknown is never represented as done (0.263799ms)
+✔ MCP error envelope cannot hydrate successful UI (1.775557ms)
+✔ external updates poll in foreground, pause inactive, refresh on return (1.616326ms)
+✔ a host opener within the grace period avoids a duplicate initial read (0.254174ms)
+✔ failed host opener retries with backoff and resumes regular reads (0.23108ms)
+✔ failures preserve last good snapshot and back off, then recover (0.658286ms)
+✔ missing initial delivery falls back once and ignores a late opener (0.238962ms)
+✔ initial fallback pauses while inactive and is cancelled on disposal (0.163948ms)
+✔ coalesce reads but require a newer snapshot after a mutation (0.368518ms)
+✔ late host opener and reads completing after disposal cannot overwrite data (0.44262ms)
+✔ a missing display-mode reply does not block transport or workspace reads (73.735833ms)
+✔ missing host opener falls back to a read after 3 seconds (45.846482ms)
+✔ opener arriving before fallback avoids an extra read; inactive opener resumes safely (48.980804ms)
+✔ missing initialization and read replies have a 20 second deadline (83.805319ms)
+✔ progress cannot extend a read deadline; a slow valid reply is accepted (119.812873ms)
+✔ two transient failures retry after 5 and 10 seconds and recover (45.097619ms)
+✔ long failures retain backoff capped at 120 seconds; disposal stops polling (62.955451ms)
+✔ post-change refresh waits for a fresh second read but not a 60 second timeout (92.665075ms)
+✔ mutation through read and project creation retain the original SDK command deadline (121.365082ms)
+✔ HTTP read aborts after 20 seconds and sends credentials and CSRF; commands do not abort (45.12523ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 967.708365
+

@@ -1,0 +1,417 @@
+{
+  "checks": [
+    {
+      "key": "request-errors",
+      "overflow": 0
+    },
+    {
+      "key": "captain-360",
+      "overflow": 0
+    },
+    {
+      "key": "queue-confirmed",
+      "overflow": 0
+    },
+    {
+      "key": "queue-360",
+      "overflow": 0
+    },
+    {
+      "key": "order-1440",
+      "overflow": 0
+    },
+    {
+      "key": "order-360",
+      "overflow": 0
+    },
+    {
+      "key": "comparison-360",
+      "overflow": 0
+    },
+    {
+      "key": "people-review",
+      "overflow": 0
+    },
+    {
+      "key": "public-profile",
+      "overflow": 0
+    },
+    {
+      "key": "public-profile-small",
+      "overflow": 0
+    },
+    {
+      "key": "public-award-small",
+      "overflow": 0
+    },
+    {
+      "key": "team-season-small",
+      "overflow": 0
+    },
+    {
+      "key": "match-people-small",
+      "overflow": 0
+    },
+    {
+      "key": "ranking-preview",
+      "overflow": 0
+    },
+    {
+      "key": "ranking-players-small",
+      "overflow": 0
+    },
+    {
+      "key": "ranking-teams",
+      "overflow": 0
+    },
+    {
+      "key": "award-mvp",
+      "overflow": 0
+    },
+    {
+      "key": "edit-fact",
+      "overflow": 0
+    },
+    {
+      "key": "story-desktop",
+      "overflow": 0
+    },
+    {
+      "key": "story-small",
+      "overflow": 0
+    },
+    {
+      "key": "media-preview",
+      "overflow": 0
+    },
+    {
+      "key": "videos",
+      "overflow": 0
+    },
+    {
+      "key": "videos-small",
+      "overflow": 0
+    },
+    {
+      "key": "hall",
+      "overflow": 0
+    },
+    {
+      "key": "hall-small",
+      "overflow": 0
+    },
+    {
+      "key": "hall-panel",
+      "overflow": 0
+    },
+    {
+      "key": "webmcp-rollback",
+      "overflow": 0
+    }
+  ],
+  "errors": [],
+  "axe": "4.11.1",
+  "accessibility": [
+    {
+      "screen": "request-errors",
+      "width": 1440,
+      "height": 940,
+      "pass": 52,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "captain-360",
+      "width": 360,
+      "height": 800,
+      "pass": 50,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "queue-confirmed",
+      "width": 1440,
+      "height": 940,
+      "pass": 48,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "queue-360",
+      "width": 360,
+      "height": 800,
+      "pass": 43,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "order-1440",
+      "width": 1440,
+      "height": 940,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          7
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "order-360",
+      "width": 360,
+      "height": 800,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          7
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "comparison-360",
+      "width": 360,
+      "height": 800,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          7
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "people-review",
+      "width": 1440,
+      "height": 940,
+      "pass": 43,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "public-profile",
+      "width": 1440,
+      "height": 940,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          2
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "public-profile-small",
+      "width": 360,
+      "height": 800,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          2
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "public-award-small",
+      "width": 360,
+      "height": 800,
+      "pass": 41,
+      "review": [
+        [
+          "color-contrast",
+          1
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "team-season-small",
+      "width": 360,
+      "height": 800,
+      "pass": 49,
+      "review": [
+        [
+          "color-contrast",
+          2
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "match-people-small",
+      "width": 360,
+      "height": 800,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          12
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "ranking-preview",
+      "width": 1440,
+      "height": 940,
+      "pass": 44,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "ranking-players-small",
+      "width": 360,
+      "height": 800,
+      "pass": 48,
+      "review": [
+        [
+          "color-contrast",
+          2
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "ranking-teams",
+      "width": 1440,
+      "height": 940,
+      "pass": 45,
+      "review": [
+        [
+          "color-contrast",
+          2
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "award-mvp",
+      "width": 1440,
+      "height": 940,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          3
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "edit-fact",
+      "width": 1440,
+      "height": 940,
+      "pass": 43,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "story-desktop",
+      "width": 1440,
+      "height": 940,
+      "pass": 41,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "story-small",
+      "width": 360,
+      "height": 800,
+      "pass": 41,
+      "review": [
+        [
+          "color-contrast",
+          1
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "media-preview",
+      "width": 360,
+      "height": 800,
+      "pass": 43,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "videos",
+      "width": 1440,
+      "height": 960,
+      "pass": 45,
+      "review": [
+        [
+          "color-contrast",
+          7
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "videos-small",
+      "width": 360,
+      "height": 800,
+      "pass": 41,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "hall",
+      "width": 1440,
+      "height": 960,
+      "pass": 46,
+      "review": [
+        [
+          "color-contrast",
+          3
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "hall-small",
+      "width": 360,
+      "height": 800,
+      "pass": 46,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "hall-panel",
+      "width": 360,
+      "height": 800,
+      "pass": 43,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "webmcp-rollback",
+      "width": 360,
+      "height": 800,
+      "pass": 35,
+      "review": [],
+      "findings": []
+    }
+  ]
+}

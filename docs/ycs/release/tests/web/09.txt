@@ -1,0 +1,21 @@
+
+> ycs-site@0.0.0 test:matchday
+> node --test tests/matchday.test.mjs
+
+✔ previous day follows selected date, including completed days and month boundaries (22.609451ms)
+✔ previous results come from full history even when live date tabs hide older dates (0.881795ms)
+✔ source-order display keeps scores and map scores tied to the correct teams (0.3303ms)
+✔ completed matchday opens the grand final and retains every playoff date (1.900125ms)
+✔ winner-first display reverses map scores without modifying the source (0.282777ms)
+✔ technical wins and unavailable map scores are not fabricated (0.137027ms)
+✔ completed tournament retains its final result (1.521533ms)
+✔ direct stage matches work and absent dates remain absent (0.409339ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 107.750939
+

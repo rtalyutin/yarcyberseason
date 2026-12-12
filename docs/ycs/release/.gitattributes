@@ -1,0 +1,8 @@
+*.txt -text whitespace=-blank-at-eof
+*.json -text
+*.html text eol=lf
+*.md text eol=lf
+*.tsv text eol=lf
+*.sha256 text eol=lf
+SHA256SUMS text eol=lf
+.gitattributes text eol=lf

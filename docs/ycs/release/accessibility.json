@@ -1,0 +1,1422 @@
+{
+  "browser": "156.0.8078.79",
+  "axe": "4.11.1",
+  "checks": [
+    {
+      "screen": "cs2-home",
+      "width": 360,
+      "height": 820,
+      "pass": 45,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-archive",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-registration",
+      "width": 360,
+      "height": 820,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-rules",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-quota",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-final",
+      "width": 360,
+      "height": 820,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-dota",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-cs2",
+      "width": 360,
+      "height": 820,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-calendar",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          1
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-login",
+      "width": 360,
+      "height": 820,
+      "pass": 38,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "cs2-partners",
+      "width": 360,
+      "height": 820,
+      "pass": 46,
+      "review": [
+        [
+          "color-contrast",
+          14
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-about",
+      "width": 360,
+      "height": 820,
+      "pass": 44,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "cs2-training",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-results",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-webmcp",
+      "width": 360,
+      "height": 820,
+      "pass": 36,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "dota2-home",
+      "width": 360,
+      "height": 820,
+      "pass": 45,
+      "review": [
+        [
+          "color-contrast",
+          1
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-archive",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-registration",
+      "width": 360,
+      "height": 820,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-rules",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-quota",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-final",
+      "width": 360,
+      "height": 820,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          14
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-dota",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          12
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-cs2",
+      "width": 360,
+      "height": 820,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          14
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-calendar",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-login",
+      "width": 360,
+      "height": 820,
+      "pass": 37,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-partners",
+      "width": 360,
+      "height": 820,
+      "pass": 46,
+      "review": [
+        [
+          "color-contrast",
+          32
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-about",
+      "width": 360,
+      "height": 820,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          3
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-training",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          3
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-results",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-webmcp",
+      "width": 360,
+      "height": 820,
+      "pass": 35,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "corporate-home",
+      "width": 360,
+      "height": 820,
+      "pass": 50,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-order",
+      "width": 360,
+      "height": 820,
+      "pass": 50,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-archive",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-registration",
+      "width": 360,
+      "height": 820,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-rules",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-quota",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-final",
+      "width": 360,
+      "height": 820,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          11
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-dota",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          11
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-cs2",
+      "width": 360,
+      "height": 820,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          11
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-calendar",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          1
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-login",
+      "width": 360,
+      "height": 820,
+      "pass": 37,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "corporate-partners",
+      "width": 360,
+      "height": 820,
+      "pass": 46,
+      "review": [
+        [
+          "color-contrast",
+          14
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-about",
+      "width": 360,
+      "height": 820,
+      "pass": 44,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "corporate-training",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          3
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-results",
+      "width": 360,
+      "height": 820,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-webmcp",
+      "width": 360,
+      "height": 820,
+      "pass": 35,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "cs2-home",
+      "width": 1440,
+      "height": 1000,
+      "pass": 48,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-archive",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-registration",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-rules",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-quota",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-final",
+      "width": 1440,
+      "height": 1000,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-dota",
+      "width": 1440,
+      "height": 1000,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-cs2",
+      "width": 1440,
+      "height": 1000,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-calendar",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          1
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-login",
+      "width": 1440,
+      "height": 1000,
+      "pass": 39,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "cs2-partners",
+      "width": 1440,
+      "height": 1000,
+      "pass": 50,
+      "review": [
+        [
+          "color-contrast",
+          14
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-about",
+      "width": 1440,
+      "height": 1000,
+      "pass": 48,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "cs2-training",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-results",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "cs2-webmcp",
+      "width": 1440,
+      "height": 1000,
+      "pass": 37,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "dota2-home",
+      "width": 1440,
+      "height": 1000,
+      "pass": 45,
+      "review": [
+        [
+          "color-contrast",
+          1
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-archive",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-registration",
+      "width": 1440,
+      "height": 1000,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-rules",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-quota",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-final",
+      "width": 1440,
+      "height": 1000,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          14
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-dota",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          12
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-cs2",
+      "width": 1440,
+      "height": 1000,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          14
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-calendar",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-login",
+      "width": 1440,
+      "height": 1000,
+      "pass": 37,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-partners",
+      "width": 1440,
+      "height": 1000,
+      "pass": 46,
+      "review": [
+        [
+          "color-contrast",
+          32
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-about",
+      "width": 1440,
+      "height": 1000,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          3
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-training",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-results",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "dota2-webmcp",
+      "width": 1440,
+      "height": 1000,
+      "pass": 35,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "corporate-home",
+      "width": 1440,
+      "height": 1000,
+      "pass": 50,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-order",
+      "width": 1440,
+      "height": 1000,
+      "pass": 50,
+      "review": [
+        [
+          "color-contrast",
+          6
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-archive",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-registration",
+      "width": 1440,
+      "height": 1000,
+      "pass": 44,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-rules",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-quota",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-final",
+      "width": 1440,
+      "height": 1000,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          11
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-dota",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          11
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-cs2",
+      "width": 1440,
+      "height": 1000,
+      "pass": 51,
+      "review": [
+        [
+          "color-contrast",
+          11
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-calendar",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          1
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-login",
+      "width": 1440,
+      "height": 1000,
+      "pass": 37,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "corporate-partners",
+      "width": 1440,
+      "height": 1000,
+      "pass": 46,
+      "review": [
+        [
+          "color-contrast",
+          14
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-about",
+      "width": 1440,
+      "height": 1000,
+      "pass": 44,
+      "review": [],
+      "findings": []
+    },
+    {
+      "screen": "corporate-training",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          5
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-results",
+      "width": 1440,
+      "height": 1000,
+      "pass": 47,
+      "review": [
+        [
+          "color-contrast",
+          4
+        ]
+      ],
+      "findings": []
+    },
+    {
+      "screen": "corporate-webmcp",
+      "width": 1440,
+      "height": 1000,
+      "pass": 35,
+      "review": [],
+      "findings": []
+    }
+  ],
+  "surfaces": [
+    {
+      "screen": "cs2-home",
+      "width": 360,
+      "runs": 6,
+      "pixels": 13162,
+      "small": 6.07,
+      "large": 8.64
+    },
+    {
+      "screen": "cs2-final",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3448,
+      "small": 10.17,
+      "large": 19.06
+    },
+    {
+      "screen": "cs2-dota",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3674,
+      "small": 10.17,
+      "large": 19.06
+    },
+    {
+      "screen": "cs2-cs2",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3305,
+      "small": 10.17,
+      "large": 19.06
+    },
+    {
+      "screen": "cs2-partners",
+      "width": 360,
+      "runs": 12,
+      "pixels": 16098,
+      "small": 6.07,
+      "large": 10.35
+    },
+    {
+      "screen": "cs2-training",
+      "width": 360,
+      "runs": 5,
+      "pixels": 9539,
+      "small": 17.12,
+      "large": 12.77
+    },
+    {
+      "screen": "dota2-home",
+      "width": 360,
+      "runs": 7,
+      "pixels": 8340,
+      "small": 11.34,
+      "large": 16.1
+    },
+    {
+      "screen": "dota2-final",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3250,
+      "small": 7.31,
+      "large": 10.11
+    },
+    {
+      "screen": "dota2-dota",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3542,
+      "small": 7.31,
+      "large": 10.11
+    },
+    {
+      "screen": "dota2-cs2",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3150,
+      "small": 7.31,
+      "large": 10.11
+    },
+    {
+      "screen": "dota2-partners",
+      "width": 360,
+      "runs": 12,
+      "pixels": 7678,
+      "small": 5.46,
+      "large": 5.03
+    },
+    {
+      "screen": "dota2-training",
+      "width": 360,
+      "runs": 5,
+      "pixels": 8280,
+      "small": 17.11,
+      "large": 11.37
+    },
+    {
+      "screen": "corporate-home",
+      "width": 360,
+      "runs": 9,
+      "pixels": 27725,
+      "small": 7.98,
+      "large": 7.58
+    },
+    {
+      "screen": "corporate-final",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3541,
+      "small": 7.97,
+      "large": 8.16
+    },
+    {
+      "screen": "corporate-dota",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3883,
+      "small": 7.97,
+      "large": 8.16
+    },
+    {
+      "screen": "corporate-cs2",
+      "width": 360,
+      "runs": 8,
+      "pixels": 3430,
+      "small": 7.97,
+      "large": 8.16
+    },
+    {
+      "screen": "corporate-partners",
+      "width": 360,
+      "runs": 12,
+      "pixels": 11561,
+      "small": 5.58,
+      "large": 5.81
+    },
+    {
+      "screen": "corporate-training",
+      "width": 360,
+      "runs": 5,
+      "pixels": 11400,
+      "small": 17.11,
+      "large": 7.78
+    },
+    {
+      "screen": "cs2-home",
+      "width": 1440,
+      "runs": 6,
+      "pixels": 50636,
+      "small": 6.07,
+      "large": 11.16
+    },
+    {
+      "screen": "cs2-final",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 8369,
+      "small": 10.17,
+      "large": 18.44
+    },
+    {
+      "screen": "cs2-dota",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 8803,
+      "small": 10.17,
+      "large": 18.44
+    },
+    {
+      "screen": "cs2-cs2",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 7888,
+      "small": 10.17,
+      "large": 18.44
+    },
+    {
+      "screen": "cs2-partners",
+      "width": 1440,
+      "runs": 12,
+      "pixels": 46076,
+      "small": 6.07,
+      "large": 10.35
+    },
+    {
+      "screen": "cs2-training",
+      "width": 1440,
+      "runs": 5,
+      "pixels": 58511,
+      "small": 17.76,
+      "large": 11.24
+    },
+    {
+      "screen": "dota2-home",
+      "width": 1440,
+      "runs": 7,
+      "pixels": 12843,
+      "small": 11.34,
+      "large": 16.1
+    },
+    {
+      "screen": "dota2-final",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 7363,
+      "small": 7.68,
+      "large": 5.7
+    },
+    {
+      "screen": "dota2-dota",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 7796,
+      "small": 5.95,
+      "large": 6.75
+    },
+    {
+      "screen": "dota2-cs2",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 6944,
+      "small": 6.65,
+      "large": 8.64
+    },
+    {
+      "screen": "dota2-partners",
+      "width": 1440,
+      "runs": 12,
+      "pixels": 16890,
+      "small": 6.98,
+      "large": 6.98
+    },
+    {
+      "screen": "dota2-training",
+      "width": 1440,
+      "runs": 5,
+      "pixels": 45381,
+      "small": 17.76,
+      "large": 6.97
+    },
+    {
+      "screen": "corporate-home",
+      "width": 1440,
+      "runs": 9,
+      "pixels": 50985,
+      "small": 7.98,
+      "large": 7.58
+    },
+    {
+      "screen": "corporate-final",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 8489,
+      "small": 7.97,
+      "large": 8.16
+    },
+    {
+      "screen": "corporate-dota",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 9262,
+      "small": 7.97,
+      "large": 8.16
+    },
+    {
+      "screen": "corporate-cs2",
+      "width": 1440,
+      "runs": 8,
+      "pixels": 8142,
+      "small": 7.97,
+      "large": 8.16
+    },
+    {
+      "screen": "corporate-partners",
+      "width": 1440,
+      "runs": 12,
+      "pixels": 27560,
+      "small": 7.37,
+      "large": 7.55
+    },
+    {
+      "screen": "corporate-training",
+      "width": 1440,
+      "runs": 5,
+      "pixels": 72483,
+      "small": 17.76,
+      "large": 4.98
+    }
+  ]
+}

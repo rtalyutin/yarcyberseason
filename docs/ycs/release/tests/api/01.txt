@@ -1,0 +1,5 @@
+
+> telegram-story-publisher@0.18.0 check
+> tsc --noEmit
+
+

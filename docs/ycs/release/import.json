@@ -1,0 +1,295 @@
+{
+  "revision": "48baf66111fdb75415f8abac3059a9ed79524a3c4fec73bcb99e22827ac60167",
+  "fingerprint": "8b0fadbd6203ffd3f9da48a0fdf9dcdc30228a496125a1026f857103897512c0",
+  "duplicate": false,
+  "counts": [
+    {
+      "tournamentId": "cs2-august-2026",
+      "read": 45,
+      "accepted": 45,
+      "skipped": 0,
+      "reason": null,
+      "conflicts": 0,
+      "duplicates": 0,
+      "links": 0,
+      "objects": {
+        "events": {
+          "read": 1,
+          "accepted": 1,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "matches": {
+          "read": 45,
+          "accepted": 45,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "channels": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "tournamentId": "cs2-february-2026",
+      "read": 33,
+      "accepted": 33,
+      "skipped": 0,
+      "reason": null,
+      "conflicts": 0,
+      "duplicates": 0,
+      "links": 0,
+      "objects": {
+        "events": {
+          "read": 1,
+          "accepted": 1,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "matches": {
+          "read": 33,
+          "accepted": 33,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "channels": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "tournamentId": "cs2-lce-november-2026",
+      "read": 13,
+      "accepted": 13,
+      "skipped": 0,
+      "reason": null,
+      "conflicts": 0,
+      "duplicates": 0,
+      "links": 0,
+      "objects": {
+        "events": {
+          "read": 1,
+          "accepted": 1,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "matches": {
+          "read": 13,
+          "accepted": 13,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "channels": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "tournamentId": "dota2-autumn-2026",
+      "read": 47,
+      "accepted": 47,
+      "skipped": 0,
+      "reason": null,
+      "conflicts": 0,
+      "duplicates": 0,
+      "links": 9,
+      "objects": {
+        "events": {
+          "read": 1,
+          "accepted": 1,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "matches": {
+          "read": 47,
+          "accepted": 47,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "channels": {
+          "read": 9,
+          "accepted": 9,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "tournamentId": "dota2-main-2026",
+      "read": 29,
+      "accepted": 29,
+      "skipped": 0,
+      "reason": null,
+      "conflicts": 0,
+      "duplicates": 0,
+      "links": 0,
+      "objects": {
+        "events": {
+          "read": 1,
+          "accepted": 1,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "matches": {
+          "read": 29,
+          "accepted": 29,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "channels": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "tournamentId": "dota2-qual-2026",
+      "read": 13,
+      "accepted": 13,
+      "skipped": 0,
+      "reason": null,
+      "conflicts": 0,
+      "duplicates": 0,
+      "links": 0,
+      "objects": {
+        "events": {
+          "read": 1,
+          "accepted": 1,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "matches": {
+          "read": 13,
+          "accepted": 13,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "channels": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "tournamentId": "mir-tankov-3x3-2026",
+      "read": 0,
+      "accepted": 0,
+      "skipped": 0,
+      "reason": "awaiting_draw",
+      "conflicts": 0,
+      "duplicates": 0,
+      "links": 0,
+      "objects": {
+        "events": {
+          "read": 1,
+          "accepted": 1,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "matches": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": "awaiting_draw",
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "channels": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    },
+    {
+      "tournamentId": "pilot",
+      "read": 0,
+      "accepted": 0,
+      "skipped": 0,
+      "reason": "awaiting_draw",
+      "conflicts": 0,
+      "duplicates": 0,
+      "links": 0,
+      "objects": {
+        "events": {
+          "read": 1,
+          "accepted": 1,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "matches": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": "awaiting_draw",
+          "conflicts": 0,
+          "duplicates": 0
+        },
+        "channels": {
+          "read": 0,
+          "accepted": 0,
+          "skipped": 0,
+          "reason": null,
+          "conflicts": 0,
+          "duplicates": 0
+        }
+      }
+    }
+  ]
+}

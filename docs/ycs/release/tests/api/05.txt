@@ -1,0 +1,7 @@
+
+> telegram-story-publisher@0.18.0 ycs:contract
+> node scripts/export-ycs-contract.ts
+
+openapi.json 1.6.0 25d014e5afef25c55bce4fba62d367127c4e1a1ef5f35cd0899b92bb2d2ea5ba
+examples.json 1.6.0 5d210ea74235fc78ebbef9c103e32ea839f199bbda5c18abf8e4ad38796a0991
+

@@ -1,0 +1,116 @@
+
+> ycs-site@0.0.0 test:player-profile
+> node --test tests/player-profile*.test.mjs
+
+✔ context resolves explicit CS, rejects missing/duplicate/unknown Dis, unavailable is explicit (83.702386ms)
+✔ server session authenticates official-flow result; own profile persists after service restart (191.919815ms)
+✔ private staged photo is actual 1024 JPEG without EXIF and cannot be read/claimed by another owner (276.123994ms)
+✔ literal optional-FIO filename with atomic suffixes, Cyrillic and named profile (338.869521ms)
+✔ save idempotency, different body rejection and parallel initial writes (96.63739ms)
+✔ same-version race rejects one save; nick-only change reserves new filename without uploading again (87.843034ms)
+✔ discipline patch isolates Steam and roles; omitted keeps, null clears optional values (101.045478ms)
+✔ CSRF, owner forgery, signed-cookie tamper, expiry and logout are denied (74.540168ms)
+✔ confirmed second provider shares profile, duplicate callback and occupied identity cannot merge accounts (43.519594ms)
+✔ save acknowledgement lost after CAS is recovered from durable receipt (93.537733ms)
+✔ corrupt/forged/oversize images never replace current photo, and no arbitrary URL is fetched (200.689404ms)
+✔ typed metadata extension works without new domain columns; protected and wrong role values reject (94.639661ms)
+✔ outdated permission text is atomic and grant stores registered fields only (65.909425ms)
+✔ storage denial is unavailable, never a false new profile (11.092911ms)
+✔ filename path delimiters never become object path and exact placeholder is preserved (0.469892ms)
+✔ Telegram validates signature issuer/audience/nonce; VK validates exchange state and user-info binding (43.097555ms)
+✔ Dis accepts the explicit context only, not theme, repeated or missing parameters (1.208789ms)
+✔ form keeps metadata fields and requires a new decision for changed usage text (1.315351ms)
+✔ client uses cookie ownership and session CSRF, leaving multipart boundary to the browser (35.210938ms)
+✔ a lost response can be looked up and retried with the identical operation and payload (2.818244ms)
+✔ known validation failure is separate from an unknown transport result (2.529617ms)
+✔ portrait crop uses the central square and bounded translated area after a quarter turn (0.423931ms)
+✔ intake verifier CLIENT-01: only JSON metadata/ticket reach API; exact photo PUT/GET use S3 with credentials omitted (63.978336ms)
+✔ intake verifier CLIENT-02: wrong S3 photo size/hash or HTTP failure never produce successful read (8.840747ms)
+✔ intake verifier CLIENT-03: forged S3 destination is rejected before a photo can leave the browser (20.019481ms)
+✔ intake verifier CLIENT-04: malformed complete receipt is rejected before any final GET/success (4.005641ms)
+✔ intake verifier CLIENT-05: response-body stall remains inside JSON deadline after response headers arrive (12.375325ms)
+✔ intake verifier CLIENT-06: S3 read-body stall remains abortable after response headers arrive (2.829731ms)
+✔ intake verifier RETRY-01: lost PUT acknowledgement recovers by complete/read with same request/blob and no second PUT (4.318965ms)
+✔ intake verifier RETRY-02: lost complete acknowledgement does not repeat PUT or allocate another request (6.064246ms)
+✔ intake verifier RETRY-03: expired PUT capability refreshes by the same immutable request before attempting upload (1.90991ms)
+✔ intake verifier HTTP-01: real client/backend do anonymous metadata→direct S3 PUT→S3 normalization→verified final GET (370.006987ms)
+✔ intake verifier HTTP-02: controlled concurrent same-nick writes get exact ?? suffixes and optional Cyrillic FIO (498.666069ms)
+✔ intake verifier HTTP-03: repeated prepare/complete stays one photo and refreshed GET recovers after old GET expires (117.816103ms)
+✔ intake verifier HTTP-04: wrong staging bytes/metadata or malformed JPEG and forged ticket never finalize (22.99045ms)
+✔ intake verifier HTTP-05: final PUT/CAS ambiguous faults recover exact operation without a new filename (250.201418ms)
+✔ intake verifier HTTP-06: exact Origin/feature gate apply without cookies, unknown Dis rejects and final corruption is not success (87.588248ms)
+✔ intake verifier HTTP-07: durable pending intent recovers an already stored final after lost finalization CAS and absent staging (98.127061ms)
+✔ intake verifier HTTP-08: untrusted derivative above 1024² is rejected before any intent/final write (34.389654ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ intake verifier UI-01: exactly nickname/optional FIO/photo, no login or identity read, mandatory pair gates submit (3186.350103ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ intake verifier UI-02: finalized receipt alone is insufficient; success appears only after read, then no edit and reload is empty (30.954281ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ intake verifier UI-03: unknown prepare retry keeps exact request/blob and encodes only once (16.30971ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ intake verifier UI-04: failed final photo read offers same-operation retry without a new request or second upload (19.792686ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ intake verifier UI-05: unavailable context allows local preview but not send; unknown Dis gets no CS2 form (20.776479ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ intake verifier UI-06: stale decode is closed and late upload completion cannot populate another Dis (61.668148ms)
+✔ intake verifier UI-07: default non-injected client uses existing backend without credentials and stays disabled when unavailable (33.470428ms)
+✔ anonymous browser PUT goes directly to S3; complete processes S3→S3 and browser verifies exact signed GET (166.533189ms)
+✔ literal ?? and Cyrillic FIO naming reserve concurrent collisions atomically (360.930052ms)
+✔ repeated prepare of the same immutable request and concurrent complete create exactly one final object (228.712061ms)
+✔ unknown outcome before/after receipt and after final PUT recovers actual immutable bytes without suffix duplicates (365.938188ms)
+✔ pending intent recovers a written final image after receipt timeout even if staging is absent (124.15185ms)
+✔ ticket is opaque, authenticated, immutable, expires and cannot accept extra target/key/file fields (13.533991ms)
+✔ exact Origin is required; dedicated feature gate does not inherit account-profile enablement and no cookie is used (27.855111ms)
+✔ missing upload, wrong actual SHA/size/metadata and malformed JPEG never produce a final image (32.887987ms)
+✔ anonymous S3 derivative above one megapixel rejects before final write without changing full-profile limits (73.787457ms)
+✔ only mandatory nick and JPEG proof are accepted; untrusted paths, oversize and arbitrary parameters reject (107.103902ms)
+✔ receipt readback detects final object corruption and never returns a GET for foreign/replaced bytes (151.840299ms)
+✔ temporary cleanup is scoped and conditional; failure preserves final success and retry works without staging (79.886115ms)
+✔ official AWS presigner signs size/type/conditional private upload and short exact GET without network (50.37622ms)
+✔ declared Docker runtime copies boot the actual backend with profiles disabled (562.98573ms)
+✔ only the exact player prefix gets configured proxy/explicit unavailable; health and other APIs/pages retain behavior (148.181102ms)
+✔ upstream validation accepts only a trusted HTTPS origin or local HTTP test origin (11.806106ms)
+✔ real HTTP forwarding preserves method/query/player cookies/Origin/CSRF/body and keeps destination fixed (21.217768ms)
+✔ multipart bytes and protected binary image responses remain intact (22.210604ms)
+✔ OAuth 303 and Set-Cookie are relayed without following redirect or exposing proxy configuration (9.601915ms)
+✔ declared and streamed request bounds reject before effect; response bounds never send partial success (23.210708ms)
+✔ connection loss and total deadline return private errors; timed-out upstream is aborted (66.411996ms)
+✔ bounded admission and client cancellation do not block unrelated frontend traffic (21.084426ms)
+WebSocket server error: Port 24678 is already in use
+✔ profile direct route has a shared site frame, private metadata and no personal prerender data (4222.458527ms)
+✔ verifier PROXY-01: app-server photo forwarding strips other-feature credentials, fixes target and preserves exact private bytes (77.725927ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ verifier UI-SAVE-01: unknown request followed by definitive 422 unlocks unchanged draft and retains exact request ID (2884.366155ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ verifier UI-AUTH-01: new owner clears old private draft before delayed profile read and keeps all editing locked (24.177125ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ verifier UI-DIS-01: changing URL discipline does not transplant the previous discipline draft (15.668961ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ verifier UI-AUTH-02: same-owner reauthentication keeps text, selected bitmap and crop controls in memory (22.076106ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ verifier UI-PHOTO-01: cancelling photo replacement restores saved asset, preserves other edits and does not upload (15.472123ms)
+react-test-renderer is deprecated. See https://react.dev/warnings/react-test-renderer
+✔ verifier UI-UNAVAILABLE-01: context failure shows CS2 public form metadata with optional FIO and disables all private actions (5.265428ms)
+✔ verifier UI-UNAVAILABLE-02: unknown Dis with failed context never falls back to CS2 or invents a profile (2.041048ms)
+✔ verifier NAME-01: optional FIO, exact literal ??, three suffixes and named Unicode persist in S3 (503.678245ms)
+✔ verifier CAS-01: deterministic interleaving reserves distinct names without overwriting or losing either profile (184.317314ms)
+✔ verifier SAVE-01: pre-commit network loss is unknown, exact retry commits once and stale updates cannot overwrite (92.556389ms)
+✔ verifier SAVE-02: lost photo-create and state-CAS acknowledgements resolve from stored bytes/receipt (126.487404ms)
+✔ verifier AUTH-01: equal provider subjects stay separate; confirmed linkage preserves owner; replay/state swap deny (68.979231ms)
+✔ verifier PRIV-01: saved photos remain private, another owner cannot claim asset, and logout/expiry revoke access (159.714083ms)
+✔ verifier DATA-01: one profile across disciplines, account replacement scoped and forged protected fields reject atomically (122.318686ms)
+✔ verifier DATA-02: Steam identifier type must remain string; numeric IDs reject rather than silently lose precision (80.048852ms)
+✔ verifier PHOTO-01: EXIF orientation is applied before square crop and stripped from persisted derivative (111.862863ms)
+✔ verifier CALLER-01: actual frontend client and request projection complete session/upload/save/read/photo through HTTP (104.682688ms)
+ℹ tests 87
+ℹ suites 0
+ℹ pass 87
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7931.731586
+

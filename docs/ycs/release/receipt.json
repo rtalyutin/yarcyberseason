@@ -1,0 +1,41 @@
+{
+  "original": {
+    "web": "81c27b0955ed53b1e25b5ffe14d5c2372fdcb003",
+    "api": "527718d5030b4fa78fc7b15969a9730ad115edb1"
+  },
+  "revisions": {
+    "web": "c7b5e1a20979eada8630c3746f97069618c426e1",
+    "api": "1a52c528103373ed6bb6dbc5612a2232bf5882b7"
+  },
+  "checkedAt": "2026-12-12T07:07:47.049Z",
+  "environment": {
+    "node": "v24.22.1",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "dataset": {
+    "format": 1,
+    "catalogRevision": 1,
+    "revision": "dfac94f80d848842b2ee196f7ce1d28b23ed434c5c8d3458b2cbd113521dd5e5",
+    "sequence": 1,
+    "generatedAt": "2026-12-12T09:00:00.000Z",
+    "freshness": "archive",
+    "events": 8,
+    "matches": 180
+  },
+  "dirty": false,
+  "version": "1.6.0",
+  "contract": "25d014e5afef25c55bce4fba62d367127c4e1a1ef5f35cd0899b92bb2d2ea5ba",
+  "examples": "5d210ea74235fc78ebbef9c103e32ea839f199bbda5c18abf8e4ad38796a0991",
+  "source": "328809be7c4044f38945530bec7cc742ab94b7ab0d30b6029ca689980e49d224",
+  "snapshot": "ef007833d06ae897ddd4da9755a24f069febbe05957684a5bc4bd86756af4197",
+  "matrix": "69576d69339404018d54434a2f44925a19744ded8f6ef8d5dd9474c36a93185e",
+  "accessibility": "8bbeed4e8104d5b1a9d34c911a55e8ba75637fee507b92de97787fd7f1e2063c",
+  "features": "7e7442586828cc753a2725234e3a561db337e6a34c6d50b3d3d779fd3ff97c55",
+  "privacy": "374c89672cc43582c118f6e9150aa8cf28da53b714df055c7fdaae3058160a53",
+  "price": "95ab19fc820dc8fef3a425eca9f6b4174a6ca8cd08bde6c8ea9d7a674aad429c",
+  "migration": "1f25f0eb455b709cbb7948867489a89314db53f9a0c3cdd093ef4b8997ba2512",
+  "contrast": "49f8a197375933fab206b9805f076570fcb255902c1ab7093c39ad2186c2706c",
+  "manifest": "6acce8af18e1f891973b06745318941488d5b8d242e397de762a03a530a381f8",
+  "collector": "a65c85ae769d00f9f99c7d4c9f4d8d488254c544bc8538ce3cb90b61ce14f738"
+}

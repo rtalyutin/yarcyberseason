@@ -1,0 +1,20 @@
+
+> telegram-story-publisher@0.18.0 build
+> npm run build --workspace=shared-workspace-backend && tsc -p tsconfig.build.json && node scripts/check-dashboard-assets.mjs && node scripts/check-ycs-dota-assets.mjs && node scripts/check-ycs-player-intake-assets.mjs
+
+
+> shared-workspace-backend@1.1.0 build
+> npm run build --workspace=shared-workspace-ui && tsc -p tsconfig.json && node scripts/build-info.mjs
+
+
+> shared-workspace-ui@1.1.0 build
+> node scripts/build.mjs
+
+WORKSPACE_UI 840526 bytes
+WORKSPACE_BUILD version=1.1.0 source_digest=01584bcf0d6942e0a20a0793dba9d10bc17a6d8b710c2b14480c9ac2cb0679e7
+YCS_DOTA_ASSETS_VALID
+YCS_CAPTAIN_ASSETS_VALID
+YCS_MATCH_MEDIA_ASSETS_VALID
+YCS_LCE_ASSETS_VALID
+YCS_PLAYER_INTAKE_ASSETS_VALID
+

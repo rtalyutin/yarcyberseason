@@ -1,0 +1,180 @@
+{
+  "files": 26,
+  "different": [
+    "backend/captain-service.mjs",
+    "src/lib/organizer-table.js",
+    "src/lib/tournament.js",
+    "src/data/teams.json",
+    "src/data/tournaments/cs2-lce-november-2026.json"
+  ],
+  "client": {
+    "revision": "81c27b0955ed53b1e25b5ffe14d5c2372fdcb003",
+    "schemaVersion": 1,
+    "matches": 47,
+    "keys": [
+      "dota-autumn-swiss-r1-01",
+      "dota-autumn-swiss-r1-02",
+      "dota-autumn-swiss-r1-03",
+      "dota-autumn-swiss-r1-04",
+      "dota-autumn-swiss-r1-05",
+      "dota-autumn-swiss-r1-06",
+      "dota-autumn-swiss-r1-07",
+      "dota-autumn-swiss-r1-08",
+      "dota-autumn-swiss-r2-01",
+      "dota-autumn-swiss-r2-02",
+      "dota-autumn-swiss-r2-03",
+      "dota-autumn-swiss-r2-04",
+      "dota-autumn-swiss-r2-05",
+      "dota-autumn-swiss-r2-06",
+      "dota-autumn-swiss-r2-07",
+      "dota-autumn-swiss-r2-08",
+      "dota-autumn-swiss-r3-01",
+      "dota-autumn-swiss-r3-02",
+      "dota-autumn-swiss-r3-03",
+      "dota-autumn-swiss-r3-04",
+      "dota-autumn-swiss-r3-05",
+      "dota-autumn-swiss-r3-06",
+      "dota-autumn-swiss-r3-07",
+      "dota-autumn-swiss-r3-08",
+      "dota-autumn-swiss-r4-01",
+      "dota-autumn-swiss-r4-02",
+      "dota-autumn-swiss-r4-03",
+      "dota-autumn-swiss-r4-04",
+      "dota-autumn-swiss-r4-05",
+      "dota-autumn-swiss-r4-06",
+      "dota-autumn-swiss-r5-01",
+      "dota-autumn-swiss-r5-02",
+      "dota-autumn-swiss-r5-03",
+      "final-1",
+      "lower-1",
+      "lower-2",
+      "lower-3",
+      "lower-4",
+      "lower-5",
+      "lower-6",
+      "upper-1",
+      "upper-2",
+      "upper-3",
+      "upper-4",
+      "upper-5",
+      "upper-6",
+      "upper-7"
+    ],
+    "linked": 8,
+    "addresses": 9,
+    "planned": 8,
+    "links": {
+      "dota-autumn-swiss-r1-04": [
+        [
+          "twitch",
+          "https://www.twitch.tv/yarcyberseason"
+        ],
+        [
+          "vk",
+          "https://vk.com/yarcyberseason"
+        ]
+      ],
+      "dota-autumn-swiss-r2-04": [
+        [
+          "twitch",
+          "https://www.twitch.tv/yourapriltears"
+        ]
+      ],
+      "dota-autumn-swiss-r2-02": [
+        [
+          "twitch",
+          "https://www.twitch.tv/YarCyberSeason"
+        ]
+      ],
+      "dota-autumn-swiss-r4-04": [
+        [
+          "twitch",
+          "https://www.twitch.tv/YarCyberSeason"
+        ]
+      ],
+      "upper-1": [
+        [
+          "twitch",
+          "https://www.twitch.tv/YarCyberSeason"
+        ]
+      ],
+      "upper-4": [
+        [
+          "twitch",
+          "https://www.twitch.tv/YarCyberSeason"
+        ]
+      ],
+      "upper-3": [
+        [
+          "twitch",
+          "https://www.twitch.tv/YarCyberSeason"
+        ]
+      ],
+      "dota-autumn-swiss-r5-03": [
+        [
+          "twitch",
+          "https://www.twitch.tv/YarCyberSeason"
+        ]
+      ]
+    }
+  },
+  "server": {
+    "revision": "527718d5030b4fa78fc7b15969a9730ad115edb1",
+    "schemaVersion": 1,
+    "matches": 47,
+    "keys": [
+      "dota-autumn-swiss-r1-01",
+      "dota-autumn-swiss-r1-02",
+      "dota-autumn-swiss-r1-03",
+      "dota-autumn-swiss-r1-04",
+      "dota-autumn-swiss-r1-05",
+      "dota-autumn-swiss-r1-06",
+      "dota-autumn-swiss-r1-07",
+      "dota-autumn-swiss-r1-08",
+      "dota-autumn-swiss-r2-01",
+      "dota-autumn-swiss-r2-02",
+      "dota-autumn-swiss-r2-03",
+      "dota-autumn-swiss-r2-04",
+      "dota-autumn-swiss-r2-05",
+      "dota-autumn-swiss-r2-06",
+      "dota-autumn-swiss-r2-07",
+      "dota-autumn-swiss-r2-08",
+      "dota-autumn-swiss-r3-01",
+      "dota-autumn-swiss-r3-02",
+      "dota-autumn-swiss-r3-03",
+      "dota-autumn-swiss-r3-04",
+      "dota-autumn-swiss-r3-05",
+      "dota-autumn-swiss-r3-06",
+      "dota-autumn-swiss-r3-07",
+      "dota-autumn-swiss-r3-08",
+      "dota-autumn-swiss-r4-01",
+      "dota-autumn-swiss-r4-02",
+      "dota-autumn-swiss-r4-03",
+      "dota-autumn-swiss-r4-04",
+      "dota-autumn-swiss-r4-05",
+      "dota-autumn-swiss-r4-06",
+      "dota-autumn-swiss-r5-01",
+      "dota-autumn-swiss-r5-02",
+      "dota-autumn-swiss-r5-03",
+      "final-1",
+      "lower-1",
+      "lower-2",
+      "lower-3",
+      "lower-4",
+      "lower-5",
+      "lower-6",
+      "upper-1",
+      "upper-2",
+      "upper-3",
+      "upper-4",
+      "upper-5",
+      "upper-6",
+      "upper-7"
+    ],
+    "linked": 0,
+    "addresses": 0,
+    "planned": 1,
+    "links": {}
+  }
+}
+

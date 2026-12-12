@@ -1,0 +1,9 @@
+
+> telegram-story-publisher@0.18.0 check:workspace
+> npm run typecheck --workspace=shared-workspace-backend
+
+
+> shared-workspace-backend@1.1.0 typecheck
+> tsc --noEmit
+
+

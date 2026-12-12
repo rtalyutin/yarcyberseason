@@ -1,5 +1,5 @@
 import { datedFallback } from '../../lib/legacy-season.js';
-import { enabled, initialArchive } from '../../api/ycs/transport.js';
+import { enabled, initialArchive } from '../../api/ycs/flags.js';
 import { projectSnapshot, selectionOf } from '../../api/ycs/projection.js';
 import tanks from "./mir-tankov-3x3-2026.json" with { type: "json" };
 import registry from '../teams.json' with { type: 'json' };

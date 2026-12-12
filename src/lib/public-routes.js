@@ -1,4 +1,4 @@
-import { enabled } from '../api/ycs/transport.js';
+import { enabled } from '../api/ycs/flags.js';
 import { sections } from './community-routes.js';
 import { preparationPath } from './preparation.js';
 import { casterSchoolPath } from './caster-school.js';

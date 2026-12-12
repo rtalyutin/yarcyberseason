@@ -1,11 +1,10 @@
 import { routes } from './routes.js';
 
-export const apiBase = (
-  import.meta.env?.VITE_YCS_ORGS_API_URL || 'https://rtalyutin-tg-mcp-4776.twc1.net'
-).replace(/\/+$/, '');
-export const enabled = typeof __YCS_V1__ !== 'undefined' && __YCS_V1__;
-export const quoteEnabled = import.meta.env?.VITE_YCS_QUOTE === '1';
-export const initialArchive = typeof __YCS_ARCHIVE__ === 'undefined' ? null : __YCS_ARCHIVE__;
+import { apiOrigin, originalOrigin } from './origin.js';
+
+export const apiBase = typeof __YCS_API_ORIGIN__ === 'undefined' ? originalOrigin : __YCS_API_ORIGIN__;
+export { enabled, initialArchive } from './flags.js';
+export const quoteEnabled = typeof __YCS_QUOTE__ !== 'undefined' && __YCS_QUOTE__;
 const legacy = new Set(['login', 'logout', 'matches', 'media', 'lce-results', 'captains']);
 export const failure = (code, status = 0, extra = {}) =>
   Object.assign(new Error(code), { code, status, ...extra });
@@ -28,16 +27,7 @@ function safeResponse(value) {
   }
 }
 function address(path, query, base) {
-  const root = new URL(base);
-  if (
-    root.origin !== base ||
-    !(
-      root.protocol === 'https:' ||
-      (root.protocol === 'http:' && ['127.0.0.1', 'localhost'].includes(root.hostname))
-    )
-  )
-    throw failure('invalid_origin');
-  const url = new URL(path, root);
+  const url = new URL(path, apiOrigin(base));
   for (const [key, value] of Object.entries(query || {}))
     if (value != null && value !== '') url.searchParams.set(key, value);
   return url.href;

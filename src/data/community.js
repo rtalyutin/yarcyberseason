@@ -1,4 +1,4 @@
-import { enabled } from '../api/ycs/transport.js';
+import { enabled } from '../api/ycs/flags.js';
 import { withParticipants } from '../api/ycs/registry.js';
 import { tournaments } from './tournaments/index.js';
 import registry from './teams.json' with { type: 'json' };

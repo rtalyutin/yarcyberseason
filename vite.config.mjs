@@ -2,7 +2,8 @@ import { standardTextFaces } from './scripts/ycs-fonts.mjs';
 import {reviewEnabled,reviewArt} from './scripts/ycs-review.mjs';
 import { archive, archiveVersion, migrated, stripUnverifiedLinks } from './scripts/ycs-archive.mjs';
 import { regulationReady } from './scripts/tanks-regulation.mjs';
-import { defineConfig } from "vite";
+import { defineConfig, loadEnv } from "vite";
+import { apiOrigin } from './src/api/ycs/origin.js';
 import react from "@vitejs/plugin-react";
 import { createWebMcpDataVersion } from './scripts/data-version.mjs';
 
@@ -10,8 +11,17 @@ import { createWebMcpDataVersion } from './scripts/data-version.mjs';
 const dataVersion = archiveVersion || createWebMcpDataVersion();
 const buildGeneratedAt = process.env.YCS_BUILD_GENERATED_AT || new Date().toISOString();
 
-export default defineConfig({
+function publicSettings(mode) {
+  const values = loadEnv(mode, process.cwd(), 'VITE_YCS_');
+  return {
+    __YCS_API_ORIGIN__: JSON.stringify(apiOrigin(values.VITE_YCS_ORGS_API_URL || undefined)),
+    __YCS_QUOTE__: JSON.stringify(values.VITE_YCS_QUOTE === '1'),
+  };
+}
+
+export default defineConfig(({mode}) => ({
   define: {
+    ...publicSettings(mode),
     __YCS_DESIGN_REVIEW__: JSON.stringify(reviewEnabled),
     __YCS_V1__: JSON.stringify(migrated),
     __YCS_ARCHIVE__: JSON.stringify(archive),
@@ -35,4 +45,4 @@ export default defineConfig({
   },
   css: { postcss: { plugins: [standardTextFaces()] } },
   plugins: [reviewArt(),stripUnverifiedLinks(),react()],
-});
+}));

@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { archiveSnapshot, verifyContract } from '../scripts/ycs-contract.mjs';
 import { createClient } from '../src/api/ycs/transport.js';
+import { apiOrigin, originalOrigin } from '../src/api/ycs/origin.js';
 import { archiveOf, readOrganizer, readSnapshot } from '../src/api/ycs/client.js';
 import { projectSnapshot, selectionOf } from '../src/api/ycs/projection.js';
 import { getMatchBroadcastLinks } from '../src/lib/broadcast-links.js';
@@ -56,6 +57,23 @@ test('ARCH-04–05 • reproducible OpenAPI declarations, examples and private b
   assert.equal(closed.tournaments[0].id, 'pilot');
   const empty = await readOrganizer({ token }, mock(examples.empty).client, true);
   assert.equal(empty.tournaments[0].empty, true);
+});
+test('Q11 • WEB accepts an HTTPS API origin or the isolated loopback stand and never echoes rejected settings', async () => {
+  assert.equal(apiOrigin(), originalOrigin);
+  assert.equal(apiOrigin('http://127.0.0.1:4174/'), 'http://127.0.0.1:4174');
+  assert.equal(apiOrigin('https://api.example.org/'), 'https://api.example.org');
+  for (const base of [
+    'http://api.example.org',
+    'https://fixture:synthetic@example.org',
+    'https://api.example.org?synthetic',
+    'https://example.org/secret',
+    'x:synthetic',
+    'https://api.example.org#synthetic',
+  ]) {
+    assert.throws(() => apiOrigin(base), { message: 'invalid_origin' });
+    const isolated = createClient({ base, fetcher: () => assert.fail('Unexpected outbound request') });
+    await assert.rejects(isolated.legacy('login', { body: {} }), { message: 'invalid_origin' });
+  }
 });
 test('Q13 • new event needs no new local template, support zero fixtures and a second channel', async () => {
   const empty = await readSnapshot(route, undefined, mock(examples.empty).client);

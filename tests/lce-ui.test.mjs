@@ -43,7 +43,7 @@ test('public client keeps a confirmed revision on outage, stale response and con
 });
 
 test('runtime results keep current team names and logos without changing scores', async()=>{
-  const vite=await createServer({configFile:false,server:{middlewareMode:true,preTransformRequests:false,hmr:false},appType:'custom'});
+  const vite=await createServer({configFile:false,optimizeDeps:{noDiscovery:true,include:[]},server:{middlewareMode:true,preTransformRequests:false,hmr:false},appType:'custom'});
   try {
     const {updateLceTournament,getTournament}=await vite.ssrLoadModule('/src/data/tournaments/index.js');
     const snapshot=structuredClone(baseline);

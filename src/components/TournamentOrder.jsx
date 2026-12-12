@@ -13,7 +13,8 @@ import {
   Handshake,
   Buildings,
 } from '@phosphor-icons/react';
-import { client, enabled } from '../api/ycs/transport.js';
+import { flushSync } from 'react-dom';
+import { client, quoteEnabled } from '../api/ycs/transport.js';
 import {
   games,
   modes,
@@ -51,46 +52,89 @@ function usePrice(choice) {
   const key = choice && estimate(choice) ? orderCode(choice) : '';
   const [last, remember] = useState(null);
   useEffect(() => {
-    if (!key || !enabled) {
+    if (!key || !quoteEnabled) {
       remember(null);
       return;
     }
-    const connection = new AbortController();
     const current = JSON.parse(key);
-    let timer;
-    remember({ key, status: 'pending' });
-    client
-      .public('quote', {
-        body: current,
-        signal: AbortSignal.any([connection.signal, AbortSignal.timeout(12000)]),
-      })
-      .then((result) => {
-        if (connection.signal.aborted) return;
+    let timer, pending, validUntil;
+    function cancel() {
+      pending?.abort();
+      pending = undefined;
+      validUntil = undefined;
+      clearTimeout(timer);
+    }
+    function expire() {
+      clearTimeout(timer);
+      if (!validUntil) return;
+      const remaining = validUntil - Date.now();
+      if (remaining <= 0) {
+        validUntil = undefined;
+        remember({ key, status: 'unavailable' });
+      } else timer = setTimeout(expire, Math.min(remaining, 2147483647));
+    }
+    function suspend() {
+      cancel();
+      flushSync(() => remember({ key, status: 'unavailable' }));
+    }
+    async function read() {
+      if (document.visibilityState === 'hidden' || pending) return;
+      if (navigator.onLine === false) {
+        cancel();
+        remember({ key, status: 'unavailable' });
+        return;
+      }
+      cancel();
+      const request = (pending = new AbortController());
+      remember({ key, status: 'pending' });
+      try {
+        const result = await client.public('quote', {
+          body: current,
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(12000)]),
+        });
+        if (request.signal.aborted) return;
         const price = permittedQuote(result);
         if (!price) {
           remember({ key, status: result?.status === 'individual' ? 'individual' : 'unavailable' });
           return;
         }
         remember({ key, status: 'ready', price });
-        function expire() {
-          if (connection.signal.aborted) return;
-          const remaining = Date.parse(price.validUntil) - Date.now();
-          if (remaining <= 0) remember({ key, status: 'unavailable' });
-          else timer = setTimeout(expire, Math.min(remaining, 2147483647));
-        }
+        validUntil = Date.parse(price.validUntil);
         expire();
-      })
-      .catch(() => {
-        if (!connection.signal.aborted) remember({ key, status: 'unavailable' });
-      });
+      } catch {
+        if (!request.signal.aborted) remember({ key, status: 'unavailable' });
+      } finally {
+        if (pending === request) pending = undefined;
+      }
+    }
+    const resume = (event) => {
+      if (event.persisted || event.type === 'online') read();
+      else expire();
+    };
+    const visibility = () => (document.visibilityState === 'hidden' ? suspend() : read());
+    // Only the five public choices can be repeated after an outage or page restore.
+    // The local note stays in React state and is never part of a price request.
+    window.addEventListener('focus', expire);
+    window.addEventListener('offline', suspend);
+    window.addEventListener('online', resume);
+    window.addEventListener('pagehide', suspend);
+    window.addEventListener('pageshow', resume);
+    document.addEventListener('visibilitychange', visibility);
+    read();
     return () => {
-      connection.abort();
-      clearTimeout(timer);
+      cancel();
+      window.removeEventListener('focus', expire);
+      window.removeEventListener('offline', suspend);
+      window.removeEventListener('online', resume);
+      window.removeEventListener('pagehide', suspend);
+      window.removeEventListener('pageshow', resume);
+      document.removeEventListener('visibilitychange', visibility);
     };
   }, [key]);
   if (!key) return { status: 'individual' };
-  if (!enabled) return { status: 'manual' };
-  return last?.key === key ? last : { status: 'pending' };
+  if (!quoteEnabled) return { status: 'manual' };
+  if (last?.key !== key) return { status: 'pending' };
+  return last.price && !permittedQuote(last.price) ? { status: 'unavailable' } : last;
 }
 const amountLabels = {
   pending: 'Уточняем стоимость…',

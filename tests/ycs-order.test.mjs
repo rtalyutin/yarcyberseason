@@ -100,10 +100,18 @@ test('PRICE • exact formatting, no zero, expired or inverted estimate in the p
   for (const patch of [
     { amount: '0.00' },
     { amount: 'Infinity' },
+    { terms: [] },
+    { terms: ' ' },
+    { version: {} },
+    { version: 'a/b' },
+    { internalCost: '5' },
+    { lower: '0.2', upper: '2' },
     { currency: 'USD' },
     { preliminary: false },
     { status: 'range', lower: '50', upper: '2' },
   ])
     assert.equal(permittedQuote({ ...price, ...patch }, now), null);
-  assert.ok(permittedQuote({ ...price, status: 'range', lower: '1.1', upper: '2' }, now));
+  const { amount, ...terms } = price;
+  assert.equal(permittedQuote({ ...terms, status: 'range', lower: '1.01', upper: '1' }, now), null);
+  assert.ok(permittedQuote({ ...terms, status: 'range', lower: '1.1', upper: '2' }, now));
 });

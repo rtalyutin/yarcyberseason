@@ -112,11 +112,24 @@ export function permittedQuote(quote, now = Date.now()) {
     !quote ||
     quote.currency !== 'RUB' ||
     quote.preliminary !== true ||
+    typeof quote.validUntil !== 'string' ||
     !(Date.parse(quote.validUntil) > now) ||
-    !quote.terms ||
-    !quote.version
+    typeof quote.terms !== 'string' ||
+    !quote.terms.trim() ||
+    typeof quote.version !== 'string' ||
+    !/^[a-z0-9][a-z0-9-]{0,127}$/.test(quote.version)
   )
     return null;
+  const fields = [
+    'status',
+    'version',
+    'currency',
+    'terms',
+    'preliminary',
+    'validUntil',
+    ...(quote.status === 'amount' ? ['amount'] : ['lower', 'upper']),
+  ];
+  if (Object.keys(quote).some((key) => !fields.includes(key))) return null;
   if (quote.status === 'amount' && amount(quote.amount)) return quote;
   const minor = (s) => BigInt(s.split('.')[0]) * 100n + BigInt((s.split('.')[1] || '').padEnd(2, '0'));
   if (

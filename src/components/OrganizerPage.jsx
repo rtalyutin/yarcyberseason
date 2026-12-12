@@ -9,7 +9,7 @@ import OrganizerCaptains from './OrganizerCaptains.jsx';
 import OrganizerMedia from './OrganizerMedia.jsx';
 import '../organizer.css';
 
-import { client, enabled as migrated } from '../api/ycs/transport.js';
+import { client, enabled as migrated, quoteEnabled } from '../api/ycs/transport.js';
 import { readOrganizer } from '../api/ycs/client.js';
 const deskSections={
   hall:{label:'Зал славы',Component:lazy(()=>import('./OrganizerHall.jsx'))},
@@ -109,12 +109,15 @@ export default function OrganizerPage() {
     };
   }, [token, expiresAt]);
   useEffect(() => {
-    if (!token || !migrated) return;
+    if (!token || !(migrated || quoteEnabled)) return;
     const controller = new AbortController();
     const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]);
     client.private('capabilities', { token, signal }).then(value => {
       if (!controller.signal.aborted) {
-        setFeatures(value);
+        setFeatures(migrated ? value : {
+          available: value.available.filter(item => item === 'quote'),
+          blocked: value.blocked.filter(item => item.section === 'quote')
+        });
         setFeaturesUnavailable(false);
       }
     }).catch(error => {
@@ -254,8 +257,8 @@ export default function OrganizerPage() {
           {data && <small>Получено {new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit' }).format(new Date(data.generatedAt))} МСК</small>}
         </div>
       </section>
-      {migrated && featuresUnavailable && <p role="status" className="orgs-notice">Дополнительные разделы недоступны. Проверьте подключение и CFG-API, затем обновите таблицу.</p>}
-      {migrated && features?.blocked.length>0 && <details className="orgs-notice">
+      {(migrated || quoteEnabled) && featuresUnavailable && <p role="status" className="orgs-notice">Дополнительные разделы недоступны. Проверьте подключение и CFG-API, затем обновите таблицу.</p>}
+      {(migrated || quoteEnabled) && features?.blocked.length>0 && <details className="orgs-notice">
         <summary>Разделы, ожидающие согласования</summary>
         <ul>{features.blocked.map(({section,reason})=><li key={section}>{{season:'Автоматический выбор события',points:'Личный зачёт',requests:'Поиск команды',identities:'Игроки и команды',rankings:'Рейтинги',stories:'Истории',media:'Видеотека',hall:'Зал славы',achievements:'Достижения',drafts:'Черновики ИИ',quote:'Расчёт цены'}[section]||section} · {reason}</li>)}</ul>
       </details>}

@@ -1,3 +1,4 @@
+import { legacyServer, previousAuth } from './ycs-legacy.mjs';
 import { chromium } from 'playwright-core';
 import assert from 'node:assert/strict';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
@@ -20,7 +21,6 @@ const load = (root, name) => import(pathToFileURL(join(root, name)).href);
 const { demonstration } = await load(apiRoot, 'test/ycs-stand.ts');
 const origin = 'http://127.0.0.1:4173',
   api = 'http://127.0.0.1:4174';
-const previousAuth = { login: 'local-fixture', password: 'isolated-test-only' };
 const dota = 'dota2-autumn-2026',
   target = '/tournaments/pilot/matches/upper-1';
 const expected = JSON.parse(await readFile(join(apiRoot, 'docs/ycs/baseline.json'))).client;
@@ -31,49 +31,6 @@ const prepare = () => demonstration(catalogInput(1), { origin, port: 4174, compi
 const capture = async (page, name) =>
   page.screenshot({ path: join(out, name + '.png'), animations: 'disabled' });
 await mkdir(out, { recursive: true });
-async function previousServer() {
-  const { startYcsCaptainRuntime } = await load(oldApi, 'dist/ycs-captain/runtime.js');
-  const { startStartupHttpListener } = await load(oldApi, 'dist/startup-http.js');
-  const { createOrganizerHandler, createOrganizerDataSource } = await load(
-    oldApi,
-    'ycs-dota/backend/organizer-api.mjs',
-  );
-  const { createCaptainHandler } = await load(oldApi, 'ycs-dota/backend/captain-api.mjs');
-  const env = {
-    YCS_CAPTAIN_ENABLED: 'true',
-    YCS_CAPTAIN_BOT_ID: '12345',
-    YCS_CAPTAIN_ENCRYPTION_KEY: '12'.repeat(32),
-    AWS_ACCESS_KEY_ID: 'isolated',
-    AWS_SECRET_ACCESS_KEY: 'isolated',
-    YCS_ORGS_ALLOWED_ORIGIN: origin,
-    YCS_ORGS_LOGIN: previousAuth.login,
-    YCS_ORGS_PASSWORD: previousAuth.password,
-  };
-  const getData = createOrganizerDataSource({
-    fetcher: async () => new Response(null, { status: 404 }),
-    lceService: { read: async () => null },
-  });
-  const runtime = await startYcsCaptainRuntime({
-    env,
-    loadDependencies: async () => ({
-      createCaptainService: () => ({
-        captain: async () => null,
-        organizer: async () => ({ revision: 0, bindings: [], teams: [], matches: [] }),
-        cleanup: async () => null,
-      }),
-      createCaptainHandler,
-      createOrganizerHandler: (options) => createOrganizerHandler({ ...options, getData }),
-      startCaptainCleanupWorker: () => ({ state: { status: 'idle' }, stop: async () => {} }),
-    }),
-  });
-  const listener = await startStartupHttpListener(4174, undefined, runtime.apiRoute);
-  return {
-    close: async () => {
-      await listener.close();
-      await runtime.stop();
-    },
-  };
-}
 async function inspectClient(server) {
   const transport = createClient({ base: api });
   const path = '/tournaments/' + dota + '/matches/dota-autumn-swiss-r1-04';
@@ -145,7 +102,7 @@ async function runPair(newWeb, newApi) {
     port: 4173,
   });
   const stand = newApi ? await prepare() : null;
-  const backend = newApi ? await stand.start() : await previousServer();
+  const backend = newApi ? await stand.start() : await legacyServer(oldApi, origin);
   const errors = [],
     calls = [];
   const context = await browser.newContext({

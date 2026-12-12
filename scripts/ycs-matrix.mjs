@@ -24,6 +24,8 @@ const run = (cwd, command, args, extra = {}) =>
     env: {
       ...process.env,
       VITE_YCS_V1: '0',
+      VITE_YCS_QUOTE: '0',
+      YCS_DESIGN_REVIEW: '0',
       VITE_YCS_ORGS_API_URL: 'http://127.0.0.1:4174',
       YCS_PUBLIC_SNAPSHOT: '',
       ...extra,
@@ -74,8 +76,10 @@ try {
 }
 const build = (vars = {}) => run(root, 'npm', ['run', 'build'], vars);
 try {
+  build({ VITE_YCS_QUOTE: '1' });
+  run(root, 'node', ['scripts/ycs-quote-pair.mjs', api, previousApi, join(previousWeb, 'dist/client'), out]);
   build({ VITE_YCS_V1: '1' });
-  build({ VITE_YCS_V1: '1', YCS_PUBLIC_SNAPSHOT: file });
+  build({ VITE_YCS_V1: '1', VITE_YCS_QUOTE: '1', YCS_PUBLIC_SNAPSHOT: file });
   run(root, 'node', ['scripts/ycs-pair.mjs', api, previousApi, join(previousWeb, 'dist/client'), out]);
   // Use a new local database and the compiled API for product QA. Only aggregate
   // checks are retained. The test screenshots stay in the local scratch area.
@@ -98,6 +102,7 @@ const receipt = {
   matrix: await hashOf(join(out, 'matrix.json')),
   features: await hashOf(join(out, 'features.json')),
   privacy: await hashOf(join(out, 'privacy.json')),
+  price: await hashOf(join(out, 'price.json')),
   migration: await hashOf(join(out, 'import.json')),
   manifest: await hashOf(join(api, 'ycs-dota/captain-manifest.json')),
 };

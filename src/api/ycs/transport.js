@@ -4,6 +4,7 @@ export const apiBase = (
   import.meta.env?.VITE_YCS_ORGS_API_URL || 'https://rtalyutin-tg-mcp-4776.twc1.net'
 ).replace(/\/+$/, '');
 export const enabled = typeof __YCS_V1__ !== 'undefined' && __YCS_V1__;
+export const quoteEnabled = import.meta.env?.VITE_YCS_QUOTE === '1';
 export const initialArchive = typeof __YCS_ARCHIVE__ === 'undefined' ? null : __YCS_ARCHIVE__;
 const legacy = new Set(['login', 'logout', 'matches', 'media', 'lce-results', 'captains']);
 export const failure = (code, status = 0, extra = {}) =>

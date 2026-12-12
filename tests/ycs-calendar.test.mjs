@@ -1,11 +1,35 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { matchPhaseLabel, getTournamentModel } from '../src/lib/tournament.js';
+import { flattenMatches, matchKey } from '../src/lib/community.js';
+import { getMatchdayModel } from '../src/lib/matchday.js';
 import { getNavigationTournament, getSiteNavigation } from '../src/lib/site-navigation.js';
 import { calendarFilters, calendarModel, outcomeText } from '../src/lib/season-calendar.js';
 import { homeSeason, registrationLink, timeRemaining } from '../src/lib/home-season.js';
 import { datedFallback } from '../src/lib/legacy-season.js';
 import { readFilters, writeFilters } from '../src/lib/public-search.js';
 import { tournaments } from '../src/data/tournaments/index.js';
+test('CAL • preserve the tour and group on flat stages, including match cards and matchday', () => {
+  const fixtures = new Map(flattenMatches(tournaments).map((m) => [matchKey(m.tournamentId, m.id), m]));
+  assert.equal(fixtures.size, 180);
+  for (const t of tournaments) {
+    for (const game of getTournamentModel(t).matches) {
+      const fixture = fixtures.get(matchKey(t.id, game.id));
+      for (const field of ['stageId', 'stageTitle', 'roundId', 'roundTitle'])
+        assert.equal(fixture[field], game[field], t.id + '/' + game.id + '.' + field);
+    }
+    for (const game of getMatchdayModel(t).matches) {
+      const fixture = fixtures.get(matchKey(t.id, game.id));
+      assert.equal(game.roundId, fixture.roundId);
+      if (game.stage && game.stageId === 'group-matches') assert.equal(game.roundTitle, game.stage);
+    }
+  }
+  const first = fixtures.get('dota2-main-2026/dota-main-group-01');
+  assert.equal(first.roundTitle, 'Тур 1 · Группа A');
+  const same = { stageTitle: 'Группа', roundTitle: 'Группа ', bestOf: 'BO3' };
+  assert.equal(matchPhaseLabel(same), 'Группа');
+  assert.equal(matchPhaseLabel(same, true), 'Группа · BO3');
+});
 const now = Date.parse('2026-12-12T23:59:00+03:00');
 const demo = [
   { id: 'one', disciplineId: 'dota2' },

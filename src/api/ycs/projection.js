@@ -48,7 +48,7 @@ export function eventView(event, fixtures, template) {
         stage: m.roundTitle,
         score1: m.sourceScore?.[0],
         score2: m.sourceScore?.[1],
-        winner: m.winnerTeamId ? (m.winnerTeamId === m.team1Id ? m.team1 : m.team2) : null,
+        winner: m.resultConfirmed && m.winnerSide ? m['team' + m.winnerSide] : null,
         broadcastLinks: Object.fromEntries(m.broadcast.links.map((l) => [l.platform, l.href])),
         authoritative: true,
       }));

@@ -67,6 +67,9 @@ for (const row of matrix) {
   assert.equal(row.links, row.pair.endsWith('-new') ? 9 : 0);
 }
 assert.deepEqual(matrix.at(-1).public, { keys: 47, linked: 8, channels: 9 });
+assert.equal(matrix.at(-1).rendered.cards, receipt.dataset.matches);
+assert.equal(matrix.at(-1).rendered.calendar, receipt.dataset.matches);
+assert.equal(matrix.at(-1).rendered.matchday, receipt.dataset.matches);
 assert.equal(matrix.at(-1).rollback, 'revocation persisted');
 assert.equal(matrix.at(-1).result, 'pilot/upper-1 · 2:1');
 const quotes = json('price');

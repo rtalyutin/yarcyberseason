@@ -1,5 +1,5 @@
 // Public sporting data only. Published tournament rosters are separate from registration data.
-import { resultGroups } from './tournament.js';
+import { matchPhase, resultGroups } from './tournament.js';
 export const finishedStatuses = new Set(['completed', 'walkover', 'bye']);
 export const matchStates = {
   scheduled: 'Матч назначен', live: 'Идёт матч', completed: 'Матч завершён',
@@ -58,11 +58,11 @@ export function normalizeResult(match, discipline = '') {
 
 export function flattenMatches(tournaments) {
   return tournaments.flatMap((tournament) => (tournament.stages || []).flatMap((stage) =>
-    (stage.rounds || [{ matches: stage.matches || [], label: stage.title }]).flatMap((round) =>
+    (stage.rounds || [{ matches: stage.matches || [] }]).flatMap((round) =>
       (round.matches || []).filter((m) => m.published !== false && (m.team1 || m.team2)).map((match) => ({
         ...match, tournamentId: tournament.id, tournamentSlug: tournament.slug,
         tournamentTitle: tournament.title, discipline: tournament.discipline,
-        stageId: stage.id, stageTitle: stage.title, roundId: round.id || null, roundTitle: round.label || match.stage || stage.title,
+        ...matchPhase(stage, round, match),
       })),
     ),
   ));

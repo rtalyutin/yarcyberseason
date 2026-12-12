@@ -50,6 +50,9 @@ async function consistent(read, signal) {
   }
 }
 const id = (value) => typeof value === 'string' && /^[a-z0-9][a-z0-9-]{0,127}$/.test(value);
+const text = (value) => typeof value === 'string' && value.trim().length > 0;
+const distinctIds = (rows) =>
+  Array.isArray(rows) && rows.every((x) => id(x?.id)) && new Set(rows.map((x) => x.id)).size === rows.length;
 function checkCatalog(cat) {
   const events = new Set(),
     slugs = new Set();
@@ -58,7 +61,12 @@ function checkCatalog(cat) {
       !id(item?.tournamentId) ||
       !id(item.slug) ||
       !Array.isArray(item.aliases) ||
-      !Array.isArray(item.stages) ||
+      !distinctIds(item.stages) ||
+      item.stages.some(
+        (s) =>
+          !text(s.title) ||
+          (s.rounds !== null && (!distinctIds(s.rounds) || s.rounds.some((r) => !text(r.label)))),
+      ) ||
       !Array.isArray(item.logos) ||
       !item.dates ||
       !item.registration ||
@@ -85,15 +93,54 @@ function checkCatalog(cat) {
   )
     throw failure('invalid_response');
 }
+const scorePair = (pair) =>
+  pair === null ||
+  (Array.isArray(pair) && pair.length === 2 && pair.every((n) => Number.isSafeInteger(n) && n >= 0));
+function consistentResult(m) {
+  if (
+    typeof m.resultConfirmed !== 'boolean' ||
+    typeof m.technical !== 'boolean' ||
+    !['scheduled', 'live', 'completed', 'walkover', 'bye', 'postponed', 'cancelled', 'unknown'].includes(
+      m.status,
+    ) ||
+    !['rounds', 'series', 'technical', 'unknown'].includes(m.scoreKind) ||
+    ![m.score, m.sourceScore, m.series].every(scorePair)
+  )
+    return false;
+  if (!m.resultConfirmed)
+    return (
+      m.score === null &&
+      m.sourceScore === null &&
+      m.series === null &&
+      m.winnerSide === null &&
+      m.winnerTeamId === null &&
+      m.outcome === 'unknown' &&
+      !m.maps.length &&
+      !m.mapLinks.length
+    );
+  if (!['completed', 'walkover', 'bye'].includes(m.status) || ![null, 1, 2].includes(m.winnerSide))
+    return false;
+  if (['draw', 'double_no_show'].includes(m.outcome) && m.winnerSide !== null) return false;
+  if (m.technical && (m.maps.length || m.mapLinks.length || m.series !== null)) return false;
+  // The declared winner may lack a permanent team id. Never resolve an unrelated
+  // id to side two or infer a victor from the displayed map statistics.
+  return m.winnerTeamId === (m.winnerSide ? m['team' + m.winnerSide + 'Id'] : null);
+}
 function checkMatch(m, event) {
+  const stage = event?.stages.find((s) => s?.id === m?.stageId);
   if (
     !id(m?.matchId) ||
     !event ||
-    !event.stages.some((s) => s.id === m.stageId) ||
+    !stage ||
+    stage.title !== m.stageTitle ||
+    !text(m.roundTitle) ||
+    (m.roundId !== null && !id(m.roundId)) ||
+    (stage.rounds && !stage.rounds.some((r) => r.id === m.roundId && r.label === m.roundTitle)) ||
     m.disciplineId !== event.disciplineId ||
     m.seasonId !== event.seasonId ||
     !/^[a-f0-9]{64}$/.test(m.revision) ||
     !Array.isArray(m.broadcast?.links) ||
+    typeof m.broadcast.live !== 'boolean' ||
     !Array.isArray(m.casters) ||
     !Array.isArray(m.maps) ||
     !Array.isArray(m.mapLinks)
@@ -101,15 +148,15 @@ function checkMatch(m, event) {
     throw failure('invalid_response');
   const links = m.broadcast.links;
   if (
+    links.some((l) => !['twitch', 'vk'].includes(l?.platform) || typeof l.href !== 'string') ||
     new Set(links.map((l) => l.platform)).size !== links.length ||
-    links.some((l) => !['twitch', 'vk'].includes(l.platform) || typeof l.href !== 'string') ||
     (m.broadcast.live &&
       (!links.length ||
         m.status !== 'live' ||
         m.resultConfirmed ||
         m.technical ||
         event.freshness !== 'current')) ||
-    (m.resultConfirmed && ['scheduled', 'live', 'cancelled', 'postponed'].includes(m.status))
+    !consistentResult(m)
   )
     throw failure('invalid_response');
 }

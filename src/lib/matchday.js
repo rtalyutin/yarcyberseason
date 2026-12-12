@@ -1,4 +1,4 @@
-import { isArchive } from "./tournament.js";
+import { isArchive, matchPhase } from "./tournament.js";
 import { normalizeResult } from './community.js';
 import { getHomeBroadcastBoard } from './home-board.js';
 
@@ -35,10 +35,12 @@ export function completedDayLabel(count) {
 
 function stageMatches(stage, discipline) {
   if (!stage) return [];
-  const rounds = [...(stage.rounds || []), ...(stage.matches ? [{ id: stage.id, label: stage.title, matches: stage.matches }] : []),
+  const rounds = [...(stage.rounds || []), ...(stage.matches ? [{ matches: stage.matches }] : []),
     ...(stage.groups || []).filter((group) => group.matches)];
   return rounds.flatMap((round) => (round.matches || []).map((match) => ({
-    ...match, discipline, stageId: stage.id, roundId: round.id, roundTitle: roundTitles[round.id] || round.label || stage.title,
+    ...match, discipline, ...matchPhase(stage, round, match),
+    // Preserve the extended upper/lower bracket names in legacy matchday views.
+    ...(!match.authoritative && roundTitles[round.id] && { roundTitle: roundTitles[round.id] }),
   })));
 }
 

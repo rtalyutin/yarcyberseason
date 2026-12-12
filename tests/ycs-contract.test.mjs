@@ -201,6 +201,42 @@ test('ARCH-05 • refuse inconsistent or unsafe live data before updating the re
       s.selection.registration.push('absent');
     },
     (s) => {
+      s.events[0].stages.push(s.events[0].stages[0]);
+    },
+    (s) => {
+      s.matches[0].broadcast.links = [null];
+    },
+    (s) => {
+      s.matches[0].stageTitle = 'Другой этап';
+    },
+    (s) => {
+      s.events[0].stages[0].rounds = [{ id: 'alternative', label: 'Другая группа' }];
+    },
+    (s) => {
+      s.matches[0].winnerTeamId = 'beta';
+    },
+    (s) => {
+      s.matches[0].score = [2, 1];
+    },
+    (s) => {
+      Object.assign(s.matches[0], {
+        status: 'completed',
+        resultConfirmed: true,
+        outcome: 'played',
+        winnerSide: 1,
+        winnerTeamId: 'beta',
+      });
+    },
+    (s) => {
+      Object.assign(s.matches[0], {
+        status: 'completed',
+        resultConfirmed: true,
+        outcome: 'draw',
+        winnerSide: 1,
+        winnerTeamId: 'alpha',
+      });
+    },
+    (s) => {
       s.matches[0].seasonId = 'another';
     },
     (s) => {

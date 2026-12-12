@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight, CalendarBlank } from '@phosphor-icons/react';
 import { community } from '../data/community.js';
 import { catalogSnapshot, tournaments } from '../data/tournaments/index.js';
 import { calendarFilters, calendarModel, disciplineId, outcomeText } from '../lib/season-calendar.js';
+import { matchPhaseLabel } from '../lib/tournament.js';
 import { matchPath, matchStates } from '../lib/community.js';
 import { usePublicFilters } from '../lib/public-search.js';
 import { formatMatchday } from '../lib/matchday.js';
@@ -24,7 +25,7 @@ export function CalendarFixture({ item }) {
   const links = getMatchBroadcastLinks(m);
   const event = '/tournaments/' + t.slug;
   const info = outcomeText({ ...m, status });
-  const phase = [...new Set([m.stageTitle, m.roundTitle, m.bestOf].filter(Boolean))].join(' · ');
+  const phase = matchPhaseLabel(m, true);
   return (
     <article className="calendar-game" data-match={item.key}>
       <div className="calendar-date">

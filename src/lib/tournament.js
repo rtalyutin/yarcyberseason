@@ -61,6 +61,22 @@ export function displayMatchDate(match) {
   return match.dateDisplay || match.date || "Дата уточняется";
 }
 
+// Flat stages store the tour or group on each match. Nested rounds carry a
+// shared label. The public API already supplies the exact round in both cases.
+export function matchPhase(stage, round, match) {
+  return {
+    stageId: stage.id,
+    stageTitle: stage.title,
+    roundId: round.id || match.roundId || stage.id,
+    roundTitle: (match.authoritative && match.roundTitle) || round.label || match.stage || stage.title,
+  };
+}
+
+export function matchPhaseLabel(match, withFormat = false) {
+  const values = [match.stageTitle, match.roundTitle, withFormat && match.bestOf];
+  return [...new Set(values.filter(Boolean).map((text) => text.trim()).filter(Boolean))].join(" · ");
+}
+
 export function getTournamentModel(tournament, { includeEmptyMatches = false } = {}) {
   const stages = tournament.stages || [];
   const matches = stages.flatMap((stage) => {
@@ -68,9 +84,7 @@ export function getTournamentModel(tournament, { includeEmptyMatches = false } =
     return rounds.flatMap((round, roundIndex) => (round.matches || []).map((match, matchIndex) => ({
       ...match,
       key: `${stage.id}:${round.id || roundIndex}:${match.id || matchIndex}`,
-      stageId: stage.id,
-      stageTitle: stage.title,
-      roundTitle: round.label || match.stage || stage.title,
+      ...matchPhase(stage, round, match),
       phase: isPlayoffStage(stage) ? "playoffs" : "before-playoffs",
     }))).filter((match) => match.team1 || match.team2 || hasScore(match));
   });

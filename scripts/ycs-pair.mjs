@@ -10,7 +10,9 @@ import { createClient } from '../src/api/ycs/transport.js';
 import { readOrganizer, readSnapshot } from '../src/api/ycs/client.js';
 import { getMatchBroadcastLinks } from '../src/lib/broadcast-links.js';
 import { projectSnapshot } from '../src/api/ycs/projection.js';
-import { getTournamentModel } from '../src/lib/tournament.js';
+import { getTournamentModel, matchPhaseLabel } from '../src/lib/tournament.js';
+import { flattenMatches, matchKey } from '../src/lib/community.js';
+import { getMatchdayModel } from '../src/lib/matchday.js';
 
 const [apiRoot, oldApi, oldWeb, out, dir] = process.argv.slice(2).map((p) => resolve(p));
 assert.ok(
@@ -31,11 +33,88 @@ const prepare = () => demonstration(catalogInput(1), { origin, port: 4174, compi
 const capture = async (page, name) =>
   page.screenshot({ path: join(out, name + '.png'), animations: 'disabled' });
 await mkdir(out, { recursive: true });
-async function inspectClient(server) {
+async function inspectRendered(page, fixtures) {
+  // Read every pre-rendered card, including tours encoded inside a flat stage.
+  // Parse only the two text fragments, keeping the HTML inert.
+  const cards = [];
+  for (const match of fixtures) {
+    const file = join(
+      dir || resolve('dist/client'),
+      'tournaments',
+      match.tournamentSlug,
+      'matches',
+      match.id,
+      'index.html',
+    );
+    const html = await readFile(file, 'utf8');
+    assert.match(html, /data-prerendered="true"/);
+    const round = html.match(/<p class="mc-round">([\s\S]*?)<\/p>/)?.[1];
+    const score = html.match(/<output class="mc-score"[^>]*>([\s\S]*?)<\/output>/)?.[1];
+    assert.ok(round && score, file);
+    cards.push([round, score]);
+  }
+  const visible = await page.evaluate(
+    (parts) =>
+      parts.map((pair) =>
+        pair.map(
+          (value) => new DOMParser().parseFromString('<p>' + value + '</p>', 'text/html').body.textContent,
+        ),
+      ),
+    cards,
+  );
+  for (const [i, match] of fixtures.entries())
+    assert.deepEqual(
+      visible[i],
+      [
+        [match.roundTitle, match.bestOf].filter(Boolean).join(' · '),
+        match.score ? match.score.join(' : ') : '— : —',
+      ],
+      matchKey(match.tournamentId, match.id),
+    );
+
+  await page.goto(origin + '/matches/');
+  const rows = page.locator('.calendar-game');
+  await rows.first().waitFor();
+  await page.locator('.catalog-notice').waitFor({ state: 'detached' });
+  const more = page.locator('.season-section > button.season-button');
+  for (let i = 0; i < fixtures.length && (await more.count()); i++) await more.first().click();
+  const phases = await rows.evaluateAll((items) =>
+    items.map((e) => [e.dataset.match, e.querySelector('.calendar-source span').textContent]),
+  );
+  const labels = new Map(phases);
+  assert.equal(labels.size, fixtures.length);
+  assert.equal(labels.size, phases.length);
+  for (const match of fixtures) {
+    const key = matchKey(match.tournamentId, match.id);
+    assert.equal(labels.get(key), matchPhaseLabel(match, true), key);
+  }
+  const first = 'dota2-main-2026/dota-main-group-01';
+  assert.match(labels.get(first), /Тур 1 · Группа A/);
+  await page.locator('[data-match="' + first + '"] a.calendar-teams').click();
+  await page.locator('.mc-round').waitFor();
+  assert.match(await page.locator('.mc-round').innerText(), /Тур 1 · Группа A/);
+  await page.goto(origin + '/tournaments/');
+  await page.locator('.directory-list').waitFor();
+  return { cards: cards.length, calendar: labels.size };
+}
+async function inspectClient(server, page, pair) {
   const transport = createClient({ base: api });
   const path = '/tournaments/' + dota + '/matches/dota-autumn-swiss-r1-04';
   const view = await readSnapshot(path, undefined, transport);
-  const event = projectSnapshot(view).find((e) => e.id === dota);
+  const projected = projectSnapshot(view);
+  const event = projected.find((e) => e.id === dota);
+  const fixtures = flattenMatches(projected);
+  const published = new Map(fixtures.map((m) => [matchKey(m.tournamentId, m.id), m]));
+  assert.equal(published.size, view.matches.length);
+  let matchday = 0;
+  for (const tournament of projected) {
+    for (const m of getMatchdayModel(tournament).matches) {
+      const expectedRound = published.get(matchKey(tournament.id, m.id));
+      for (const k of ['roundTitle', 'roundId', 'stageTitle', 'stageId'])
+        assert.equal(m[k], expectedRound[k]);
+      matchday++;
+    }
+  }
   const games = getTournamentModel(event).matches;
   const raw = view.matches.filter((m) => m.tournamentId === dota);
   assert.deepEqual(raw.map((m) => m.matchId).sort(), [...expected.keys].sort());
@@ -51,6 +130,7 @@ async function inspectClient(server) {
   assert.equal(panel.rows.length, view.matches.length);
   for (const match of view.matches) {
     const row = panel.rows.find((r) => r.key === match.tournamentId + '/' + match.matchId);
+    const matchCard = published.get(row.key);
     for (const field of [
       'team1',
       'team2',
@@ -61,13 +141,17 @@ async function inspectClient(server) {
       'technical',
       'roundId',
       'stageId',
+      'stageTitle',
       'roundTitle',
       'bestOf',
       'time',
       'date',
-    ])
+    ]) {
       assert.deepEqual(row[field], match[field], row.key + '.' + field);
+      assert.deepEqual(matchCard[field], match[field], 'card.' + row.key + '.' + field);
+    }
   }
+  pair.rendered = { ...(await inspectRendered(page, fixtures)), matchday };
   const rows = panel.rows.filter((m) => m.tournamentId === dota);
   assert.equal(rows.length, 47);
   for (const row of rows)
@@ -166,7 +250,7 @@ async function runPair(newWeb, newApi) {
     await guest.goto(origin + '/tournaments/');
     await guest.locator('.directory-list').waitFor();
     if (newWeb && newApi) {
-      pair.public = await inspectClient(backend);
+      pair.public = await inspectClient(backend, guest, pair);
       await guest.locator('.catalog-notice').waitFor({ state: 'detached' });
       const pilotCard = guest.locator('.directory-card').filter({ hasText: 'Тестовый турнир' });
       assert.match(await pilotCard.innerText(), /расписание ещё не опубликовано/i);
@@ -199,6 +283,7 @@ async function runPair(newWeb, newApi) {
         .first()
         .waitFor();
       await capture(org, 'organizer-result');
+      assert.equal(await guest.locator('.mc-outcome-copy p').innerText(), 'Группа');
       await capture(guest, 'public-result');
       pair.result = 'pilot/upper-1 · 2:1';
       assert.ok(calls.includes('/api/ycs/v1/events/pilot/matches/upper-1'));

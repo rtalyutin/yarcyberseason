@@ -137,7 +137,11 @@ async function sample(index, theme, viewport, run) {
       ...viewport,
       run,
       variant: index ? 'after' : 'before',
-      content: sha(bodyText),
+      // Chromium may leave a trailing ASCII space where the inline icon was.
+      // Keep the original digest too. Text, internal spaces and line order must
+      // still match exactly, including digits and non-breaking spaces.
+      rawContent: sha(bodyText),
+      content: sha(bodyText.replace(/ +$/gm, '')),
       ...numbers,
     };
     result.samples.push(record);

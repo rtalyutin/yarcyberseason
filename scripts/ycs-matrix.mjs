@@ -1,5 +1,5 @@
 import { execFileSync } from 'node:child_process';
-import { mkdtemp, mkdir, readFile, symlink, writeFile } from 'node:fs/promises';
+import { mkdtemp, mkdtempDisposable, mkdir, readFile, symlink, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
 import { tmpdir } from 'node:os';
@@ -9,8 +9,11 @@ import { verifyContract } from './ycs-contract.mjs';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const api = resolve(process.argv[2] || '../Tg-mcp');
-const scratch = await mkdtemp(join(tmpdir(), 'ycs-matrix-'));
-const out = resolve(process.argv[3] || join(scratch, 'report'));
+// Only the report is durable. Release the old sources, temporary snapshot and
+// screenshots of synthetic protected forms even if a subprocess fails.
+await using temporary = await mkdtempDisposable(join(tmpdir(), 'ycs-matrix-'));
+const scratch = temporary.path;
+const out = process.argv[3] ? resolve(process.argv[3]) : await mkdtemp(join(tmpdir(), 'ycs-report-'));
 await mkdir(out, { recursive: true });
 const original = {
   web: '81c27b0955ed53b1e25b5ffe14d5c2372fdcb003',
@@ -82,7 +85,7 @@ try {
   build({ VITE_YCS_V1: '1', VITE_YCS_QUOTE: '1', YCS_PUBLIC_SNAPSHOT: file });
   run(root, 'node', ['scripts/ycs-pair.mjs', api, previousApi, join(previousWeb, 'dist/client'), out]);
   // Use a new local database and the compiled API for product QA. Only aggregate
-  // checks are retained. The test screenshots stay in the local scratch area.
+  // checks are retained. Test screenshots never go into the report.
   const features = join(scratch, 'features');
   run(root, 'node', ['scripts/ycs-features.mjs', api, features], { YCS_TEST_ACCESSIBILITY: '1' });
   for (const proof of ['features.json', 'privacy.json'])

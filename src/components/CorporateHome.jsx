@@ -5,7 +5,9 @@ import { projectContent } from '../data/project-content.js';
 import { getTournament } from '../data/tournaments/index.js';
 import { getTournamentModel, getTournamentOutcome, participantCount } from '../lib/tournament.js';
 import { InternalLink } from './CommunityLinks.jsx';
-import { tanks, tanksInfo, tanksConditions, TanksRegistration } from './MirTankovHomeFeature.jsx';
+import {SeasonNotice,infoHref} from './SeasonHome.jsx';
+import {seasonSelection,tournaments,currentTournament,nextTournament} from '../data/tournaments/index.js';
+import {homeSeason} from '../lib/home-season.js';
 
 // Editorial selection. Dates, participants, fixtures and outcomes stay with the tournament.
 const cases = [
@@ -42,6 +44,8 @@ function TournamentCase({ tournament, title }) {
 
 export function CorporateHome({ children }) {
   const dialog = useRef(null);
+  const season=homeSeason(tournaments,seasonSelection,nextTournament,currentTournament);
+  const lead=season.intro;
   function openContact(event) {
     if (!dialog.current?.showModal || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -56,27 +60,17 @@ export function CorporateHome({ children }) {
         <p className="operator-intro">Организуем турниры по Dota 2, CS2 и игре «Мир танков» для компаний и сообщества. Собираем команды, составляем расписание и ведём трансляции.</p>
         <div className="operator-actions">
           <a className="operator-primary" href={projectContent.contactTelegramUrl} onClick={openContact} aria-haspopup="dialog">Обсудить свой турнир</a>
-          {tanks && <InternalLink className="operator-link" href={tanksInfo}>«{tanks.discipline}» 3×3</InternalLink>}
+          {lead && <InternalLink className="operator-link" href={infoHref(lead)}>{lead.title}</InternalLink>}
           <PreparationLink program="first-tournament" source="/corporate">Провести пробную игру для сотрудников</PreparationLink>
         </div>
       </div>
       <img className="operator-stage" src="/assets/corporate-tournament-stage.webp" width="931" height="576"
         alt="Турнир в разрезе. Команды за игровыми столами, комментаторы у микрофонов и режиссёр за пультом трансляции." fetchPriority="high" />
     </section>
-    {tanks && <div className="operator-announcements mt-announcement">
-      <div>
-        <h2><InternalLink className="mt-announcement-title" href={tanksInfo}>{tanks.title}</InternalLink></h2>
-        <p>{tanks.dates.display} · {tanks.statusLabel}</p>
-        <p>{tanksConditions}</p>
-      </div>
-      <div className="mt-announcement-actions">
-        <TanksRegistration className="mt-announcement-register" />
-        <a href={projectContent.telegramUrl} target="_blank" rel="noopener noreferrer">Канал ЯКС в Telegram <ArrowUpRight aria-hidden="true" /></a>
-      </div>
-    </div>}
+    {season.notices.map(t=><SeasonNotice key={t.id} t={t}/>)}
     <section className="operator-cases" aria-labelledby="operator-cases-title">
       <header><h2 id="operator-cases-title">Проведённые турниры</h2><InternalLink className="operator-link" href="/results">Весь архив</InternalLink></header>
-      <ul>{cases.map(({ slug, title }) => <TournamentCase key={slug} title={title} tournament={getTournament(slug)} />)}</ul>
+      <ul>{(seasonSelection?seasonSelection.completed.slice(0,3):cases.map(c=>getTournament(c.slug)).filter(Boolean)).map(t=><TournamentCase key={t.id} title={t.title} tournament={t}/>)}</ul>
     </section>
     <div className="atlas-home operator-partners">{children}</div>
     <dialog className="operator-contact" ref={dialog} aria-labelledby="operator-contact-title">

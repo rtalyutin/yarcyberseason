@@ -60,7 +60,7 @@ export function buildHomeContent({ featuredTournament, seasonTournament, archive
     completed,
     outcome,
     telegramUrl: safeHttps(project.telegramUrl),
-    facts: [`${participantCount(featuredTournament)} команд`, ...(total ? [`Призовой фонд ${total}`] : [])],
+    facts: [participantCount(featuredTournament)?`${participantCount(featuredTournament)} команд`:'Составы появятся после подтверждения', ...(total ? [`Призовой фонд ${total}`] : [])],
     broadcast: getHomeBroadcastContent(featuredTournament),
     season: { tournament: seasonTournament, finished: isArchive(seasonTournament),
       match: getHomePlayoffMatch(seasonTournament), outcome: getTournamentOutcome(seasonTournament) },

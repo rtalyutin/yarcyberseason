@@ -1,0 +1,263 @@
+.season-page {
+  width: min(100% - clamp(2rem, 7vw, 10rem), 83rem);
+  margin: 0 auto;
+  padding: clamp(2rem, 5vw, 5rem) 0 clamp(4rem, 9vw, 9rem);
+  color: var(--ycs-text);
+  font-family: var(--ycs-font-body);
+  overflow-wrap: anywhere;
+}
+.season-page h1,
+.season-page h2,
+.season-page h3,
+.season-page p {
+  margin: 0;
+  color: inherit;
+}
+.season-page h1,
+.season-page h2,
+.season-page h3 {
+  font-family: var(--ycs-font-heading);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.07;
+  text-wrap: balance;
+}
+.season-page h1 {
+  font-size: clamp(2.6rem, 6.2vw, 6.2rem);
+}
+.season-page h2,
+.season-empty h2 {
+  font-size: clamp(1.65rem, 2.7vw, 2.45rem);
+}
+.season-page h3 {
+  font-size: clamp(1.28rem, 2vw, 1.8rem);
+}
+.season-page a:not(.season-button) {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+.season-page :is(a, button):hover {
+  text-decoration: underline;
+  text-underline-offset: 0.24em;
+}
+.season-page :is(a, button, input, select, textarea):focus-visible,
+.season-button:focus-visible {
+  outline: 3px solid var(--ycs-focus);
+  outline-offset: 3px;
+}
+.season-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 1.55rem;
+  padding-bottom: clamp(1.7rem, 3vw, 3rem);
+}
+.season-title > div:first-child {
+  max-width: 60rem;
+}
+.season-title .season-eyebrow,
+.season-page .season-eyebrow {
+  font: 700 0.77rem/1.35 var(--ycs-font-body);
+  letter-spacing: 0.13em;
+  color: var(--ycs-accent);
+  margin-bottom: 0.8rem;
+  text-transform: uppercase;
+}
+.season-title .season-lead,
+.season-empty > p,
+.season-page .season-hint {
+  margin-top: 0.7rem;
+  max-width: 65ch;
+  color: var(--ycs-muted);
+  font: 400 1rem/1.6 var(--ycs-font-body);
+}
+.season-title .season-lead {
+  font-size: clamp(1rem, 1.45vw, 1.13rem);
+}
+.season-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem;
+}
+.season-copy {
+  display: grid;
+  max-width: 100%;
+  gap: 0.6rem;
+}
+.season-button,
+.season-page .season-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  width: fit-content;
+  max-width: 100%;
+  border: 1px solid var(--ycs-line);
+  color: var(--ycs-text);
+  background: var(--ycs-surface);
+  padding: 0.64rem 1rem;
+  min-height: 44px;
+  font: 650 0.92rem/1.4 var(--ycs-font-body);
+  text-decoration: none;
+  cursor: pointer;
+  text-align: center;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+.season-button svg {
+  flex: none;
+  font-size: 1.1rem;
+}
+.season-button.is-primary,
+.season-page .season-button.is-primary {
+  border-color: var(--ycs-action);
+  color: var(--ycs-action-text);
+  background: var(--ycs-action);
+}
+.season-button:disabled {
+  opacity: 0.68;
+  cursor: not-allowed;
+}
+.season-button:hover:not(:disabled),
+.season-page .season-button:hover:not(:disabled) {
+  background: var(--ycs-surface-hover);
+  color: var(--ycs-text);
+  border-color: var(--ycs-accent);
+  text-decoration: none;
+}
+.season-filters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+  gap: 1rem;
+  background: var(--ycs-surface);
+  border-block: 1px solid var(--ycs-line);
+  padding: 1.15rem clamp(0.8rem, 2vw, 1.5rem);
+}
+.season-filters label,
+.season-field {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 0.4rem;
+  font: 600 0.86rem/1.4 var(--ycs-font-body);
+  color: var(--ycs-muted);
+}
+.season-filters :is(input, select),
+.season-field :is(input, textarea, select),
+.season-copy input {
+  min-height: 44px;
+  font: 400 1rem/1.4 var(--ycs-font-body);
+  color: var(--ycs-text);
+  padding: 0.6rem 0.72rem;
+  width: 100%;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--ycs-bg);
+  border-radius: 0;
+  border: 1px solid var(--ycs-line);
+  text-overflow: ellipsis;
+}
+.season-filters input::placeholder,
+.season-field :is(input, textarea)::placeholder {
+  color: var(--ycs-muted);
+}
+.season-field textarea {
+  resize: vertical;
+  min-height: 8rem;
+}
+.season-empty {
+  margin: 1.5rem 0;
+  padding: clamp(1.15rem, 3vw, 2.6rem);
+  border-left: 3px solid var(--ycs-accent);
+  background: var(--ycs-surface-raised);
+  color: var(--ycs-text);
+}
+.season-empty .season-actions {
+  margin-top: 1.3rem;
+}
+.season-page .season-summary {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: space-between;
+  font-size: 0.93rem;
+  color: var(--ycs-muted);
+  padding: 0.85rem 0;
+}
+.season-summary button,
+.season-text-button {
+  color: var(--ycs-accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  font: 600 0.94rem/1.45 var(--ycs-font-body);
+  padding: 0.45rem 0;
+}
+.season-section {
+  margin-top: clamp(2.3rem, 4vw, 4rem);
+}
+.season-section > h2 {
+  margin-bottom: 1.35rem;
+}
+.season-section > h2 small {
+  color: var(--ycs-muted);
+  font: 500 1rem/1 var(--ycs-font-body);
+  margin-left: 0.5em;
+}
+.season-page .season-warning {
+  color: var(--ycs-warning);
+}
+.season-page .season-error {
+  color: var(--ycs-danger);
+}
+[data-theme='corporate'] .season-page h1 {
+  font-size: clamp(2.4rem, 5vw, 5.25rem);
+  letter-spacing: -0.06em;
+}
+[data-theme='corporate'] .season-page h2 {
+  letter-spacing: -0.04em;
+}
+[data-theme='corporate'] :is(.season-button, .season-filters input, .season-filters select) {
+  border-radius: 0.5rem;
+}
+[data-theme='corporate'] .season-filters {
+  background: #eff4ff;
+  border: 0;
+  border-radius: 0.9rem;
+}
+[data-theme='dota2'] .season-title .season-eyebrow {
+  color: var(--ycs-bronze);
+}
+[data-theme='dota2'] .season-filters {
+  background-image: linear-gradient(#091712ce, #091712ce), var(--ycs-texture);
+  background-size: cover;
+}
+@media (max-width: 680px) {
+  .season-page {
+    width: calc(100% - 2rem);
+  }
+  .season-title {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+  }
+  .season-filters {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.9rem;
+  }
+  .season-filters > label:last-child:nth-child(odd),
+  .season-filters .is-wide {
+    grid-column: 1/-1;
+  }
+}
+@media (max-width: 405px) {
+  .season-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

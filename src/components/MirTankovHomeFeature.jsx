@@ -1,5 +1,7 @@
 import { tankEvent as tanks } from '../data/tournaments/index.js';
 import { InternalLink } from './CommunityLinks.jsx';
+import {RegistrationActions} from './SeasonHome.jsx';
+import {eventDescription} from '../lib/home-season.js';
 import './mir-tankov-home.css';
 
 export { tanks };
@@ -20,13 +22,13 @@ export function MirTankovCard() {
       <p className="atlas-home-kicker">{tanks.statusLabel}</p>
       <h3>{tanks.title}</h3>
       <p className="atlas-home-date">{tanks.dates.display}</p>
-      <p className="atlas-home-status">{tanksConditions}</p>
+      <p className="atlas-home-status">{eventDescription(tanks)}</p>
     </div>
     <div className="atlas-home-card-scene">
       <img src={tanks.coverImage} alt="" width="1950" height="1361" />
     </div>
     <div className="atlas-home-card-actions">
-      <TanksRegistration className="atlas-home-button" />
+      <RegistrationActions t={tanks} className="atlas-home-button"/>
       <InternalLink className="atlas-home-text-link" href={tanksInfo}>О турнире</InternalLink>
     </div>
   </article>;

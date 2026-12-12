@@ -1,7 +1,7 @@
 import { PreparationLink } from './PreparationLink.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { loadHomeContent } from '../data/home-content.js';
-import { nextTournament } from '../data/tournaments/index.js';
+import { tournaments,currentTournament,nextTournament,seasonSelection } from '../data/tournaments/index.js';
 import { community } from '../data/community.js';
 import { getTournamentOutcome, hasScore, isFinished } from '../lib/tournament.js';
 import { safeHttps } from '../lib/community.js';
@@ -10,7 +10,9 @@ import { TeamLogo } from './TeamLogo.jsx';
 import { ClickHighlight } from './ClickHighlight.jsx';
 import { CorporateHome } from './CorporateHome.jsx';
 import { Cs2HomeCover } from './Cs2HomeCover.jsx';
-import { MirTankovCard, tanks, tanksInfo } from './MirTankovHomeFeature.jsx';
+import { MirTankovCard } from './MirTankovHomeFeature.jsx';
+import { homeSeason,eventDescription } from '../lib/home-season.js';
+import { PlayingNow,RegistrationActions,infoHref } from './SeasonHome.jsx';
 import { TechiesEgg } from './TechiesEgg.jsx';
 import { BroadcastLinks, MatchCasters } from './BroadcastLinks.jsx';
 import '../atlas-home.css';
@@ -26,12 +28,13 @@ function TournamentCard({ tournament }) {
     <div className="atlas-home-tournament-copy">
       <p className="atlas-home-kicker">{tournament.discipline}</p>
       <h3>{tournament.title}</h3>
-      <p className="atlas-home-date">{tournament.dates.display}</p>
+      <p className="atlas-home-date">{tournament.dates.display||'Даты уточняются'}</p>
       <p className="atlas-home-status">{tournament.statusLabel}</p>
+      {!outcome && <p className="atlas-home-date">{eventDescription(tournament)}</p>}
       {outcome?.champion && <p className="atlas-home-champion"><span>Чемпион</span><TeamLink tournamentId={tournament.id} name={outcome.champion} /></p>}
     </div>
     <div className="atlas-home-card-scene" aria-hidden="true" />
-    <div className="atlas-home-card-actions"><InternalLink className="atlas-home-button" href={root}>Открыть турнир</InternalLink><InternalLink className="atlas-home-text-link" href={`${root}?section=matches`}>Матчи <span aria-hidden="true">→</span></InternalLink></div>
+    <div className="atlas-home-card-actions"><RegistrationActions t={tournament} className="atlas-home-button"/><InternalLink className="atlas-home-button" href={root}>Открыть турнир</InternalLink><InternalLink className="atlas-home-text-link" href={`${root}?section=matches`}>Матчи <span aria-hidden="true">→</span></InternalLink></div>
   </article>;
 }
 
@@ -74,7 +77,11 @@ export function AtlasHome({ theme = 'cs2' }) {
     document.addEventListener('visibilitychange', refresh);
     return () => { window.clearInterval(timer); window.removeEventListener('focus', refresh); document.removeEventListener('visibilitychange', refresh); };
   }, []);
-  const home = loadHomeContent(now);
+  const season=homeSeason(tournaments,seasonSelection,nextTournament,currentTournament);
+  const featured=season.final||currentTournament||season.intro;
+  if(!featured)return theme==='corporate'?<CorporateHome/>:<main className="atlas-home container"><section className="atlas-home-section"><h1>Турниры ЯрКиберСезона</h1><InternalLink className="atlas-home-button" href="/tournaments">Выбрать турнир</InternalLink></section></main>;
+  const home = loadHomeContent(now,featured);
+  const intro=season.intro;
   if (theme === 'corporate') return <CorporateHome><HomePartners home={home} /></CorporateHome>;
   const tournament = home.featuredTournament;
   const root = `/tournaments/${tournament.slug}`;
@@ -83,8 +90,8 @@ export function AtlasHome({ theme = 'cs2' }) {
   const board = home.broadcast;
 
   return <main className="atlas-home container">
-    {theme === 'cs2' ? <Cs2HomeCover /> : <><section className="atlas-home-intro" aria-labelledby="home-title">
-      <div><p className="atlas-home-kicker">ЯрКиберСезон · Ярославль</p><h1 id="home-title">Твой город. Твоя лига.</h1>{tanks && <p>Ближайший турнир — <InternalLink href={tanksInfo}>«{tanks.discipline}» 3×3</InternalLink>.</p>}
+    {theme === 'cs2' ? <Cs2HomeCover season={season}/> : <><section className="atlas-home-intro" aria-labelledby="home-title">
+      <div><p className="atlas-home-kicker">ЯрКиберСезон · Ярославль</p><h1 id="home-title">Твой город. Твоя лига.</h1>{intro && <p><InternalLink href={infoHref(intro)}>{intro.title}</InternalLink> · {intro.statusLabel}</p>}
         <PreparationLink source="/">Подготовка к турнирам</PreparationLink>
       </div>
       <div className="atlas-home-miniature"><img ref={heroImageRef} src="/assets/atlas/backgrounds/dota2-river.webp" alt="" width="1672" height="941" />{theme === 'dota2' && <TechiesEgg />}</div>
@@ -92,31 +99,33 @@ export function AtlasHome({ theme = 'cs2' }) {
 
     <section className="atlas-home-section" aria-labelledby="atlas-tournaments-title">
       <SectionHeading number="01" title="Турниры" id="atlas-tournaments-title"><InternalLink href="/tournaments">Все сезоны <span aria-hidden="true">→</span></InternalLink></SectionHeading>
-      <div className="atlas-home-tournaments"><MirTankovCard /><TournamentCard tournament={tournament} /></div>
+      <div className="atlas-home-tournaments">{season.notices.map(t=>t.eventCover==='mir-tankov'?<MirTankovCard key={t.id}/>:<TournamentCard key={t.id} tournament={t}/>)}{season.final&&<TournamentCard tournament={tournament}/>}</div>
       <ul className="atlas-home-facts" aria-label={`${tournament.title}: турнир в цифрах`}><li>{tournament.title}</li>{home.facts.map((fact) => <li key={fact}>{fact}</li>)}</ul>
     </section>
 
     </>}
-    <section className="atlas-home-section" aria-labelledby="atlas-final-title">
-      <SectionHeading number="02" title="Финал сезона" id="atlas-final-title" />
+    <PlayingNow season={season} now={now}/>
+    {season.final && <section className="atlas-home-section" aria-labelledby="atlas-final-title">
+      <SectionHeading number="02" title={season.offSeason?'Последние итоги':final?'Финал сезона':'Итоги турнира'} id="atlas-final-title"  />
       <article className="atlas-home-final atlas-home-panel">
-        <p className="atlas-home-kicker">{tournament.discipline} · Грандфинал{final?.bestOf ? ` · ${final.bestOf}` : ''}{finalScore ? ' · Счёт серии' : ''}</p>
+        <p className="atlas-home-kicker">{tournament.title} · {final?'Грандфинал':'Итоги'}{final?.bestOf ? ` · ${final.bestOf}` : ''}{finalScore ? ' · Счёт серии' : ''}</p>
         {final ? <div className="atlas-home-final-scoreboard"><FinalTeam tournament={tournament} name={final.team1} side="first" /><strong className="atlas-home-score" aria-label={finalScore ? `Счёт серии ${final.score1}:${final.score2}` : 'Счёт пока не опубликован'}>{finalScore ? <>{final.score1}<span>:</span>{final.score2}</> : 'VS'}</strong><FinalTeam tournament={tournament} name={final.team2} side="second" /></div> : <p className="atlas-home-pending">{home.completed ? 'Итог грандфинала ожидает публикации.' : 'Участники финала определятся по ходу турнира.'}</p>}
         <div className="atlas-home-final-bottom"><span>{finalScore ? 'Завершён' : home.completed ? 'Итог уточняется' : 'Впереди'}</span><div>{final && <InternalLink className="atlas-home-text-link" href={`${root}/matches/${final.id}`}>Страница матча <span aria-hidden="true">→</span></InternalLink>}<InternalLink className="atlas-home-text-link" href={`${root}?section=results`}>Итоги турнира <span aria-hidden="true">→</span></InternalLink></div></div>
       </article>
       {home.outcome?.placements.length > 0 && <ol className="atlas-home-podium" aria-label="Подтверждённые призовые места">{home.outcome.placements.filter((place) => place.position <= 3).map((place) => <li key={`${place.position}-${place.team}`} value={place.position}><span>{String(place.position).padStart(2, '0')}</span><TeamLink tournamentId={tournament.id} name={place.team} /></li>)}</ol>}
       {tournament.discipline === 'Dota 2' && <InternalLink className="atlas-home-text-link atlas-home-mvp-link" href={`${root}?section=mvp`}>MVP турнира и расчёт <span aria-hidden="true">→</span></InternalLink>}
-    </section>
-
+      {home.outcome?.divisions?.map(d=><p key={d.id} className="atlas-home-date">{d.title} · {d.placements.filter(p=>p.position===1).map(p=>p.team).join(', ')}</p>)}
+      {final?.replayUrl&&<a href={final.replayUrl} className="season-result-link" target="_blank" rel="noopener noreferrer">Запись финала ↗</a>}
+    </section>}
     <section className="atlas-home-section" aria-labelledby="atlas-calendar-title">
       <SectionHeading number="03" title="Календарь и эфиры" id="atlas-calendar-title" />
       <div className="atlas-home-calendar atlas-home-panel">
-        {home.completed ? <>
-          <h3>{nextTournament?.title || 'Следующий сезон — после анонса'}</h3>
-          <p>{nextTournament ? <>{nextTournament.dates.display} · {nextTournament.statusLabel}. </> : 'Новые даты ещё не объявлены. '}{home.telegramUrl && <a href={home.telegramUrl} target="_blank" rel="noopener noreferrer">Следить за новостями в Telegram <span aria-hidden="true">↗</span></a>}</p>
+        {season.offSeason ? <><h3>Межсезонье</h3><p>Новые даты появятся после анонса. Можно изучить <InternalLink href="/results">архив</InternalLink> или <InternalLink href="/about#requisites">связаться с организатором</InternalLink>.</p><PreparationLink source="/">Подготовка к турнирам</PreparationLink></> : home.completed ? <>
+          <h3>{intro?.title || 'Следующий сезон — после анонса'}</h3>
+          <p>{intro ? <>{intro.dates.display||'Даты уточняются'} · {intro.statusLabel}. </> : 'Новые даты ещё не объявлены. '}{home.telegramUrl && <a href={home.telegramUrl} target="_blank" rel="noopener noreferrer">Следить за новостями в Telegram <span aria-hidden="true">↗</span></a>}</p>
         </> : <><p className="atlas-home-kicker">{board.label}</p><h3>{board.match ? `${board.match.team1} — ${board.match.team2}` : tournament.title}</h3>{board.date && <p>{board.date} · {board.format}</p>}{board.note && <p>{board.note}</p>}<MatchCasters match={board.match} /><div className="atlas-home-card-actions">{board.state !== 'completed' && <BroadcastLinks match={board.match} className="atlas-home-button" />}<InternalLink className="atlas-home-text-link" href={tournament.matchday?.route || `${root}?section=matches`}>Расписание матчей →</InternalLink></div></>}
         {theme === 'cs2' && <div className="cs2-calendar-stage"><img ref={heroImageRef} src="/assets/home-team-stage.webp" width="1721" height="914" alt="" loading="lazy" /><ClickHighlight imageRef={heroImageRef} /></div>}
-        <div className="atlas-home-calendar-links"><InternalLink href={home.completed && nextTournament ? `/tournaments/${nextTournament.slug}?section=matches` : tournament.matchday?.route || `${root}?section=matches`}>Программа матчей →</InternalLink><InternalLink href="/broadcasts">Все эфиры →</InternalLink><InternalLink href="/results">Архив результатов →</InternalLink></div>
+        <div className="atlas-home-calendar-links"><InternalLink href="/matches">Программа матчей →</InternalLink><InternalLink href="/broadcasts">Все эфиры →</InternalLink><InternalLink href="/results">Архив результатов →</InternalLink></div>
       </div>
     </section>
 

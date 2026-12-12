@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { enabled } from './transport.js';
 import { archiveOf, readSnapshot } from './client.js';
-import { applySnapshot, catalogSnapshot } from '../../data/tournaments/index.js';
+import { applySnapshot, catalogSnapshot, expireLegacyEvents } from '../../data/tournaments/index.js';
 import { rebuildCommunity } from '../../data/community.js';
 
 export function useCatalog(path) {
@@ -10,7 +10,13 @@ export function useCatalog(path) {
     snapshot: catalogSnapshot,
   }));
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {
+      const check=()=>{if(expireLegacyEvents()){rebuildCommunity();setView({status:'legacy',snapshot:null,expired:true});}};
+      check();
+      const timer=window.setInterval(check,60000);
+      window.addEventListener('focus',check);
+      return ()=>{window.clearInterval(timer);window.removeEventListener('focus',check);};
+    }
     let active = true,
       controller,
       timer;

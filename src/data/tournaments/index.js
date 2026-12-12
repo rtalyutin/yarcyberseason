@@ -1,3 +1,4 @@
+import { datedFallback } from '../../lib/legacy-season.js';
 import { enabled, initialArchive } from '../../api/ycs/transport.js';
 import { projectSnapshot, selectionOf } from '../../api/ycs/projection.js';
 import tanks from "./mir-tankov-3x3-2026.json" with { type: "json" };
@@ -11,10 +12,11 @@ import dota2Qual from "./dota2-qual-2026.json" with { type: "json" };
 import { isArchive } from '../../lib/tournament.js';
 
 const templates = [currentCs2, currentDotaTournament, dota2Main, cs2February, dota2Qual, lce, tanks];
-export const tournaments = enabled ? [] : [...templates];
+const builtAt=typeof __YCS_BUILD_GENERATED_AT__==='undefined'?null:__YCS_BUILD_GENERATED_AT__;
+export const tournaments = enabled ? [] : templates.map(t=>datedFallback(t,builtAt));
 export let catalogSnapshot=null;
 export let seasonSelection=null;
-export let tankEvent=enabled?null:tanks;
+export let tankEvent=enabled?null:tournaments.find(t=>t.id===tanks.id);
 
 export const tournamentBySlug = Object.fromEntries(
   tournaments.map((tournament) => [tournament.slug, tournament]),
@@ -27,6 +29,7 @@ export let nextTournament;
 
 function refreshCatalog() {
   archivedTournaments.splice(0, archivedTournaments.length, ...tournaments.filter(isArchive).sort(newestFirst));
+  tankEvent=tournaments.find(t=>t.id===tanks.id);
   const announced = tournaments.filter((tournament) => !isArchive(tournament) && !tournament.catalogOnly);
   currentTournament = announced.find((tournament) => tournament.id === currentDotaTournament.id)
     || announced[0] || archivedTournaments[0];
@@ -55,6 +58,17 @@ export function getTournament(slug) {
   return Object.hasOwn(tournamentBySlug,slug)?tournamentBySlug[slug]:undefined;
 }
 
+export function expireLegacyEvents(now=new Date()){
+  if(enabled)return false;
+  let changed=false;
+  for(const [i,t] of tournaments.entries()){
+    const item=datedFallback(t,now);
+    if(item!==t){changed=true;tournaments[i]=item;tournamentBySlug[item.slug]=item;}
+  }
+  if(changed)refreshCatalog();
+  return changed;
+}
+
 export function updateDotaTournament(tournament) {
   if (tournament.id !== currentDotaTournament.id) throw new Error("Wrong tournament overlay");
   setCurrentDotaTournament(tournament);
@@ -78,6 +92,7 @@ export function updateLceTournament(tournament) {
  };
  normalize(tournament);
  tournament.teamLogos = { ...lce.teamLogos };
+ tournament=datedFallback(tournament,builtAt?new Date():null);
  const index = tournaments.findIndex(t => t.id === lce.id);
  tournaments[index] = tournament; tournamentBySlug[tournament.slug] = tournament; refreshCatalog();
 }

@@ -16,7 +16,7 @@ const teamLogo = (tournament, name) => tournament.teamLogos?.[name] || community
 const validDate = (value) => /^\d{4}-\d{2}-\d{2}$/.test(value || '') && Number.isFinite(Date.parse(`${value}T12:00:00Z`));
 const validTime = (value) => /^(?:[01]\d|2[0-3]):[0-5]\d$/.test(value || '');
 
-function timeOf(match) {
+export function timeOf(match) {
   const start = exactStart(match.scheduledAt);
   if (start) return { label: new Intl.DateTimeFormat('ru-RU', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Moscow' }).format(new Date(start)), zone: 'МСК', dateTime: start };
   return validTime(match.time) ? { label: match.time, zone: 'Пояс не указан', dateTime: null } : { label: '—', zone: 'Время уточняется', dateTime: null };

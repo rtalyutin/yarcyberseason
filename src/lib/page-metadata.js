@@ -21,6 +21,7 @@ export function getPageMetadata(pathname) {
   if (path === '/player/profile') return { ...base, title: 'Карточка игрока — Лига цифровой экономики', description: 'Карточка игрока Лиги цифровой экономики: фото, никнейм и необязательное ФИО.', image: `${PUBLIC_ORIGIN}/assets/player-league/league-25.svg`, noindex: true };
   if (path === '/org' || path === '/orgs') return { ...base, canonicalPath: '/org', title: 'Матчи и капитаны · Организаторы — ЯрКиберСезон', description: 'Закрытая рабочая таблица организаторов ЯрКиберСезона.', noindex: true };
   if (path === '/tournaments') return { ...base, title: 'Все турниры — ЯрКиберСезон', description: 'Турниры ЯрКиберСезона по Dota 2, CS2 и игре «Мир танков». Прямой доступ к матчам, командам, сетке и итогам каждого сезона.' };
+  if (path === '/matches') return { ...base,title:'Календарь матчей — ЯрКиберСезон', description:'Расписание по московскому времени, участники, эфиры и результаты матчей всех турниров ЯрКиберСезона.' };
   if (path === '/results') return { ...base, title: 'Архив и результаты турниров — ЯрКиберСезон', description: 'Архив турниров ЯрКиберСезона в Ярославле: подтверждённые результаты и история соревнований.' };
   if (path === '/broadcasts') return { ...base, title: 'Трансляции турниров — ЯрКиберСезон', description: 'Страницы трансляций, расписание эфиров и записи матчей турниров ЯрКиберСезона.' };
   if (path === casterSchoolPath) return {

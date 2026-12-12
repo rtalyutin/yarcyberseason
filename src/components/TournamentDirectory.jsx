@@ -35,6 +35,7 @@ export function TournamentDirectory({ archivedOnly = false }) {
       <p className="directory-kicker">ЯрКиберСезон / {archivedOnly ? 'Архив турниров' : 'Все сезоны'}</p>
       <h1>{archivedOnly ? <>Каждый турнир<br />остаётся в сезоне</> : 'Турниры'}</h1>
       <p>{archivedOnly ? 'Результаты, команды и история матчей — в одном месте.' : 'Выберите турнир. Матчи, команды, сетка и итоги — внутри.'}</p>
+      {!archivedOnly && <InternalLink className="directory-back" href="/matches">Общий календарь <ArrowRight aria-hidden="true" /></InternalLink>}
       {archivedOnly && <InternalLink className="directory-back" href="/tournaments">Все турниры <ArrowRight aria-hidden="true" /></InternalLink>}
     </header>
     <section className="directory-workspace" aria-label="Каталог турниров">

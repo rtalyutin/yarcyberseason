@@ -41,8 +41,8 @@ export function getHomeBroadcastBoard(tournament) {
     return { match, state: 'completed', score: match ? [match.score1, match.score2] : null, previous: null };
   }
   const active = getTournamentBroadcasts(tournament).filter((match) => !isClosedBroadcast(match));
-  const match = active.find((item) => item.status === 'live') || active[0] || null;
-  const state = !match ? 'unannounced' : match.status === 'live' ? 'live'
+  const match = active.find((item) => item.status === 'live' && (!item.authoritative||item.broadcast?.live)) || active[0] || null;
+  const state = !match ? 'unannounced' : match.status === 'live' && (!match.authoritative||match.broadcast?.live) ? 'live'
     : ['completed', 'walkover', 'bye'].includes(match.status) ? 'pending'
       : match.status === 'postponed' ? 'postponed' : match.status === 'scheduled' ? 'scheduled' : 'unknown';
   return { match, state, score: null, previous: null };

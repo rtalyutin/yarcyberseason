@@ -13,6 +13,7 @@ export function listPublicRoutes() {
     route('/'),
     route('/corporate'),
     route('/tournaments'),
+    route('/matches'),
     route('/results'),
     route('/broadcasts'),
     route(casterSchoolPath),

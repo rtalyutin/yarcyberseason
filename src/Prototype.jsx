@@ -1,5 +1,6 @@
 import { enabled as catalogEnabled } from './api/ycs/transport.js';
 import { useCatalog } from './api/ycs/useCatalog.js';
+import { CalendarPage } from './components/CalendarPage.jsx';
 import { CatalogNotice, EmptyCatalog } from './components/CatalogNotice.jsx';
 import { useLceResults } from './lib/lce-results-client.js';
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
@@ -129,14 +130,14 @@ function PageFrame({ children, navigate, path, theme, onThemeChange }) {
   const isTournament = path.startsWith("/tournaments/") && !isMatchday;
   const contextTournament = getNavigationTournament(path);
   const eventCover = isTournament && !path.includes('/matches/') ? contextTournament?.eventCover : undefined;
-  const showTournamentContext = /\/matches\//.test(path) || path === '/broadcasts';
+  const showTournamentContext = /\/matches\//.test(path);
 
   return (
     <div ref={frameRef} data-event-cover={eventCover} data-theme={theme} data-ycs-theme={theme} className={`site-shell${isHome ? " site-shell--home" : isAbout ? " site-shell--about" : isPlayerIntake ? " site-shell--player-league" : isMatchday ? " site-shell--matchday" : isTournament ? " site-shell--tournament" : isTeam ? " site-shell--team" : ""}`}>
       <div className="site-background" aria-hidden="true" />
       <SiteHeader path={path} navigate={navigate} theme={theme} onThemeChange={onThemeChange} />
       {theme === 'cs2' && !eventCover && <Cs2Rail />}
-      {showTournamentContext && <TournamentContext tournament={contextTournament || (isHome || path === '/broadcasts' ? currentTournament : null)} home={isHome || path === '/broadcasts'} />}
+      {showTournamentContext && <TournamentContext tournament={contextTournament} />}
       <div id="page-content" className="site-page-content" tabIndex={-1}>{children}</div>
       {isPlayerIntake ? <footer className="league-footer">
         <span>Лига цифровой экономики · Карточка игрока</span>
@@ -750,10 +751,11 @@ export function Prototype({ initialPath = "/" }) {
 
   const page = useMemo(() => {
     if (path.replace(/\/$/, '') === '/player/profile') return <PlayerIntakePage />;
+    if (isHomePath(path) && theme==='corporate') return <><AtlasHome theme={theme} /><Footer /></>;
     if (catalogEnabled && !view.snapshot && (isHomePath(path)||/^\/(tournaments|broadcasts|teams|matches|results)(\/|$)/.test(path))) return <EmptyCatalog />;
-    if (!currentTournament && isHomePath(path)) return <><EmptyCatalog /><Footer /></>;
     if (!currentTournament && (path==='/broadcasts'||path==='/tournaments/next')) return <TournamentDirectory />;
     if (isHomePath(path)) return <><AtlasHome theme={theme} /><Footer /></>;
+    if (path === "/matches") return <CalendarPage />;
     if (path === "/tournaments") return <TournamentDirectory key="all-tournaments" />;
     if (path === "/results") return <TournamentDirectory key="archived-tournaments" archivedOnly />;
     if (path === "/broadcasts") return <BroadcastsPage navigate={navigate} />;
@@ -774,7 +776,7 @@ export function Prototype({ initialPath = "/" }) {
       if (tournament) return <TournamentPage tournament={tournament} navigate={navigate} theme={theme} />;
     }
     return <NotFound navigate={navigate} />;
-  }, [path, theme, view.snapshot, dotaResults.revision, lceResults.revision]);
+  }, [path, theme, view, dotaResults.revision, lceResults.revision]);
 
   return <NavigationContext.Provider value={navigate}><PageFrame navigate={navigate} path={path} theme={theme} onThemeChange={changeTheme}>
     {catalogEnabled && (isHomePath(path)||/^\/(tournaments|broadcasts|teams|matches|results)(\/|$)/.test(path)) && <CatalogNotice view={view} />}

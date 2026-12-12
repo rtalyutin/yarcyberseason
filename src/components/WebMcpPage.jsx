@@ -25,6 +25,7 @@ export default function WebMcpPage() {
     return () => { detach(); document.title = title; };
   }, []);
   return <main className="webmcp-page">
+    <a className="season-button" href="/matches">Открыть календарь всех турниров</a>
     <header className="webmcp-header"><a href="/" aria-label="ЯрКиберСезон — главная"><img src="/assets/ycs-logo.jpg" alt="YAR CYBER SEASON" width="101" height="46" /></a><div className="atlas-utility-header-actions"><UtilityThemeSwitcher /><a href="/">На сайт ↗</a></div></header>
     <p className="webmcp-eyebrow">ЯРКИБЕРСЕЗОН / WEBMCP</p>
     <h1>Турниры.<br />Матчи. Команды.</h1>

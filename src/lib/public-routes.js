@@ -1,4 +1,5 @@
 import { preparationPath } from './preparation.js';
+import { casterSchoolPath } from './caster-school.js';
 import { community } from '../data/community.js';
 import { currentTournament, nextTournament, tournaments } from '../data/tournaments/index.js';
 import { PUBLIC_ORIGIN } from './public-origin.js';
@@ -14,6 +15,7 @@ export function listPublicRoutes() {
     route('/tournaments'),
     route('/results'),
     route('/broadcasts'),
+    route(casterSchoolPath),
     route('/partners'),
     route(preparationPath),
     route('/about'),

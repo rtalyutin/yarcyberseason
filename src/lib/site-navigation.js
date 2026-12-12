@@ -1,4 +1,5 @@
 import { currentTournament, getTournament, nextTournament } from '../data/tournaments/index.js';
+import { casterSchoolPath } from './caster-school.js';
 
 export function getNavigationTournament(path) {
   const normalized = path.replace(/\/+$/, '') || '/';
@@ -16,6 +17,7 @@ export function getSiteNavigation(path) {
     { label: 'Матчи', href: matchday, active: normalized.endsWith('/matchday') },
     { label: 'Архив', href: '/results' },
     { label: 'Трансляции', href: '/broadcasts' },
+    { label: 'Школа кастеров', href: casterSchoolPath },
     { label: 'Партнёрам', href: '/partners' },
     { label: 'О проекте', href: '/about' },
   ];

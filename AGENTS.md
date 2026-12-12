@@ -1,3 +1,9 @@
+# Школа кастеров — 12 декабря 2026
+
+Отдельная страница основного сайта — `/caster-school`. По решению
+организатора пока указываем только связь с ним через публичные контакты
+ЯКС, без дат и цен. Пробная запись голоса остаётся у посетителя.
+
 # Full UI atlas implementation — October 27
 
 - User accepted the revised entire three-theme atlas and rebuilt Matchday, then

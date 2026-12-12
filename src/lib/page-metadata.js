@@ -1,4 +1,5 @@
 import { preparationPath } from './preparation.js';
+import { casterSchoolCover, casterSchoolPath } from './caster-school.js';
 import { community } from '../data/community.js';
 import { matchPath, matchStates, teamPath } from './community.js';
 import { currentTournament, getTournament, nextTournament } from '../data/tournaments/index.js';
@@ -29,6 +30,12 @@ export function getPageMetadata(pathname) {
   if (path === '/tournaments') return { ...base, title: 'Все турниры — ЯрКиберСезон', description: 'Турниры ЯрКиберСезона по Dota 2 и CS2: прямой доступ к матчам, командам, сетке и итогам каждого сезона.' };
   if (path === '/results') return { ...base, title: 'Архив и результаты турниров — ЯрКиберСезон', description: 'Архив турниров ЯрКиберСезона в Ярославле: подтверждённые результаты и история соревнований.' };
   if (path === '/broadcasts') return { ...base, title: 'Трансляции турниров — ЯрКиберСезон', description: 'Страницы трансляций, расписание эфиров и записи матчей турниров ЯрКиберСезона.' };
+  if (path === casterSchoolPath) return {
+    ...base,
+    title: 'Школа кастеров — ЯрКиберСезон',
+    description: 'Попробуйте себя в роли киберспортивного комментатора. Программа школы, пробная запись по финалам CS2 и Dota 2 и связь с организатором ЯрКиберСезона.',
+    image: PUBLIC_ORIGIN + casterSchoolCover,
+  };
   if (path === preparationPath) return { ...base, title: 'Подготовка к турнирам — ЯрКиберСезон', description: 'Четыре программы онлайн-тренировок для сотрудников, игроков и команд перед корпоративным турниром или во время лиги.', image: PUBLIC_ORIGIN + '/assets/ycs-home-jersey.webp' };
   if (path === '/partners') return { ...base, title: 'Партнёры — ЯрКиберСезон', description: 'Организации и компании, поддерживающие турниры ЯрКиберСезона в Ярославле.' };
   if (path === '/about') return { ...base, title: 'Организаторы — ЯрКиберСезон', description: 'Люди, которые организуют турниры, готовят матчи и поддерживают связь с участниками ЯрКиберСезона.' };

@@ -1,5 +1,5 @@
 import { useLceResults } from './lib/lce-results-client.js';
-import { useEffect, useMemo, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { AtlasHome } from "./components/AtlasHome.jsx";
 import { useThemeMotion } from "./lib/use-theme-motion.js";
 import { useDotaResults } from "./lib/dota-results-client.js";
@@ -25,6 +25,7 @@ import { NavigationContext, TeamLink, MatchLink } from './components/CommunityLi
 import { AboutPage } from "./components/AboutPage.jsx";
 import { PreparationPage } from "./components/PreparationPage.jsx";
 import { preparationPath } from "./lib/preparation.js";
+import { casterSchoolPath } from "./lib/caster-school.js";
 import { PartnersPage } from "./components/PartnersPage.jsx";
 import { BroadcastLinks, MatchCasters } from "./components/BroadcastLinks.jsx";
 import { getTournamentBroadcasts, isClosedBroadcast } from "./lib/home-board.js";
@@ -49,6 +50,7 @@ import {
 } from "./data/tournaments/index.js";
 
 const isHomePath = (path) => path === "/" || path === "/corporate";
+const CasterSchoolPage = lazy(() => import('./components/CasterSchoolPage.jsx'));
 
 function useLocationPath(initialPath) {
   const [path, setPath] = useState(() => initialPath || (typeof window === "undefined" ? "/" : window.location.pathname || "/"));
@@ -651,7 +653,8 @@ function BroadcastsPage({ navigate }) {
     </div>
   </article>;
   return <main className="broadcasts-page">
-    <PageIntro eyebrow="Эфир / трансляции" title={<>Трансляции<br /><span>{currentTournament.discipline}</span></>} body={`${currentTournament.title}. Назначенные эфиры, площадки и опубликованные сведения о матчах.`} />
+    <PageIntro eyebrow="Эфир / трансляции" title={<>Трансляции<br /><span>{currentTournament.discipline}</span></>} body={`${currentTournament.title}. Назначенные эфиры, площадки и опубликованные сведения о матчах.`}
+      action={{ label: 'Школа кастеров', target: casterSchoolPath }} navigate={navigate} />
     <section className="container broadcast-current" aria-label="Текущий или следующий эфир">
       <HomeBroadcastBoard tournament={currentTournament} navigate={navigate} />
     </section>
@@ -751,6 +754,7 @@ export function Prototype({ initialPath = "/" }) {
     if (path === "/tournaments") return <TournamentDirectory key="all-tournaments" />;
     if (path === "/results") return <TournamentDirectory key="archived-tournaments" archivedOnly />;
     if (path === "/broadcasts") return <BroadcastsPage navigate={navigate} />;
+    if (path === casterSchoolPath) return <Suspense fallback={<p role="status">Загружаем школу кастеров…</p>}><CasterSchoolPage /></Suspense>;
     if (path === preparationPath) return <PreparationPage />;
     if (path === "/partners") return <PartnersPage navigate={navigate} />;
     if (path.replace(/\/$/, "") === "/about") return <AboutPage />;

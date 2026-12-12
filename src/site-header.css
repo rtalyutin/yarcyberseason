@@ -97,6 +97,9 @@
 .ycs-header-toggle svg { width: 24px; height: 24px; flex-shrink: 0; }
 .ycs-header-panel { display: none; }
 .ycs-header :is(a, button):focus-visible { outline: 2px solid var(--header-accent); outline-offset: 3px; }
+@media (min-width: 1200px) and (max-width: 1260px) {
+  .ycs-header-desktop { gap: clamp(14px, 10vw - 106px, 20px); }
+}
 @media (max-width: 1199px) {
   .ycs-header-row { min-height: 76px; padding: 14px 24px; gap: 16px; }
   .ycs-header-desktop, .ycs-header-theme { display: none; }

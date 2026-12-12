@@ -1,0 +1,225 @@
+.caster-school {
+  --school-pad: clamp(2rem, 5vw, 6rem);
+  --school-accent: var(--ycs-accent);
+  width: min(100%, 1800px);
+  margin-inline: auto;
+  color: var(--ycs-text);
+  background: var(--ycs-bg);
+  font: 400 clamp(1rem, 1.25vw, 1.25rem)/1.5 var(--ycs-font-body);
+}
+.caster-school :is(h1, h2, p) { margin: 0; }
+.caster-school h2 {
+  font: 800 clamp(2rem, 3.65vw, 4.25rem)/1.06 var(--ycs-font-heading);
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.caster-school button { cursor: pointer; }
+.caster-school button:disabled { cursor: default; opacity: .65; }
+.caster-school :is(a, button, summary) { touch-action: manipulation; }
+.caster-school a { text-underline-offset: .25em; }
+.caster-school section { scroll-margin-block-start: 1.25rem; }
+.caster-actions { display: flex; flex-wrap: wrap; gap: .875rem; }
+.caster-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6em;
+  min-height: 3.25rem;
+  padding: .8em 1.55em;
+  border: 1px solid transparent;
+  background: var(--ycs-action);
+  color: var(--ycs-action-text);
+  font-family: inherit;
+  font-size: clamp(1rem, 1.2vw, 1.25rem);
+  font-weight: 700;
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  transition: background-color var(--ycs-motion-fast), border-color var(--ycs-motion-fast);
+}
+.caster-button:not(:disabled):hover { background-color: var(--ycs-accent-strong); border-color: var(--ycs-accent); }
+.caster-button.caster-secondary { background: transparent; color: inherit; border-color: var(--ycs-line); }
+.caster-secondary:not(:disabled):hover { background: var(--ycs-surface-hover); border-color: var(--ycs-accent); }
+.caster-hero {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: clamp(32rem, 44vw, 52rem);
+  padding: clamp(2.5rem, 4.5vw, 5rem) var(--school-pad);
+  color: #fff;
+  background: #020512;
+  border-bottom: 1px solid var(--ycs-line-soft);
+}
+.caster-cover { position: absolute; z-index: -1; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 24% 50%; }
+.caster-intro { width: 52%; }
+.caster-kicker {
+  display: flex;
+  align-items: center;
+  gap: .85em;
+  font: 700 clamp(.875rem, 1vw, 1.05rem)/1.4 'YCS Condensed', sans-serif;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+}
+.caster-kicker svg { color: #4a7bff; width: 2.2em; height: auto; }
+.site-shell[data-ycs-theme] .caster-hero h1 {
+  margin: .15em 0 .19em -.025em;
+  font: italic 900 clamp(5rem, 10.1vw, 11.6rem)/.87 'YCS Match Display', 'YCS Condensed', sans-serif;
+  letter-spacing: -.035em;
+  text-transform: uppercase;
+  color: white;
+}
+.caster-hero h1 span { display: block; color: #386cff; }
+.caster-lead { max-width: min(96%, 24em); font-size: clamp(1.05rem, 1.45vw, 1.6rem); line-height: 1.44; color: #e3e7f2; text-wrap: balance; }
+.caster-hero .caster-actions { margin-top: clamp(1.5rem, 2.25vw, 2.75rem); }
+.caster-hero .caster-button { min-width: 10em; min-height: 3.15em; }
+.caster-hero .caster-secondary { border-color: #9da8bd; background-color: #020512a8; }
+.caster-hero .caster-secondary:hover { color: white; background: #1b2841; border-color: white; }
+.caster-program, .caster-practice, .caster-join {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: var(--school-pad);
+  padding: var(--school-pad);
+  border-bottom: 1px solid var(--ycs-line-soft);
+}
+.caster-duo { display: block; width: 100%; height: 100%; min-height: 23rem; max-height: 35rem; object-fit: cover; object-position: 50% 35%; }
+.caster-program h2 { margin-bottom: .57em; }
+.caster-lesson { border-top: 1px solid var(--ycs-line-soft); }
+.caster-lesson:last-child { border-bottom: 1px solid var(--ycs-line-soft); }
+.caster-lesson summary {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 3.75rem;
+  padding-block: .85em;
+  padding-right: .375rem;
+  list-style: none;
+  font-size: clamp(1.125rem, 1.65vw, 1.65rem);
+  line-height: 1.25;
+  font-weight: 700;
+  letter-spacing: -.03em;
+  cursor: pointer;
+}
+.caster-lesson summary::-webkit-details-marker { display: none; }
+.caster-lesson summary > svg:first-child { color: var(--school-accent); }
+.caster-lesson summary:hover, .caster-lesson[open] .caster-toggle { color: var(--ycs-accent); }
+.caster-lesson[open] .caster-toggle { transform: rotate(45deg); }
+.caster-lesson p { margin: -.1rem 2rem 1.5rem 2.75rem; color: var(--ycs-muted); font-size: clamp(1rem, 1.16vw, 1.2rem); }
+.caster-practice { background: var(--ycs-surface); }
+.caster-practice .caster-task, .caster-join p { margin-top: 1.1em; max-width: 35em; color: var(--ycs-muted); }
+.caster-games { display: inline-flex; gap: 1.75rem; margin-block: 1.2rem 1rem; border-bottom: 1px solid var(--ycs-line); }
+.caster-games button { padding: .6rem .25rem; min-height: 2.75rem; color: var(--ycs-muted); background: transparent; font-weight: 700; border-bottom: 3px solid transparent; }
+.caster-games button[aria-pressed='true'] { color: var(--ycs-text); border-color: var(--school-accent); }
+.caster-games button:not(:disabled):hover { color: var(--ycs-accent); }
+.caster-result {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  font-size: clamp(1.1rem, 1.6vw, 1.7rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -.035em;
+}
+.caster-result span { display: inline-flex; align-items: center; gap: .5em; overflow-wrap: anywhere; }
+.caster-result span:last-child { flex-direction: row-reverse; }
+.caster-result img { width: 2em; height: 2em; object-fit: contain; }
+.caster-result strong { flex: none; font: 800 1.45em/1 'YCS Condensed', sans-serif; font-variant-numeric: tabular-nums; }
+.caster-final a { display: inline-block; margin-top: 1.25rem; color: var(--ycs-accent); font-size: 1rem; }
+.caster-booth {
+  min-width: 0;
+  padding-left: var(--school-pad);
+  border-left: 1px solid var(--ycs-line);
+}
+.caster-status, .caster-playback strong { font-weight: 700; }
+.caster-timer { font: 800 clamp(4.5rem, 7.5vw, 8rem)/1.15 'YCS Condensed', sans-serif; letter-spacing: -.045em; font-variant-numeric: tabular-nums; }
+.caster-booth progress { display: block; appearance: none; width: 100%; height: .3rem; margin: .5rem 0 1.65rem; background: var(--ycs-line-soft); border: none; }
+.caster-booth progress::-webkit-progress-bar { background-color: var(--ycs-line-soft); }
+.caster-booth progress::-webkit-progress-value { background: var(--school-accent); }
+.caster-booth progress::-moz-progress-bar { background: var(--school-accent); }
+.caster-booth .caster-button { padding-inline: 1.1em; }
+.caster-booth .caster-actions { gap: .75rem; }
+.caster-booth .caster-hint, .caster-booth .caster-error { font-size: .925rem; color: var(--ycs-muted); margin-top: 1rem; }
+.caster-booth .caster-error { color: var(--ycs-danger); }
+.caster-playback audio { display: block; width: 100%; margin-block: 1.25rem; }
+.caster-contacts { display: grid; justify-items: start; gap: 1rem; padding-left: var(--school-pad); }
+.caster-email, .caster-broadcasts { display: flex; align-items: center; gap: .6rem; padding-block: .6rem; width: fit-content; color: var(--ycs-accent); font-size: 1rem; }
+.caster-email { overflow-wrap: anywhere; }
+.caster-broadcasts { margin: 1rem var(--school-pad); }
+.caster-school :is(.caster-email,.caster-broadcasts,.caster-final a):hover { color: var(--ycs-text); }
+
+[data-ycs-theme="cs2"] .caster-school { --school-accent: #5685ff; font-family: Arial, sans-serif; }
+[data-ycs-theme="cs2"] .caster-school h2 { font-family: 'YCS Match Display', 'YCS Condensed', sans-serif; font-style: italic; text-transform: uppercase; }
+[data-ycs-theme="cs2"] .caster-button:not(.caster-secondary):hover { background-color: #285bff; }
+[data-ycs-theme="dota2"] .caster-school { --school-accent: var(--ycs-bronze); }
+[data-ycs-theme="dota2"] .caster-school h2 { font-size: clamp(1.95rem, 3.25vw, 3.6rem); font-weight: 400; }
+[data-ycs-theme="dota2"] .caster-program { background: #61796e var(--ycs-texture) center / cover; background-blend-mode: multiply; }
+[data-ycs-theme="dota2"] .caster-duo { border: 1px solid var(--ycs-bronze); padding: .375rem; }
+.site-shell[data-ycs-theme="dota2"] .caster-hero h1 {
+  font: 400 clamp(3.9rem, 7.9vw, 9.5rem)/1 'YCS Serif', Georgia, serif;
+  letter-spacing: -.04em;
+  color: #fff3ce;
+  text-transform: none;
+}
+[data-ycs-theme="dota2"] .caster-hero h1 span, [data-ycs-theme="dota2"] .caster-kicker svg { color: #e6ca8f; }
+[data-ycs-theme="dota2"] .caster-button { border-color: var(--ycs-bronze); }
+[data-ycs-theme="dota2"] .caster-button:not(.caster-secondary):hover { background: var(--ycs-surface-hover); }
+.site-shell[data-ycs-theme="corporate"] .caster-hero h1 { font-style: normal; font-family: 'YCS Condensed', sans-serif; text-transform: none; line-height: .96; }
+[data-ycs-theme="corporate"] .caster-hero h1 span { color: #77a2ff; }
+[data-ycs-theme="corporate"] .caster-hero :focus-visible { outline-color: #fff; }
+
+@media (max-width: 1120px) {
+  .caster-school { --school-pad: 3.75vw; }
+  .caster-intro { width: 56%; }
+  .caster-lead { max-width: 88%; }
+  .caster-actions { gap: .75rem; }
+  .caster-hero { min-height: 29rem; }
+  .caster-cover { object-position: 38% 50%; }
+  .caster-hero .caster-button { min-width: auto; padding-inline: 1.25rem; }
+  .caster-program { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); }
+  .caster-duo { min-height: 0; height: auto; aspect-ratio: 1.08; }
+  .caster-lesson p { margin-right: 0; }
+  .caster-booth .caster-button { padding-inline: .8em; }
+  .caster-result { gap: .75rem; }
+  .caster-result span, .caster-result span:last-child { flex-direction: column; text-align: center; }
+}
+@media (max-width: 900px) {
+  .caster-school { --school-pad: 1.5rem; }
+  .caster-hero { min-height: 26.5rem; padding-block: 2rem; }
+  .caster-cover { object-position: 44% center; }
+  .caster-hero .caster-button { padding-inline: .85em; }
+  .caster-lesson p { margin-left: 0; }
+  .caster-booth .caster-button { width: 100%; }
+}
+@media (max-width: 760px) {
+  .caster-school { --school-pad: clamp(1rem, 5vw, 2rem); --cover-height: clamp(13rem, 60vw, 20rem); }
+  .caster-hero { display: block; padding-block: calc(var(--cover-height) + 1.15rem) 2rem; }
+  .caster-cover { height: var(--cover-height); object-position: 82% 50%; clip-path: polygon(0 0, 100% 0, 100% 89%, 0 100%); }
+  .caster-intro { width: 100%; }
+  .caster-kicker { font-size: .875rem; }
+  .site-shell[data-ycs-theme] .caster-hero h1 { font-size: min(20.5vw, 6.5rem); margin-block: .15em .22em; }
+  .site-shell[data-ycs-theme="dota2"] .caster-hero h1 { font-size: min(17vw, 6.25rem); }
+  .caster-lead { max-width: 30rem; font-size: 1.0625rem; }
+  .caster-actions { gap: .625rem; }
+  .caster-hero .caster-button, .caster-booth .caster-button { flex: 1 1 8rem; min-height: 3rem; padding-inline: .5rem; gap: .4rem; }
+  .caster-program, .caster-practice, .caster-join { grid-template-columns: minmax(0, 1fr); padding-block: 2.25rem; gap: 1.5rem; }
+  .caster-duo { grid-row: 2; width: 100%; aspect-ratio: 1.65; }
+  .caster-lesson p { margin-bottom: 1.1rem; }
+  .caster-lesson summary { gap: .75rem; }
+  .caster-booth { border-left: none; border-top: 1px solid var(--ycs-line); padding: 1.5rem 0 0; }
+  .caster-booth .caster-actions { gap: .625rem; }
+  .caster-contacts { padding-left: 0; gap: .75rem; }
+  .caster-timer { font-size: 4.5rem; }
+  .caster-broadcasts { width: auto; }
+}
+@media (min-width: 371px) and (max-width: 440px) {
+  .caster-school .caster-actions .caster-button { font-family: 'YCS Condensed', sans-serif; font-size: 1.0625rem; }
+}
+@media (max-width: 370px) {
+  .caster-hero .caster-button, .caster-booth .caster-button { flex-basis: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html:has(.caster-school) { scroll-behavior: auto; }
+  .caster-button { transition: none; }
+}

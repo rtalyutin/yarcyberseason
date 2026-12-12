@@ -6,6 +6,7 @@
   "scripts": {
     "ycs:sync": "node scripts/ycs-contract.mjs --sync",
     "ycs:matrix": "node scripts/ycs-matrix.mjs",
+    "ycs:demo": "node scripts/ycs-demo.mjs",
     "ycs:contract": "node scripts/ycs-contract.mjs",
     "test:accessibility": "node scripts/ycs-a11y.mjs",
     "test:ycs": "node --test tests/ycs-*.test.mjs",

@@ -50,3 +50,4 @@ jobs:
         run: |
           export CHROMIUM_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
           node scripts/ycs-ui.mjs "$RUNNER_TEMP/ui"
+          npm run ycs:demo -- ../Tg-mcp --ceramic --check

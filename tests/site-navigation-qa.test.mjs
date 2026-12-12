@@ -102,6 +102,18 @@ test('catalogue and archive render through shared app shell with reachable skip 
   }
 });
 
+test('only Dota 2 tournament pages expose the rune, and the game stays closed at first render', async () => {
+  const { listPublicRoutes } = await server.ssrLoadModule('/src/lib/public-routes.js');
+  const expected = new Set(catalogue.tournaments.filter(t => t.discipline === 'Dota 2')
+    .map(t => `/tournaments/${t.slug}`));
+  if ((catalogue.nextTournament || catalogue.currentTournament).discipline === 'Dota 2') expected.add('/tournaments/next');
+  for (const { pathname } of listPublicRoutes()) {
+    const html = await readFile(new URL(`../dist/client${pathname}/index.html`, import.meta.url), 'utf8');
+    assert.equal((html.match(/class="rune-egg-trigger"/g) || []).length, expected.has(pathname) ? 1 : 0, pathname);
+    assert.ok(!html.includes('rr-dialog'), pathname);
+  }
+});
+
 test('unknown tournament routes do not claim an unrelated current tournament', async () => {
   for (const pathname of ['/tournaments/missing/matches/missing', '/tournaments/missing/matchday']) {
     const html = await render(React.createElement(App, { initialPath: pathname }));

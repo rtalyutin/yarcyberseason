@@ -1,0 +1,74 @@
+.rune-egg {
+  position: absolute;
+  z-index: 1;
+  top: 91px;
+  right: 20%;
+}
+
+.rune-egg-trigger {
+  position: relative;
+  display: grid;
+  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+  place-items: center;
+  width: 68px;
+  height: 70px;
+  padding: 0 0 10px;
+  background: none;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.rune-egg-trigger::before,
+.rune-egg-trigger::after {
+  content: '';
+  position: absolute;
+  inset: auto 8% 2% 8%;
+  height: 17%;
+  border: 1px solid #65ffdc9c;
+  box-shadow: 0 0 7px #02e5bf70, inset 0 0 7px #02e5bf80;
+  border-radius: 50%;
+}
+
+.rune-egg-trigger::after { transform: scale(.58); }
+.rune-egg-trigger img {
+  position: relative;
+  width: auto;
+  height: 80%;
+  filter: drop-shadow(0 2px 2px #001c1e) drop-shadow(0 0 8px #00ffd6a8);
+}
+.rune-egg-trigger:is(:hover, :focus-visible) img {
+  filter: drop-shadow(0 0 4px #bafff7) drop-shadow(0 0 10px #01ffd1);
+}
+
+.rune-egg [role="status"] {
+  position: absolute;
+  pointer-events: none;
+  right: 0;
+  width: max-content;
+  max-width: 180px;
+  padding: 7px 10px;
+  font: 13px/1.5 "YCS Sans", sans-serif;
+  color: #fff3da;
+  background: #0c2022;
+  border: 1px solid #906d3f;
+}
+
+/* The compact section headers and phone layouts have no open water. */
+:is(.tn-page--swiss, .tn-page--playoffs) .rune-egg { top: 13px; right: 0; }
+:is(.tn-page--swiss, .tn-page--playoffs) .rune-egg-trigger { width: 48px; height: 48px; padding-bottom: 6px; }
+@media (max-width: 767px) {
+  .rune-egg { top: 13px; right: 0; }
+  .rune-egg-trigger { width: 48px; height: 48px; padding-bottom: 6px; }
+  .tn-page[data-discipline="Dota 2"] .tn-breadcrumb { padding-inline-end: 54px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rune-egg-trigger img { animation: rune-drift 3.6s ease-in-out infinite; }
+  .rune-egg-trigger::before { animation: rune-ripple 3.6s ease-out infinite; }
+  @keyframes rune-drift { 50% { transform: translateY(-4px); } }
+  @keyframes rune-ripple {
+    0% { opacity: 0; transform: scale(.55); }
+    30% { opacity: 1; }
+    100% { opacity: 0; transform: scale(1.2); }
+  }
+}

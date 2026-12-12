@@ -470,6 +470,8 @@ When implementing from a selected generated mock, treat that image as the source
 
 ## YCS design decisions
 
+- December 12, 2026. The user requested a game Easter egg only on Dota 2 tournament pages. «Руны Волги» follows the tournament discipline across all three themes. Keep the existing home Easter eggs independent.
+
 - October 3 MVP design feedback: Roman rejected the wide MVP mock as 3/5 and instructed using the existing YCS Figma screen, Product Design and game-studio-owner input. Match the current shared website menu exactly; the inspected Figma YCS Mini App source provides brand/logo/art, not desktop navigation. Hide counted-map quantities everywhere and hide pending/excluded counters (including «2 ожидают» and «0 исключены»). Show revised drawn concepts before implementation; the selected structure must support all three existing site themes with the same tournament data. Preserve truthful provisional recalculation status and do not fabricate portraits, awards or rankings.
 
 - October 3 MVP visual selection: Roman selected the third displayed R3 image, `exec-6f608da6-70f5-4eb7-9186-3569107c087b.png` («Открытый протокол»). Implement one editorial leader margin and a ranking workspace with the calculation opened directly beneath its player's row. The first real ranked player and first real map are open initially; users can collapse or choose others. Apply the structure to all three website themes; the Dota target uses mint/ivory/deep teal and city riverside art. On narrow screens the identity precedes the ranking. This selection authorizes implementation, not a new public release.

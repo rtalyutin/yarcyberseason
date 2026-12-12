@@ -1,4 +1,5 @@
 import { PreparationLink } from './PreparationLink.jsx';
+import { RuneEgg } from './river-runes/RuneEgg.jsx';
 import { InternalLink, TeamLink, MatchLink } from './CommunityLinks.jsx';
 import { community } from '../data/community.js';
 import { regulationsByDiscipline, regulationsByTournament } from '../data/regulations.js';
@@ -138,6 +139,7 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
   const active = model.sections.find((section) => section.id === view.section);
   const swiss = arena && tournament.discipline === 'Dota 2' && active?.stage?.type === 'swiss';
   const playoffs = arena && Boolean(active?.stage?.seeding);
+  const compactHeader = swiss || playoffs;
   const archived = isArchive(tournament);
   const regulation = regulationsByTournament[tournament.id] ?? regulationsByDiscipline[tournament.discipline];
   const sourceFacts = (tournament.facts || []).filter((fact) => !/подтвержд[её]нн.*матч/i.test(fact));
@@ -166,24 +168,28 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
   }
   return (
     <main className={`tn-page${arena ? ' tn-page--arena' : ''}${swiss ? ' tn-page--swiss' : ''}${playoffs ? ' tn-page--playoffs' : ''}`} data-section={view.section} data-tournament={tournament.slug} data-discipline={tournament.discipline}>
-      {swiss || playoffs ? <header className="tn-heading"><nav className="tn-breadcrumb" aria-label="Путь к турниру"><InternalLink href="/tournaments">Турниры</InternalLink><span>/</span><span aria-current="page">{tournament.title}</span></nav>{tournament.matchday && <InternalLink className="tn-context-link" href={tournament.matchday.route}>Матчи по дням · Matchday<ArrowUpRight aria-hidden="true" /></InternalLink>}</header> : <header className="tn-heading">
+      <header className="tn-heading">
         <nav className="tn-breadcrumb" aria-label="Путь к турниру"><InternalLink href="/tournaments">Турниры</InternalLink><span>/</span><span aria-current="page">{tournament.title}</span></nav>
-        <div className="tn-title-row"><h1>{tournament.title}</h1>{!arena && <span className={`tn-status tn-status--${tournament.status}`}>{tournament.statusLabel}</span>}</div>
-        {tournament.dates?.display && <p className="tn-date">{tournament.dates.display}</p>}
-        {arena ? <div className="tn-passport">
-          {tournament.participants ? <span><Users aria-hidden="true" />{participantCount(tournament)} команд</span> : sourceFacts.filter((fact) => /команд/i.test(fact)).map((fact) => <span key={fact}><Users aria-hidden="true" />{fact}</span>)}
-          {(tournament.prizeDistribution?.total || sourceFacts.find((fact) => /₽|руб/i.test(fact))) && <span><Trophy aria-hidden="true" />{tournament.prizeDistribution?.total || sourceFacts.find((fact) => /₽|руб/i.test(fact))}</span>}
-          {tournament.statusLabel && <span><LockSimple aria-hidden="true" />{tournament.statusLabel}</span>}
-          {sourceFacts.filter((fact) => !/команд|₽|руб/i.test(fact) && fact !== tournament.statusLabel).map((fact) => <span key={fact}>{fact}</span>)}
-          {regulation && <a href={regulation.url} target="_blank" rel="noopener noreferrer"><FileText aria-hidden="true" />Регламент PDF<ArrowUpRight aria-hidden="true" /></a>}
-        </div> : !archived && tournament.registration?.status === 'closed' && <p className="tn-registration-closed">{tournament.registration.message} · {registrationCountLabel(tournament)}</p>}
-        {tournament.id === 'cs2-lce-november-2026' && <p>Актуальное расписание — на этой странице. Время в PDF-регламенте не используется.</p>}
-        {(!archived || regulation || tournament.matchday) && <div className="tn-header-actions">
-          {tournament.matchday && <InternalLink className="tn-outline" href={tournament.matchday.route}>Матчи по дням · Matchday<ArrowUpRight aria-hidden="true" /></InternalLink>}
-          {!archived && [tournament.primaryAction, tournament.secondaryAction].filter((action) => action && (!arena || (!action.target.includes('section=participants') && action.target !== '#format'))).map((action) => /^(https?:|mailto:|tel:)/.test(action.target) ? <a className="tn-outline" href={action.target} key={action.target}>{action.label}<ArrowUpRight aria-hidden="true" /></a> : <InternalLink className="tn-outline" href={action.target} key={action.target}>{action.label}<ArrowUpRight aria-hidden="true" /></InternalLink>)}
-          {!arena && regulation && <a className="tn-outline" href={regulation.url} target="_blank" rel="noopener noreferrer">{regulation.label}<ArrowUpRight aria-hidden="true" /></a>}
-        </div>}
-      </header>}
+        {tournament.discipline === 'Dota 2' && <RuneEgg />}
+        {compactHeader && tournament.matchday && <InternalLink className="tn-context-link" href={tournament.matchday.route}>Матчи по дням · Matchday<ArrowUpRight aria-hidden="true" /></InternalLink>}
+        {!compactHeader && <>
+          <div className="tn-title-row"><h1>{tournament.title}</h1>{!arena && <span className={`tn-status tn-status--${tournament.status}`}>{tournament.statusLabel}</span>}</div>
+          {tournament.dates?.display && <p className="tn-date">{tournament.dates.display}</p>}
+          {arena ? <div className="tn-passport">
+            {tournament.participants ? <span><Users aria-hidden="true" />{participantCount(tournament)} команд</span> : sourceFacts.filter((fact) => /команд/i.test(fact)).map((fact) => <span key={fact}><Users aria-hidden="true" />{fact}</span>)}
+            {(tournament.prizeDistribution?.total || sourceFacts.find((fact) => /₽|руб/i.test(fact))) && <span><Trophy aria-hidden="true" />{tournament.prizeDistribution?.total || sourceFacts.find((fact) => /₽|руб/i.test(fact))}</span>}
+            {tournament.statusLabel && <span><LockSimple aria-hidden="true" />{tournament.statusLabel}</span>}
+            {sourceFacts.filter((fact) => !/команд|₽|руб/i.test(fact) && fact !== tournament.statusLabel).map((fact) => <span key={fact}>{fact}</span>)}
+            {regulation && <a href={regulation.url} target="_blank" rel="noopener noreferrer"><FileText aria-hidden="true" />Регламент PDF<ArrowUpRight aria-hidden="true" /></a>}
+          </div> : !archived && tournament.registration?.status === 'closed' && <p className="tn-registration-closed">{tournament.registration.message} · {registrationCountLabel(tournament)}</p>}
+          {tournament.id === 'cs2-lce-november-2026' && <p>Актуальное расписание — на этой странице. Время в PDF-регламенте не используется.</p>}
+          {(!archived || regulation || tournament.matchday) && <div className="tn-header-actions">
+            {tournament.matchday && <InternalLink className="tn-outline" href={tournament.matchday.route}>Матчи по дням · Matchday<ArrowUpRight aria-hidden="true" /></InternalLink>}
+            {!archived && [tournament.primaryAction, tournament.secondaryAction].filter((action) => action && (!arena || (!action.target.includes('section=participants') && action.target !== '#format'))).map((action) => /^(https?:|mailto:|tel:)/.test(action.target) ? <a className="tn-outline" href={action.target} key={action.target}>{action.label}<ArrowUpRight aria-hidden="true" /></a> : <InternalLink className="tn-outline" href={action.target} key={action.target}>{action.label}<ArrowUpRight aria-hidden="true" /></InternalLink>)}
+            {!arena && regulation && <a className="tn-outline" href={regulation.url} target="_blank" rel="noopener noreferrer">{regulation.label}<ArrowUpRight aria-hidden="true" /></a>}
+          </div>}
+        </>}
+      </header>
       <div className="tn-layout">
         <aside className="tn-sidebar">
           <p className="tn-eyebrow">Разделы турнира</p>

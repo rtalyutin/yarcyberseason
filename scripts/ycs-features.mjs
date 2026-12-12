@@ -167,6 +167,134 @@ async function testRequests() {
     'LFG confirmed: lost reply, one receipt, no leak, proposal, confirmation, cancellation, correction, erasure and logout.',
   );
 }
+async function testOrder() {
+  const priceFixture = (await load('test/ycs-price-fixture.ts')).priceFixture;
+  const { checkPrices } = await load('src/ycs/price.ts');
+  backend.catalog.prices = checkPrices(priceFixture()).source;
+  const sensitive = 'Уточните + эфир & #афиша';
+  const posts = [];
+  const log = (r) => {
+    if (r.method() === 'POST') {
+      posts.push(r.url());
+      if (r.url() === api + '/api/ycs/v1/quote') {
+        assert.deepEqual(Object.keys(r.postDataJSON()).sort(), [
+          'broadcast',
+          'count',
+          'game',
+          'mode',
+          'version',
+        ]);
+      }
+    }
+    if (decodeURI(r.url()).includes('афиша') || r.postData()?.includes('афиша'))
+      errors.push('commercial text left the browser');
+  };
+  guest.on('request', log);
+  await guest.goto(origin + '/');
+  await guest.evaluate(() => localStorage.setItem('ycs-theme', 'dota2'));
+  await guest.goto(origin + '/matches');
+  await guest.locator('.site-shell[data-theme=dota2]').waitFor();
+  await guest.getByRole('link', { name: 'Заказать турнир', exact: true }).click();
+  await guest.locator('#order .order-price strong').filter({ hasText: '₽' }).waitFor();
+  const stats = guest.locator('.order-stats dd');
+  assert.deepEqual(await stats.allTextContents(), ['40', '23', '8', '0', '8']);
+  await screenshot(guest, 'order-1440');
+  await guest.goBack();
+  await guest.locator('.site-shell[data-theme=dota2] .calendar-page').waitFor();
+  await guest.goto(origin + '/corporate');
+  const dialog = guest.getByRole('dialog', { name: 'Обсудить свой турнир' });
+  await guest.getByRole('link', { name: 'Обсудить свой турнир' }).first().click();
+  await dialog.waitFor();
+  await guest.keyboard.press('Escape');
+  await dialog.waitFor({ state: 'hidden' });
+  const trial = guest.locator('.operator-case').filter({ hasText: 'Лига цифровой экономики' });
+  await trial.waitFor();
+  assert.match(await trial.innerText(), /5 команд · 13 матчей/);
+  assert.match(await trial.innerText(), /Финал BO5/);
+  await trial.getByText('Провести похожий').click();
+  await guest.getByText('Нужен индивидуальный сценарий', { exact: true }).waitFor();
+  const count = guest.locator('#order-count');
+  assert.equal(await count.inputValue(), '5');
+  const text = guest.getByLabel('Текст обращения', { exact: true });
+  assert.match(await text.inputValue(), /Лига цифровой экономики/);
+  await count.fill('24');
+  assert.doesNotMatch(await text.inputValue(), /₽|Матчей —|Дней на/);
+  const game = guest.getByLabel('Игра и формат', { exact: true });
+  const select = async (name) =>
+    guest
+      .locator('#order label')
+      .filter({ has: guest.locator('input[type=radio]') })
+      .filter({ hasText: name })
+      .first()
+      .click();
+  await game.selectOption('tanks-3');
+  await button(guest, '16').click();
+  await select('Очный плей-офф');
+  await select('Со студией');
+  await guest.locator('.order-price strong').filter({ hasText: '₽' }).waitFor();
+  assert.deepEqual(await stats.allTextContents(), ['48', '94', '24', '14', '24']);
+  const amount = await guest.locator('.order-price strong').innerText();
+  assert.ok((await text.inputValue()).includes(amount));
+  await game.selectOption('tekken');
+  await button(guest, '4').click();
+  await select('Весь турнир очно');
+  await select('Без эфира');
+  assert.deepEqual(await stats.allTextContents(), ['4', '9', '6', '6', '0']);
+  await game.selectOption('dota2-mid');
+  await button(guest, '32').click();
+  await select('Очный плей-офф');
+  await select('С эфиром');
+  assert.deepEqual(await stats.allTextContents(), ['32', '350', '50', '30', '50']);
+  await guest.locator('.order-warning').waitFor();
+  await guest.locator('.order-price strong').filter({ hasText: '₽' }).waitFor();
+  await guest.locator('#order-note').fill(sensitive);
+  const message = await text.inputValue();
+  const telegram = guest.getByRole('link', { name: 'Открыть Telegram', exact: true });
+  const email = guest.getByRole('link', { name: 'Написать на почту', exact: true });
+  assert.equal(new URL(await email.getAttribute('href')).searchParams.get('body'), message);
+  assert.equal(new URL(await telegram.getAttribute('href')).searchParams.get('text'), message);
+  assert.ok(!decodeURI(guest.url()).includes('афиша'));
+  await context.grantPermissions(['clipboard-write', 'clipboard-read'], { origin });
+  await button(guest, 'Скопировать').click();
+  await button(guest, 'Скопировано').waitFor();
+  await guest.evaluate(() =>
+    Object.defineProperty(navigator, 'clipboard', {
+      value: {
+        writeText: async () => {
+          throw new Error('test');
+        },
+      },
+      configurable: true,
+    }),
+  );
+  await guest.locator('#order-note').fill(sensitive.repeat(130));
+  await button(guest, 'Скопировать').click();
+  await guest.getByText('Автоматическое копирование', { exact: false }).waitFor();
+  assert.ok(!(await telegram.getAttribute('href')).includes('?text'));
+  assert.ok((await text.inputValue()).includes(sensitive.repeat(130)));
+  await button(guest, 'В торговом центре').click();
+  assert.ok(!(await text.inputValue()).includes('₽'));
+  await button(guest, 'Подготовка').click();
+  assert.equal(await guest.locator('.order-programs a[href^="/training"]').count(), 4);
+  await button(guest, 'Партнёрство').click();
+  await guest.locator('.order-partnership a[href="/partners"]').waitFor();
+  await button(guest, 'Для сотрудников').click();
+  await guest.locator('#order-note').fill('');
+  await guest.setViewportSize({ width: 360, height: 800 });
+  await guest.locator('#order').evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await screenshot(guest, 'order-360');
+  await guest
+    .locator('.order-format')
+    .evaluate((el) => el.scrollIntoView({ block: 'start', behavior: 'instant' }));
+  await screenshot(guest, 'comparison-360');
+  await guest.setViewportSize({ width: 1440, height: 940 });
+  assert.ok(posts.every((u) => u === api + '/api/ycs/v1/quote'));
+  guest.off('request', log);
+  backend.catalog.prices = null;
+  console.log(
+    'BIZ confirmed: 4 benchmark scenarios, 5 and 24 custom, direct contact preview, clipboard denied, long text and return with the same theme.',
+  );
+}
 try {
   await context.route('**/*', async (route) => {
     const req = route.request(),
@@ -200,6 +328,7 @@ try {
     await page.clock.setFixedTime(new Date('2026-12-12T09:00:00Z'));
   }
   if (enabled('lfg')) await testRequests();
+  if (enabled('biz')) await testOrder();
   assert.deepEqual(errors, []);
 } catch (error) {
   console.log('Runtime errors', errors, ids.length, error.message.slice(0, 800));

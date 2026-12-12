@@ -45,6 +45,11 @@ export const routes = {
     "method": "POST",
     "schema": "PairResult"
   },
+  "quote": {
+    "path": "/api/ycs/v1/quote",
+    "method": "POST",
+    "schema": "Quote"
+  },
   "capabilities": {
     "path": "/api/orgs/ycs/v1/capabilities",
     "method": "GET",

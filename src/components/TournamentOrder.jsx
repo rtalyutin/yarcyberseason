@@ -1,0 +1,461 @@
+import { useEffect, useRef, useState } from 'react';
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Copy,
+  EnvelopeSimple,
+  PaperPlaneTilt,
+  UsersThree,
+  Storefront,
+  MicrophoneStage,
+  GraduationCap,
+  Handshake,
+  Buildings,
+} from '@phosphor-icons/react';
+import { client, enabled } from '../api/ycs/transport.js';
+import {
+  games,
+  modes,
+  sizes,
+  broadcasts,
+  exclusions,
+  services,
+  initialOrder,
+  selection,
+  estimate,
+  coverage,
+  readOrder,
+  orderHref,
+  brief,
+  outgoing,
+  permittedQuote,
+  priceLabel,
+  priceTerms,
+} from '../lib/tournament-order.js';
+import { programs } from '../lib/preparation.js';
+import { InternalLink } from './CommunityLinks.jsx';
+import { PreparationLink } from './PreparationLink.jsx';
+import './tournament-order.css';
+
+const icons = {
+  staff: UsersThree,
+  expo: Buildings,
+  mall: Storefront,
+  stream: MicrophoneStage,
+  training: GraduationCap,
+  support: Handshake,
+};
+const orderCode = (choice) => JSON.stringify(choice);
+function usePrice(choice) {
+  const key = choice && estimate(choice) ? orderCode(choice) : '';
+  const [last, remember] = useState(null);
+  useEffect(() => {
+    if (!key || !enabled) {
+      remember(null);
+      return;
+    }
+    const connection = new AbortController();
+    const current = JSON.parse(key);
+    let timer;
+    remember({ key, status: 'pending' });
+    client
+      .public('quote', {
+        body: current,
+        signal: AbortSignal.any([connection.signal, AbortSignal.timeout(12000)]),
+      })
+      .then((result) => {
+        if (connection.signal.aborted) return;
+        const price = permittedQuote(result);
+        if (!price) {
+          remember({ key, status: result?.status === 'individual' ? 'individual' : 'unavailable' });
+          return;
+        }
+        remember({ key, status: 'ready', price });
+        function expire() {
+          if (connection.signal.aborted) return;
+          const remaining = Date.parse(price.validUntil) - Date.now();
+          if (remaining <= 0) remember({ key, status: 'unavailable' });
+          else timer = setTimeout(expire, Math.min(remaining, 2147483647));
+        }
+        expire();
+      })
+      .catch(() => {
+        if (!connection.signal.aborted) remember({ key, status: 'unavailable' });
+      });
+    return () => {
+      connection.abort();
+      clearTimeout(timer);
+    };
+  }, [key]);
+  if (!key) return { status: 'individual' };
+  if (!enabled) return { status: 'manual' };
+  return last?.key === key ? last : { status: 'pending' };
+}
+const amountLabels = {
+  pending: 'Уточняем стоимость…',
+  unavailable: 'Расчёт временно недоступен',
+  individual: 'Нужен индивидуальный расчёт',
+  manual: 'Стоимость по запросу',
+};
+function Packages({ order, update }) {
+  return (
+    <fieldset className="order-field">
+      <legend>Эфир</legend>
+      <div className="order-options">
+        {Object.entries(broadcasts).map(([id, title]) => (
+          <label key={id}>
+            <input
+              type="radio"
+              name="broadcast"
+              value={id}
+              checked={order.broadcast === id}
+              onChange={() => update({ broadcast: id })}
+            />
+            <span>{title}</span>
+          </label>
+        ))}
+      </div>
+      <p>{coverage(order)}</p>
+    </fieldset>
+  );
+}
+function Workshop({ order, update, quote, example }) {
+  const choice = selection(order),
+    volume = estimate(choice),
+    game = games[order.game];
+  const unit = game.roster === 1 ? 'Участников' : 'Команд';
+  return (
+    <>
+      {example && (
+        <p className="order-origin">
+          По примеру турнира «{example.title}»{' '}
+          <button type="button" onClick={() => update({ example: '' })}>
+            Убрать пример
+          </button>
+        </p>
+      )}
+      <div className="order-board">
+        <div className="order-settings">
+          <label className="order-field">
+            Игра и формат
+            <select
+              aria-label="Игра и формат"
+              value={order.game}
+              onChange={(e) => update({ game: e.target.value })}
+            >
+              {Object.entries(games).map(([id, item]) => (
+                <option key={id} value={id}>
+                  {item.title} · {item.platform}
+                </option>
+              ))}
+            </select>
+          </label>
+          <div className="order-field">
+            <label htmlFor="order-count">{unit}</label>
+            <div className="order-count">
+              <input
+                id="order-count"
+                type="number"
+                min="1"
+                step="1"
+                placeholder="Число"
+                inputMode="numeric"
+                value={order.count}
+                aria-invalid={!choice}
+                onChange={(e) => update({ count: e.target.value })}
+              />
+              <div className="order-options">
+                {Object.keys(sizes).map((n) => (
+                  <button
+                    type="button"
+                    key={n}
+                    aria-pressed={order.count === n}
+                    onClick={() => update({ count: n })}
+                  >
+                    {n}
+                  </button>
+                ))}
+              </div>
+            </div>
+            {!choice && <p role="alert">Укажите целое число заявок больше нуля.</p>}
+          </div>
+          <Packages {...{ order, update }} />
+        </div>
+        <div className="order-stats" aria-live="polite">
+          <p className="order-small">
+            {game.platform} · {modes[order.mode]}
+          </p>
+          <h4>{game.title}</h4>
+          {!choice ? (
+            <p>Для расчёта укажите количество.</p>
+          ) : !volume ? (
+            <>
+              <h5>Нужен индивидуальный сценарий</h5>
+              <p>
+                {unit} · {order.count}. Обсудим сетку и продолжительность с организатором.
+              </p>
+            </>
+          ) : (
+            <>
+              <dl>
+                {[
+                  [game.roster === 1 ? 'Участников' : 'Игроков без запасных', volume.people],
+                  ['Матчей', volume.matches],
+                  ['Игровых дней', volume.days],
+                  ['Дней на площадке', volume.onsiteDays],
+                  ['Матчей в эфире', volume.streamed],
+                ].map(([label, value]) => (
+                  <div key={label}>
+                    <dt>{label}</dt>
+                    <dd>{value}</dd>
+                  </div>
+                ))}
+              </dl>
+              {volume.preliminary && <p className="order-warning">Для 32 заявок сетка предварительная.</p>}
+            </>
+          )}
+          {choice && (
+            <div className="order-price">
+              {quote.price ? (
+                <>
+                  <strong>{priceLabel(quote.price)}</strong>
+                  <small>{priceTerms(quote.price)}</small>
+                </>
+              ) : (
+                <>
+                  <strong>{amountLabels[quote.status]}</strong>
+                  <small>Передайте параметры организатору, чтобы уточнить смету.</small>
+                </>
+              )}
+            </div>
+          )}
+        </div>
+      </div>
+      <fieldset className="order-format">
+        <legend>Где провести турнир</legend>
+        <div>
+          {Object.entries(modes).map(([id, title]) => {
+            const option = choice && estimate({ ...choice, mode: id });
+            return (
+              <label key={id}>
+                <input
+                  type="radio"
+                  name="mode"
+                  value={id}
+                  checked={order.mode === id}
+                  onChange={() => update({ mode: id })}
+                />
+                <span>
+                  <strong>{title}</strong>
+                  <small>
+                    {id === 'online'
+                      ? 'Все играют удалённо'
+                      : id === 'playoffs'
+                        ? 'Группы онлайн, финальная часть на площадке'
+                        : 'Все этапы на площадке'}
+                  </small>
+                  <b>{option ? 'Дней на площадке · ' + option.onsiteDays : 'Объём согласуем'}</b>
+                  {order.mode === id && <Check weight="bold" aria-hidden="true" />}
+                </span>
+              </label>
+            );
+          })}
+        </div>
+      </fieldset>
+      <p className="order-footnote">{exclusions}.</p>
+    </>
+  );
+}
+function MessagePreview({ message, service }) {
+  const preview = useRef();
+  const [result, set] = useState(null);
+  const links = outgoing(message, service.title + ' · ЯКС');
+  const same = result?.text === message;
+  const [opened, open] = useState(null);
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(message);
+      set({ text: message, copied: true });
+    } catch {
+      set({ text: message, copied: false });
+      preview.current?.focus();
+      preview.current?.select();
+    }
+  }
+  useEffect(() => {
+    set(null);
+    open(null);
+  }, [message]);
+  return (
+    <section className="order-preview" aria-label="Предпросмотр обращения">
+      <h4>Текст для организатора</h4>
+      <textarea
+        readOnly
+        value={message}
+        ref={preview}
+        rows={Math.min(16, Math.max(5, message.split('\n').length + 2))}
+        aria-label="Текст обращения"
+        onFocus={(e) => e.target.select()}
+      />
+      <p>
+        Проверьте текст и выберите способ связи. Сообщение отправите сами в Telegram или почтовом приложении.
+      </p>
+      {links.copy && (
+        <p role="status">Для ссылки текст слишком длинный. Скопируйте его целиком перед переходом.</p>
+      )}
+      <div className="order-exit">
+        <button type="button" onClick={copy}>
+          {same && result.copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+          {same && result.copied ? 'Скопировано' : 'Скопировать'}
+        </button>
+        <a href={links.telegram} target="_blank" rel="noopener noreferrer" onClick={() => open(message)}>
+          <PaperPlaneTilt aria-hidden="true" />
+          Открыть Telegram
+        </a>
+        <a href={links.mail} onClick={() => open(message)}>
+          <EnvelopeSimple aria-hidden="true" />
+          Написать на почту
+        </a>
+      </div>
+      <div aria-live="polite">
+        {same && !result.copied ? (
+          <p>Автоматическое копирование недоступно. Текст выделен, скопируйте его вручную.</p>
+        ) : (
+          opened === message && (
+            <p>
+              Если приложение не открылось или текст не подставился, скопируйте его и выберите удобный канал.
+            </p>
+          )
+        )}
+      </div>
+    </section>
+  );
+}
+function RelatedServices({ service }) {
+  if (service === 'training')
+    return (
+      <ul className="order-programs">
+        {programs.map((program) => (
+          <li key={program.id}>
+            <h4>{program.title}</h4>
+            <b>{program.scope}</b>
+            <p>{program.summary}</p>
+            <PreparationLink program={program.id} source="/corporate">
+              {program.action}
+            </PreparationLink>
+          </li>
+        ))}
+      </ul>
+    );
+  return (
+    <div className="order-partnership">
+      <p>
+        Выберите событие или дисциплину и расскажите, как хотите поддержать турнир. На странице партнёров
+        собраны подтверждённые размещения, показатели с источниками и примеры отчётности.
+      </p>
+      <InternalLink className="operator-primary" href="/partners">
+        Форматы партнёрства <ArrowRight aria-hidden="true" />
+      </InternalLink>
+    </div>
+  );
+}
+export function TournamentOrder({ examples }) {
+  const [order, setOrder] = useState(initialOrder);
+  const [notes, setNotes] = useState({});
+  const box = useRef();
+  const example = examples.find((t) => t.id === order.example);
+  const choice = selection(order);
+  const quote = usePrice(choice);
+  const service = services[order.service];
+  const note = notes[order.service] || '';
+  const message = brief(order, note, quote.price, example);
+  const cases = examples.map((t) => t.id).join('/');
+  useEffect(() => {
+    const sync = () => {
+      setOrder(readOrder(location.search, examples));
+      if (location.hash === '#order')
+        requestAnimationFrame(() => box.current?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+    };
+    sync();
+    window.addEventListener('popstate', sync);
+    window.addEventListener('hashchange', sync);
+    return () => {
+      window.removeEventListener('popstate', sync);
+      window.removeEventListener('hashchange', sync);
+    };
+  }, [cases]);
+  function update(patch) {
+    const value = { ...order, ...patch };
+    setOrder(value);
+    history[patch.service ? 'pushState' : 'replaceState']({}, '', orderHref(value));
+  }
+  return (
+    <section className="order" id="order" ref={box} aria-labelledby="order-title">
+      <header>
+        <div>
+          <p className="operator-kicker">Услуги ЯКС</p>
+          <h2 id="order-title">Заказать турнир</h2>
+        </div>
+        <p>
+          ЯКС организует турнир целиком, арендует необходимую технику и нанимает персонал. Объём работ и смету
+          согласуем с вами до старта.
+        </p>
+      </header>
+      <div className="order-services" role="group" aria-label="Услуга">
+        {Object.entries(services).map(([id, item]) => {
+          const Icon = icons[id];
+          return (
+            <button
+              type="button"
+              key={id}
+              aria-pressed={order.service === id}
+              onClick={() => update({ service: id })}
+            >
+              <Icon aria-hidden="true" />
+              {item.short}
+            </button>
+          );
+        })}
+      </div>
+      <div className="order-current">
+        <h3>{service.title}</h3>
+        {service.body ? (
+          <>
+            <p>{service.body}</p>
+            {order.service === 'staff' && <Workshop {...{ order, update, quote, example }} />}
+            {order.service === 'stream' && (
+              <InternalLink className="operator-link" href="/broadcasts">
+                Записи и эфиры ЯКС <ArrowUpRight aria-hidden="true" />
+              </InternalLink>
+            )}
+            <div className="order-message">
+              <div>
+                <h4>
+                  <label htmlFor="order-note">Что важно учесть</label>
+                </h4>
+                <p>{service.hint}.</p>
+                <textarea
+                  autoComplete="off"
+                  rows={5}
+                  id="order-note"
+                  value={note}
+                  onChange={(e) => setNotes({ ...notes, [order.service]: e.target.value })}
+                  placeholder="Пожелания, если есть"
+                />
+                <p>Текст остаётся в этой вкладке. На сайте ЯКС он не сохраняется.</p>
+              </div>
+              {message ? (
+                <MessagePreview message={message} service={service} />
+              ) : (
+                <p>Укажите количество, чтобы подготовить обращение.</p>
+              )}
+            </div>
+          </>
+        ) : (
+          <RelatedServices service={order.service} />
+        )}
+      </div>
+    </section>
+  );
+}

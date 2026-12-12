@@ -44,7 +44,7 @@ export function SiteHeader({ path, navigate, theme, onThemeChange, fixedTheme = 
     setMenuOpen(false);
     navigate(href);
   };
-  const homeHref = theme === 'corporate' ? '/corporate' : '/';
+  const homeHref = currentPath==='/corporate' ? '/' : theme === 'corporate' ? '/corporate' : '/';
   const navigation = () => links.map(({ label, href, active }) => (
     <a key={href} href={href} className="ycs-header-link"
       aria-current={currentPath === href ? "page" : active ? "location" : undefined}
@@ -62,6 +62,7 @@ export function SiteHeader({ path, navigate, theme, onThemeChange, fixedTheme = 
         {theme !== 'dota2' ? <strong>ЯрКиберСезон</strong> : <span>YAR CYBER<br />SEASON</span>}
       </a>
       <nav className="ycs-header-desktop" aria-label="Основная навигация">{navigation()}</nav>
+      <a className="ycs-header-order" href="/corporate#order" onClick={event=>follow(event,'/corporate#order')}>Заказать турнир</a>
       {!fixedTheme && <div className="ycs-header-theme">{theme === 'cs2' ? <label className="cs2-theme-choice"><span>Тема</span><select aria-label="Выбрать тему" value={theme} onChange={(event) => onThemeChange(event.target.value)}>{THEMES.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}</select></label> : <ThemeSwitcher theme={theme} onChange={onThemeChange} />}</div>}
       <button ref={toggleRef} className="ycs-header-toggle" type="button"
         onClick={() => setMenuOpen((open) => !open)} aria-expanded={menuOpen}

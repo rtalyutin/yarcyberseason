@@ -75,8 +75,8 @@ export async function verifyContract(source) {
       const response = route.responses[200].content['application/json'];
       const schema = response.schema.$ref.split('/').pop();
       if (response.example) validate(schema, response.example);
-      const input=route.requestBody?.content?.['application/json'];
-      if(input?.example)validate(input.schema.$ref.split('/').pop(),input.example);
+      const input = route.requestBody?.content?.['application/json'];
+      if (input?.example) validate(input.schema.$ref.split('/').pop(), input.example);
       if (
         Boolean(route.security.length) !== path.startsWith('/api/orgs/') ||
         Object.hasOwn(routes, route.operationId)
@@ -95,6 +95,10 @@ export async function verifyContract(source) {
   for (const [filename, content] of [
     [resolve(dir, 'lock.json'), JSON.stringify(lock, null, 2) + '\n'],
     [resolve(client, 'types.d.ts'), declarations],
+    [
+      resolve(client, 'volumes.js'),
+      auto + 'export const volumeTable = ' + JSON.stringify(doc['x-ycs-volumes'], null, 2) + ';\n',
+    ],
     [resolve(client, 'routes.js'), auto + 'export const routes = ' + JSON.stringify(routes, null, 2) + ';\n'],
   ]) {
     if (source) writeFileSync(filename, content);

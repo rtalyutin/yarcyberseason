@@ -1,8 +1,84 @@
 {
   "openapi": "3.1.0",
+  "x-ycs-volumes": {
+    "version": "volumes-v1",
+    "games": {
+      "cs2-5": {
+        "title": "CS2 5×5",
+        "roster": 5,
+        "platform": "ПК"
+      },
+      "cs2-2": {
+        "title": "CS2 2×2",
+        "roster": 2,
+        "platform": "ПК"
+      },
+      "dota2-5": {
+        "title": "Dota 2 5×5",
+        "roster": 5,
+        "platform": "ПК"
+      },
+      "dota2-mid": {
+        "title": "Dota 2 1×1 мид",
+        "roster": 1,
+        "platform": "ПК"
+      },
+      "tanks-3": {
+        "title": "Мир танков 3×3",
+        "roster": 3,
+        "platform": "ПК"
+      },
+      "fc": {
+        "title": "EA SPORTS FC",
+        "roster": 1,
+        "platform": "PlayStation"
+      },
+      "tekken": {
+        "title": "Tekken 8",
+        "roster": 1,
+        "platform": "PlayStation"
+      }
+    },
+    "sizes": {
+      "4": {
+        "matches": 9,
+        "days": 6,
+        "playoffDays": 3,
+        "streamed": 6
+      },
+      "8": {
+        "matches": 23,
+        "days": 8,
+        "playoffDays": 3,
+        "streamed": 8
+      },
+      "16": {
+        "matches": 94,
+        "days": 24,
+        "playoffDays": 14,
+        "streamed": 24
+      },
+      "32": {
+        "matches": 350,
+        "days": 50,
+        "playoffDays": 30,
+        "streamed": 50
+      }
+    },
+    "broadcasts": {
+      "none": "Без эфира",
+      "stream": "С эфиром",
+      "studio": "Со студией"
+    },
+    "modes": {
+      "online": "Онлайн",
+      "playoffs": "Очный плей-офф",
+      "onsite": "Весь турнир очно"
+    }
+  },
   "info": {
     "title": "ЯрКиберСезон",
-    "version": "1.1.0",
+    "version": "1.2.0",
     "description": "Moscow dates, ISO instants with offset. score is the published scoreboard value in both public and organizer views. sourceScore preserves the units in scoreKind. series is the confirmed map count and winnerSide is official. Null means unknown, [] means no published rows. Omitted optional fields are not supplied. Use nextCursor until null with unchanged filters. A revision conflict requires a complete fresh read. Private sessions are never sent on public paths. Legacy organizer errors retain the old envelope."
   },
   "paths": {
@@ -1780,6 +1856,140 @@
           },
           "401": {
             "description": "Session missing or expired",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Access or origin denied",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Unknown or withdrawn object",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "405": {
+            "description": "Method not allowed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Stale revision, cursor or conflicting operation",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "Body exceeds UTF-8 byte limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Invalid input",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Request limit",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Unavailable dependency or disabled feature",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                },
+                "example": {
+                  "error": "service_unavailable",
+                  "operationId": "00000000000000000000000000000000"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/ycs/v1/quote": {
+      "post": {
+        "operationId": "quote",
+        "description": "PRICE. Stateless estimate in decimal RUB. No personal data, free text, expenses or negotiation parameters accepted. A missing tariff gives no price.",
+        "security": [],
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuoteInput"
+              },
+              "example": {
+                "version": "volumes-v1",
+                "game": "cs2-5",
+                "count": 8,
+                "mode": "online",
+                "broadcast": "stream"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Validated response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Quote"
+                },
+                "example": {
+                  "status": "unavailable"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
             "content": {
               "application/json": {
                 "schema": {
@@ -8922,6 +9132,179 @@
             "additionalProperties": false
           }
         ]
+      },
+      "Quote": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "unavailable"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "individual"
+              }
+            },
+            "required": [
+              "status"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "amount"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,127}$"
+              },
+              "currency": {
+                "type": "string",
+                "const": "RUB"
+              },
+              "terms": {
+                "type": "string",
+                "minLength": 1
+              },
+              "preliminary": {
+                "type": "boolean",
+                "const": true
+              },
+              "validUntil": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "amount": {
+                "type": "string",
+                "pattern": "^(?:[1-9]\\d*|0)(?:\\.\\d{1,2})?$"
+              }
+            },
+            "required": [
+              "status",
+              "version",
+              "currency",
+              "terms",
+              "preliminary",
+              "validUntil",
+              "amount"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "status": {
+                "type": "string",
+                "const": "range"
+              },
+              "version": {
+                "type": "string",
+                "pattern": "^[a-z0-9][a-z0-9-]{0,127}$"
+              },
+              "currency": {
+                "type": "string",
+                "const": "RUB"
+              },
+              "terms": {
+                "type": "string",
+                "minLength": 1
+              },
+              "preliminary": {
+                "type": "boolean",
+                "const": true
+              },
+              "validUntil": {
+                "type": "string",
+                "format": "date-time",
+                "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d(?::[0-5]\\d(?:\\.\\d+)?)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+              },
+              "lower": {
+                "type": "string",
+                "pattern": "^(?:[1-9]\\d*|0)(?:\\.\\d{1,2})?$"
+              },
+              "upper": {
+                "type": "string",
+                "pattern": "^(?:[1-9]\\d*|0)(?:\\.\\d{1,2})?$"
+              }
+            },
+            "required": [
+              "status",
+              "version",
+              "currency",
+              "terms",
+              "preliminary",
+              "validUntil",
+              "lower",
+              "upper"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      },
+      "QuoteInput": {
+        "type": "object",
+        "properties": {
+          "game": {
+            "type": "string",
+            "enum": [
+              "cs2-5",
+              "cs2-2",
+              "dota2-5",
+              "dota2-mid",
+              "tanks-3",
+              "fc",
+              "tekken"
+            ]
+          },
+          "count": {
+            "type": "integer",
+            "exclusiveMinimum": 0,
+            "maximum": 9007199254740991
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "online",
+              "playoffs",
+              "onsite"
+            ]
+          },
+          "broadcast": {
+            "type": "string",
+            "enum": [
+              "none",
+              "stream",
+              "studio"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9-]{0,127}$"
+          }
+        },
+        "required": [
+          "game",
+          "count",
+          "mode",
+          "broadcast",
+          "version"
+        ],
+        "additionalProperties": false
       },
       "Capabilities": {
         "type": "object",

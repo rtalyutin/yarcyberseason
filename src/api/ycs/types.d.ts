@@ -153,6 +153,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/ycs/v1/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description PRICE. Stateless estimate in decimal RUB. No personal data, free text, expenses or negotiation parameters accepted. A missing tariff gives no price. */
+        post: operations["quote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/orgs/ycs/v1/capabilities": {
         parameters: {
             query?: never;
@@ -1281,6 +1298,48 @@ export interface components {
                 id: string;
                 revision: number;
             }[];
+        };
+        Quote: {
+            /** @constant */
+            status: "unavailable";
+        } | {
+            /** @constant */
+            status: "individual";
+        } | {
+            /** @constant */
+            status: "amount";
+            version: string;
+            /** @constant */
+            currency: "RUB";
+            terms: string;
+            /** @constant */
+            preliminary: true;
+            /** Format: date-time */
+            validUntil: string;
+            amount: string;
+        } | {
+            /** @constant */
+            status: "range";
+            version: string;
+            /** @constant */
+            currency: "RUB";
+            terms: string;
+            /** @constant */
+            preliminary: true;
+            /** Format: date-time */
+            validUntil: string;
+            lower: string;
+            upper: string;
+        };
+        QuoteInput: {
+            /** @enum {string} */
+            game: "cs2-5" | "cs2-2" | "dota2-5" | "dota2-mid" | "tanks-3" | "fc" | "tekken";
+            count: number;
+            /** @enum {string} */
+            mode: "online" | "playoffs" | "onsite";
+            /** @enum {string} */
+            broadcast: "none" | "stream" | "studio";
+            version: string;
         };
         Capabilities: {
             version: string;
@@ -2660,6 +2719,131 @@ export interface operations {
             };
             /** @description Session missing or expired */
             401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    quote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "version": "volumes-v1",
+                 *       "game": "cs2-5",
+                 *       "count": 8,
+                 *       "mode": "online",
+                 *       "broadcast": "stream"
+                 *     }
+                 */
+                "application/json": components["schemas"]["QuoteInput"];
+            };
+        };
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "status": "unavailable"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Quote"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
                 headers: {
                     [name: string]: unknown;
                 };

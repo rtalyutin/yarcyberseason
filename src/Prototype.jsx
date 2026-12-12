@@ -727,7 +727,7 @@ export function Prototype({ initialPath = "/" }) {
       window.history.pushState({}, "", target);
       window.dispatchEvent(new Event("hashchange"));
       const element = document.getElementById(target.slice(1));
-      if (element) element.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (element) element.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"instant":"smooth", block: "start" });
       return;
     }
     const destination = new URL(target, window.location.origin);
@@ -736,11 +736,11 @@ export function Prototype({ initialPath = "/" }) {
       window.dispatchEvent(new Event("hashchange"));
       let id;
       try { id = decodeURIComponent(destination.hash.slice(1)); } catch { return; }
-      window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" }));
+      window.requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView({ behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"instant":"smooth", block: "start" }));
       return;
     }
     if (target === path && !window.location.search && !window.location.hash) {
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      window.scrollTo({ top: 0, behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches?"instant":"smooth" });
       return;
     }
     window.history.pushState({}, "", `${destination.pathname}${destination.search}${destination.hash}`);

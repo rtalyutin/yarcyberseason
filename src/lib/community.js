@@ -75,24 +75,36 @@ export function buildCommunityModel(tournaments, registry, rosters = { records: 
   const teamAliases = new Map((registry.aliases || []).map((alias) => [alias.id, alias.teamId]));
   const getTeam = (id) => teams.get(teamAliases.get(id) || id) || null;
   for (const team of teams.values()) team.legacyIds = [...teamAliases].filter(([, id]) => id === team.id).map(([id]) => id);
-  const bindings = new Map(registry.bindings.map((binding) => [matchKey(binding.tournamentId, binding.sourceName), binding.teamId]));
-  for (const t of tournaments) for (const p of t.participants || []) bindings.set(matchKey(t.id, p.displayName), p.teamId);
+  const participationBindings = [
+    ...registry.bindings,
+    ...tournaments.flatMap((t) => (t.participants || []).map((p) => ({
+      tournamentId: t.id, sourceName: p.displayName, teamId: p.teamId,
+    }))),
+  ];
+  const bindings = new Map();
+  for (const { tournamentId, sourceName, teamId } of participationBindings) {
+    const key = matchKey(tournamentId, sourceName);
+    // Name-only links cannot choose between two explicitly different IDs.
+    bindings.set(key, bindings.has(key) && bindings.get(key) !== teamId ? null : teamId);
+  }
   const resolveTeam = (tournamentId, name) => isPlaceholder(name) ? null : teams.get(bindings.get(matchKey(tournamentId, name))) || null;
   const matches = new Map();
   for (const match of flattenMatches(tournaments)) {
     const key = matchKey(match.tournamentId, match.id);
     if (!match.id || matches.has(key)) throw new Error(`Duplicate or missing match ID: ${key}`);
-    const record = { ...match, key, team1Id: match.team1Id ?? resolveTeam(match.tournamentId, match.team1)?.id ?? null, team2Id: match.team2Id ?? resolveTeam(match.tournamentId, match.team2)?.id ?? null, result: normalizeResult(match, match.discipline) };
+    const side = (id, name) => id ?? (match.authoritative ? null : resolveTeam(match.tournamentId, name)?.id ?? null);
+    const record = { ...match, key, team1Id: side(match.team1Id, match.team1), team2Id: side(match.team2Id, match.team2), result: normalizeResult(match, match.discipline) };
     matches.set(key, record);
     for (const id of new Set([record.team1Id, record.team2Id].filter(Boolean))) teams.get(id)?.matches.push(record);
   }
-  const participationBindings = [...registry.bindings, ...tournaments.flatMap((t) => (t.participants || []).map((p) => ({ tournamentId: t.id, sourceName: p.displayName, teamId: p.teamId })))];
   for (const binding of participationBindings) {
     const team = teams.get(binding.teamId), tournament = tournaments.find((t) => t.id === binding.tournamentId);
     if (!team || !tournament || team.entries.some((entry) => entry.tournament.id === tournament.id)) continue;
     const names = [...new Set(participationBindings.filter((b) => b.teamId === team.id && b.tournamentId === tournament.id).map((b) => b.sourceName))];
-    const resultGroup = resultGroups(tournament.results).find((group) => group.placements?.some((p) => names.includes(p.team)));
-    const placement = resultGroup?.placements.find((p) => names.includes(p.team))?.position || null;
+    const belongs = (p) => p.teamId ? p.teamId === team.id
+      : !tournament.authoritative && resolveTeam(tournament.id, p.team)?.id === team.id;
+    const resultGroup = resultGroups(tournament.results).find((group) => group.placements?.some(belongs));
+    const placement = resultGroup?.placements.find(belongs)?.position || null;
     const division = resultGroup?.title || null;
     const participant = tournament.participants?.find((p) => p.teamId === team.id);
     const roster = rosterByEntry.get(matchKey(tournament.id, team.id)) || null;

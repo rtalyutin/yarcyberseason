@@ -273,6 +273,20 @@ async function runPair(newWeb, newApi) {
       );
       assert.match(html, /data-prerendered="true"/);
       pair.rollback = 'revocation persisted';
+      const alias = origin + '/tournaments/pilot-legacy';
+      const initial = await (await fetch(alias)).text();
+      assert.match(initial, /data-prerendered="true"/);
+      assert.match(initial, /rel="canonical"[^>]+\/tournaments\/pilot"/);
+      const oldMatch = await guest.goto(alias + '/matches/upper-1');
+      assert.equal(oldMatch.status(), 200);
+      await guest
+        .getByText(/2\s*:\s*1/)
+        .first()
+        .waitFor();
+      const canonical = await guest.locator('link[rel="canonical"]').getAttribute('href');
+      assert.equal(new URL(canonical).pathname, target);
+      assert.equal(await guest.locator('a[href="https://example.org/vk"]').count(), 0);
+      pair.eventAndMatchAliases = true;
     } else if (newWeb) {
       await guest.getByText(/Не удалось обновить календарь/).waitFor();
       assert.equal(await guest.locator('a[href*="forms.yandex.ru"]').count(), 0);

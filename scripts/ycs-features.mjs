@@ -689,6 +689,68 @@ async function testHall() {
   await logout();
   console.log('HOF • empty, manual releases, order, related match, direct link, withdrawal and mobile');
 }
+async function testWebMcp() {
+  if (!enabled('editorial')) await stand.advance(2);
+  await guest.setViewportSize({ width: 360, height: 800 });
+  await guest.addInitScript(() => {
+    if (location.pathname !== '/webmcp') return;
+    const tools = (window.testingTools = new Map());
+    Object.defineProperty(document, 'modelContext', {
+      configurable: true,
+      value: {
+        registerTool(tool, { signal }) {
+          tools.set(tool.name, tool);
+          if (tool.name === 'ycs_get_match') {
+            tool.execute({ tournamentId: 'pilot', matchId: 'upper-1' }).then((result) => {
+              if (!signal.aborted) window.testingResult = result;
+            });
+          }
+          signal.addEventListener(
+            'abort',
+            () => {
+              if (tools.get(tool.name) === tool) tools.delete(tool.name);
+            },
+            { once: true },
+          );
+        },
+      },
+    });
+  });
+  const read = async (version) => {
+    await guest.evaluate(() => window.dispatchEvent(new Event('ycs:refresh')));
+    await guest.waitForFunction((revision) => {
+      const result = window.testingResult;
+      return (
+        window.testingTools?.size === 6 &&
+        result?.freshness === 'current' &&
+        result.catalogRevision === revision
+      );
+    }, version);
+    const data = await guest.evaluate(() => {
+      const tool = window.testingTools.get('ycs_get_match');
+      window.previousTool ||= tool;
+      return tool.execute({ tournamentId: 'pilot', matchId: 'upper-1' });
+    });
+    assert.equal(data.ok, true, JSON.stringify(data.error));
+    return data.match;
+  };
+  await guest.goto(origin + '/webmcp');
+  const first = await read(2);
+  assert.deepEqual(Object.keys(first.broadcastLinks).sort(), ['twitch', 'vk']);
+  await stand.advance(3);
+  assert.deepEqual((await read(3)).result.score, [2, 1]);
+  const stale = await guest.evaluate(() =>
+    window.previousTool.execute({ tournamentId: 'pilot', matchId: 'upper-1' }),
+  );
+  assert.equal(stale.error.code, 'SOURCE_CHANGED');
+  assert.ok(!stale.match);
+  await stand.advance(4);
+  assert.deepEqual((await read(4)).broadcastLinks, {});
+  await stand.restore(2);
+  assert.deepEqual((await read(2)).broadcastLinks, {});
+  await screenshot(guest, 'webmcp-rollback');
+  console.log('WebMCP • 6 readers, revision, withdrawn links, detached reader and rollback.');
+}
 async function testSession() {
   const { entry } = await load('test/ycs-queue-scenario.ts');
   const sent = await backend.send('/api/ycs/v1/requests', undefined, entry());
@@ -783,6 +845,11 @@ try {
   if (enabled('media')) await testMedia();
   if (enabled('hall')) await testHall();
   if (enabled('privacy')) await testSession();
+  if (enabled('webmcp')) await testWebMcp();
+  for (const page of [guest, org]) {
+    // A single group may only exercise one tab. Storage APIs require an origin.
+    if (page.url() === 'about:blank') await page.goto(origin + '/');
+  }
   const audit = await privacy.finish(resolve('dist/client'));
   console.log('Privacy checks', audit);
   await writeFile(join(output, 'privacy.json'), JSON.stringify(audit, null, 2) + '\n');

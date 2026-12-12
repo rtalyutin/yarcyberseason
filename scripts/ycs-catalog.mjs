@@ -2,6 +2,7 @@ import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { tournaments } from '../src/data/tournaments/index.js';
+import registry from '../src/data/teams.json' with { type: 'json' };
 
 // Stable namespace values for the original seven events, independent of title and dates.
 // Future imports can supply these keys directly without being added to a second registry.
@@ -46,6 +47,24 @@ export function catalogInput(version, items = tournaments) {
       const tournament = structuredClone(
         Object.fromEntries(fields.filter((k) => item[k] !== undefined).map((k) => [k, item[k]])),
       );
+      // Older tables include entrants who never got a match record. Use only a
+      // reviewed tournament-specific binding from the original bundled source.
+      // An incoming catalog (even with identical labels) supplies its own IDs.
+      if (tournaments.includes(item)) {
+        const bindings = new Map(
+          registry.bindings.filter((b) => b.tournamentId === item.id).map((b) => [b.sourceName, b.teamId]),
+        );
+        for (const stage of tournament.stages) {
+          for (const group of stage.groups || []) {
+            for (const row of group.rows || []) {
+              const known = bindings.get(row.team);
+              if (!known) continue;
+              if (row.teamId && row.teamId !== known) throw Error('Conflicting group binding in ' + item.id);
+              row.teamId = known;
+            }
+          }
+        }
+      }
       return {
         disciplineId,
         seasonId,

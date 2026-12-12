@@ -27,7 +27,15 @@ export function listPublicRoutes() {
     route('/player/profile', false),
     ...tournaments.filter((tournament) => tournament.matchday?.route).map((tournament) => route(tournament.matchday.route)),
     route('/tournaments/next', false),
-    ...tournaments.flatMap(t=>(t.aliases || []).map(slug=>route('/tournaments/'+slug,false))),
+    ...tournaments.flatMap((t) => (t.aliases || []).flatMap((slug) => {
+      const root = '/tournaments/' + encodeURIComponent(slug);
+      return [
+        route(root, false),
+        ...[...community.matches.values()].filter((m) => m.tournamentId === t.id)
+          .map((m) => route(root + '/matches/' + encodeURIComponent(m.id), false)),
+      ];
+    })),
+    ...(enabled ? [...community.teamAliases.keys()].map((id) => route('/teams/' + encodeURIComponent(id), false)) : []),
     ...tournaments.map((tournament) => route(`/tournaments/${encodeURIComponent(tournament.slug)}`)),
     ...[...community.teams.values()].map((team) => route(`/teams/${encodeURIComponent(team.id)}`)),
     ...[...community.matches.values()].map((match) => route(`/tournaments/${encodeURIComponent(match.tournamentSlug)}/matches/${encodeURIComponent(match.id)}`)),

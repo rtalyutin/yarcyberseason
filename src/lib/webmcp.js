@@ -7,7 +7,6 @@ const includes = (values, query) => !query || values.some((value) => normalize(v
 const copy = (value) => JSON.parse(JSON.stringify(value));
 const pick = (value, keys) => Object.fromEntries(keys.filter((key) => value[key] !== undefined).map((key) => [key, value[key]]));
 const string = (description) => ({ type: 'string', minLength: 1, maxLength: 200, description });
-const discipline = { type: 'string', enum: ['Dota 2', 'Counter-Strike 2'], description: 'Дисциплина, в точном написании.' };
 const pagination = {
   offset: { type: 'integer', minimum: 0, description: 'Смещение; по умолчанию 0. Используйте nextOffset из предыдущего ответа.' },
   limit: { type: 'integer', minimum: 1, maximum: 100, description: 'Размер страницы; по умолчанию 50, максимум 100.' },
@@ -31,9 +30,17 @@ function validate(input, schema) {
 /** Read the SAME in-memory public data model as the site's community pages.
  * No fetch, storage, navigation or mutations. Every result is a detached copy.
  */
-export function createWebMcpTools({ tournaments, community, dataVersion, buildGeneratedAt }) {
+export function createWebMcpTools({ tournaments, community, dataVersion, buildGeneratedAt, snapshot, current }) {
+  const discipline = {
+    type: 'string',
+    enum: [...new Set(['Dota 2', 'Counter-Strike 2', ...tournaments.map((t) => t.discipline).filter(Boolean)])],
+    description: 'Дисциплина, в точном написании.',
+  };
+  const version = { dataVersion, buildGeneratedAt, ...(snapshot ? {
+    catalogRevision: snapshot.catalogRevision, generatedAt: snapshot.generatedAt, freshness: snapshot.freshness,
+  } : {}) };
   const tournament = (id) => {
-    const found = tournaments.find((item) => item.id === id || item.slug === id);
+    const found = tournaments.find((item) => item.id === id || item.slug === id || item.aliases?.includes(id));
     if (!found) throw new QueryError('NOT_FOUND', `Турнир не найден: ${id}`);
     return found;
   };
@@ -75,11 +82,13 @@ export function createWebMcpTools({ tournaments, community, dataVersion, buildGe
       name, description, inputSchema, annotations: { readOnlyHint: true },
       execute: async (input = {}) => {
         try {
+          // Holders of a previously registered tool may invoke it after withdrawal.
+          if (current && !current()) throw new QueryError('SOURCE_CHANGED', 'Доступна другая версия каталога. Обновите список инструментов.');
           validate(input, inputSchema);
-          return copy({ ok: true, dataVersion, buildGeneratedAt, ...read(input) });
+          return copy({ ok: true, ...version, ...read(input) });
         } catch (error) {
           if (!(error instanceof QueryError)) throw error;
-          return { ok: false, dataVersion, buildGeneratedAt, error: { code: error.code, message: error.message } };
+          return { ok: false, ...version, error: { code: error.code, message: error.message } };
         }
       },
     };

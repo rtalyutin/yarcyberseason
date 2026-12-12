@@ -1,3 +1,4 @@
+import {reviewEnabled,reviewArt} from './scripts/ycs-review.mjs';
 import { archive, archiveVersion, migrated, stripUnverifiedLinks } from './scripts/ycs-archive.mjs';
 import { regulationReady } from './scripts/tanks-regulation.mjs';
 import { defineConfig } from "vite";
@@ -10,6 +11,7 @@ const buildGeneratedAt = process.env.YCS_BUILD_GENERATED_AT || new Date().toISOS
 
 export default defineConfig({
   define: {
+    __YCS_DESIGN_REVIEW__: JSON.stringify(reviewEnabled),
     __YCS_V1__: JSON.stringify(migrated),
     __YCS_ARCHIVE__: JSON.stringify(archive),
     __TANKS_V4_READY__: JSON.stringify(regulationReady()),
@@ -30,5 +32,5 @@ export default defineConfig({
       clientFiles: ["./src/main.jsx"],
     },
   },
-  plugins: [stripUnverifiedLinks(),react()],
+  plugins: [reviewArt(),stripUnverifiedLinks(),react()],
 });

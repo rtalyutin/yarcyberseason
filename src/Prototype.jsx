@@ -1,3 +1,4 @@
+import {ceramicPage} from './lib/design-review.js';
 import VideoLibrary from './components/VideoLibrary.jsx';
 import { enabled as catalogEnabled } from './api/ycs/transport.js';
 import { PublicReady } from './api/ycs/public.js';
@@ -137,7 +138,7 @@ function PageFrame({ children, navigate, path, theme, onThemeChange }) {
   const showTournamentContext = /\/matches\//.test(path);
 
   return (
-    <div ref={frameRef} data-event-cover={eventCover} data-theme={theme} data-ycs-theme={theme} className={`site-shell${isHome ? " site-shell--home" : isAbout ? " site-shell--about" : isPlayerIntake ? " site-shell--player-league" : isMatchday ? " site-shell--matchday" : isTournament ? " site-shell--tournament" : isTeam ? " site-shell--team" : ""}`}>
+    <div ref={frameRef} data-ceramic={ceramicPage(theme,path,eventCover)||undefined} data-event-cover={eventCover} data-theme={theme} data-ycs-theme={theme} className={`site-shell${isHome ? " site-shell--home" : isAbout ? " site-shell--about" : isPlayerIntake ? " site-shell--player-league" : isMatchday ? " site-shell--matchday" : isTournament ? " site-shell--tournament" : isTeam ? " site-shell--team" : ""}`}>
       <div className="site-background" aria-hidden="true" />
       <SiteHeader path={path} navigate={navigate} theme={theme} onThemeChange={onThemeChange} />
       {theme === 'cs2' && !eventCover && <Cs2Rail />}

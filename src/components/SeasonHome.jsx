@@ -46,7 +46,7 @@ export function RegistrationActions({ t, className, info = false }) {
     </>
   );
 }
-export function SeasonNotice({ t }) {
+export function SeasonNotice({ t, liveGames = [] }) {
   return (
     <div className="operator-announcements mt-announcement">
       <div>
@@ -62,6 +62,27 @@ export function SeasonNotice({ t }) {
       </div>
       <div className="mt-announcement-actions">
         <RegistrationActions t={t} className="mt-announcement-register" />
+        {liveGames
+          .filter((v) => v.t.id === t.id)
+          .map(({ match: m }) => (
+            <div key={m.id} className="season-actions">
+              <span>
+                {m.team1 || 'Уточняется'} — {m.team2 || 'Уточняется'}
+              </span>
+              {getMatchBroadcastLinks(m).map((l) => (
+                <a
+                  key={l.platform}
+                  className="season-button is-primary"
+                  href={l.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  В эфире · {l.label} <ArrowUpRight aria-hidden="true" />
+                </a>
+              ))}
+              <InternalLink href={'/tournaments/' + t.slug + '/matches/' + m.id}>К матчу</InternalLink>
+            </div>
+          ))}
         <InternalLink href={'/tournaments/' + t.slug + (t.matchCount ? '?section=matches' : '?section=info')}>
           {t.matchCount ? 'Программа матчей' : 'О турнире'} <ArrowUpRight aria-hidden="true" />
         </InternalLink>

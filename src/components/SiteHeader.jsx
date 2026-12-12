@@ -2,7 +2,9 @@ import { useEffect, useId, useRef, useState } from 'react';
 import { enabled } from '../api/ycs/transport.js';
 import { sections, communityRoute } from '../lib/community-routes.js';
 import { List, X, CaretDown } from '@phosphor-icons/react';
+import { preparationPath } from '../lib/preparation.js';
 import { THEMES } from '../lib/theme.js';
+import { SiteSearch } from './SiteSearch.jsx';
 import { ThemeSwitcher } from './ThemeSwitcher.jsx';
 import { getSiteNavigation } from '../lib/site-navigation.js';
 import '../site-header.css';
@@ -40,7 +42,11 @@ function ArchiveMenu({ path, follow }) {
         Архив <CaretDown aria-hidden="true" />
       </summary>
       <div>
-        {[{ path: '/results', label: 'Результаты' }, ...sections].map((s) => (
+        {[
+          { path: '/results', label: 'Результаты' },
+          ...sections,
+          { path: preparationPath, label: 'Тренировки' },
+        ].map((s) => (
           <a
             key={s.path}
             href={s.path}
@@ -95,6 +101,19 @@ export function SiteHeader({ path, navigate, theme, onThemeChange, fixedTheme = 
     };
   }, [menuOpen]);
 
+  const switchTheme = (next, mobile = false) => {
+    onThemeChange(next);
+    if (mobile) {
+      setMenuOpen(false);
+      toggleRef.current?.focus({ preventScroll: true });
+    } else {
+      window.requestAnimationFrame(() =>
+        headerRef.current
+          ?.querySelector('.ycs-header-theme select, .ycs-header-theme [aria-pressed=true]')
+          ?.focus({ preventScroll: true }),
+      );
+    }
+  };
   const follow = (event, href) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
@@ -106,7 +125,7 @@ export function SiteHeader({ path, navigate, theme, onThemeChange, fixedTheme = 
     [
       ...links,
       ...(enabled && mobile
-        ? sections.map((s) => ({
+        ? [...sections, { path: preparationPath, label: 'Тренировки' }].map((s) => ({
             label: s.label,
             href: s.path,
             active: communityRoute(currentPath)?.path === s.path,
@@ -180,7 +199,7 @@ export function SiteHeader({ path, navigate, theme, onThemeChange, fixedTheme = 
                 <select
                   aria-label="Выбрать тему"
                   value={theme}
-                  onChange={(event) => onThemeChange(event.target.value)}
+                  onChange={(event) => switchTheme(event.target.value)}
                 >
                   {THEMES.map((item) => (
                     <option key={item.id} value={item.id}>
@@ -190,10 +209,11 @@ export function SiteHeader({ path, navigate, theme, onThemeChange, fixedTheme = 
                 </select>
               </label>
             ) : (
-              <ThemeSwitcher theme={theme} onChange={onThemeChange} />
+              <ThemeSwitcher theme={theme} onChange={switchTheme} />
             )}
           </div>
         )}
+        {!fixedTheme && <SiteSearch path={currentPath} navigate={navigate} />}
         <button
           ref={toggleRef}
           className="ycs-header-toggle"
@@ -211,7 +231,7 @@ export function SiteHeader({ path, navigate, theme, onThemeChange, fixedTheme = 
         <nav className="ycs-header-mobile" aria-label="Мобильная навигация">
           {navigation(true)}
         </nav>
-        {!fixedTheme && <ThemeSwitcher theme={theme} onChange={onThemeChange} />}
+        {!fixedTheme && <ThemeSwitcher theme={theme} onChange={(value) => switchTheme(value, true)} />}
       </div>
     </header>
   );

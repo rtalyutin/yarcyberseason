@@ -107,3 +107,7 @@
 .site-shell[data-theme="dota2"]:has(.partners-page) .legal-footer a { color:#526862; border-color:#c3c0ab; }
 .site-shell[data-theme="dota2"]:has(.partners-page) .legal-company { color:#0e2d29; }
 .site-shell:has(.partners-page)::before { display:none; }
+/* The official opaque word mark already includes its own background. */
+.site-shell[data-ycs-theme][data-theme] .directory-identity img[src$="/mir-tankov-3x3/game.png"] {filter:none;width:clamp(72px,8vw,108px);height:auto;object-fit:contain;flex:none}
+.site-shell[data-ycs-theme][data-theme] .directory-identity {flex-wrap:wrap}
+.site-shell:not([data-ceramic]):is([data-theme="cs2"],[data-theme="dota2"]) .match-center--cs2 .mc-game-mark {filter:brightness(0) invert(1)}

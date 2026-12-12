@@ -120,3 +120,49 @@
 }
 .match-center[data-match-theme="dota2"] .mc-button--primary { background:var(--mc-accent); color:#03292a!important; }
 .match-center .mc-map-tile:focus-visible { outline:3px solid var(--mc-accent); outline-offset:3px; }
+.mc-selected-marker {display:none}
+.mc-team,.mc-team>a,.mc-team span,.mc-outcome-copy,.mc-outcome-copy h2,.mc-map-caption>span{min-width:0;overflow-wrap:anywhere}
+.mc-score {white-space:nowrap; font-variant-numeric:tabular-nums}
+/* A score and its unit stay together independently of the visitor's theme. */
+.site-shell[data-theme] .match-center .mc-title {overflow-wrap:anywhere}
+.site-shell[data-theme] .match-center .mc-result {min-width:0}
+.site-shell[data-theme] .match-center .mc-map-tile {min-height:0;display:flex;flex-direction:column;justify-content:space-between;align-items:stretch;gap:6px;overflow-wrap:anywhere}
+.site-shell[data-theme] .match-center .mc-map-picture {display:grid;grid-template-columns:1fr auto;grid-template-areas:'map score' 'map unit';align-items:center;justify-items:start;gap:4px 10px;height:auto;min-height:4.7rem;padding:.7rem;overflow:hidden;text-align:left;background:var(--ycs-surface-raised);color:var(--ycs-text)}
+.site-shell[data-theme] .match-center .mc-map-picture img {height:100%;opacity:.09}
+.site-shell[data-theme] .match-center .mc-map-picture::after {display:none}
+.site-shell[data-theme] .match-center .mc-map-name {position:static;grid-area:map;font:700 clamp(1rem,1.3vw,1.25rem)/1.2 var(--ycs-font-body);color:var(--ycs-text)}
+.site-shell[data-theme] .match-center .mc-map-picture strong {grid-area:score;align-self:end;justify-self:end;margin:0;font:700 clamp(1.23rem,1.8vw,1.8rem)/1 var(--ycs-font-body);font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--ycs-text);text-shadow:none}
+.site-shell[data-theme] .match-center .mc-map-picture small {grid-area:unit;display:block;align-self:start;justify-self:end;margin:0;text-align:right;font-size:.81rem;line-height:1.2;color:var(--ycs-muted)}
+.site-shell[data-theme] .match-center .mc-map-caption {flex-wrap:wrap;font-size:.85rem;line-height:1.45;text-align:center;padding:3px;min-height:2.1rem}
+.site-shell[data-theme] .match-center .mc-map-caption img {width:23px;height:23px}
+.site-shell[data-theme] .mc-map-tile:focus-visible {outline:3px solid var(--ycs-focus);outline-offset:3px}
+.site-shell[data-theme] .match-center .mc-map-tile.is-selected:focus-visible {box-shadow:inset 0 0 0 2px var(--ycs-focus)}
+.site-shell[data-theme='cs2'] .match-center .mc-map-tile.is-selected {border-color:var(--ycs-accent);box-shadow:inset 0 -3px var(--ycs-action)}
+@media(max-width:1050px){
+  .site-shell[data-theme] .mc-map-picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;padding:5px 4px;overflow:visible}
+  .site-shell[data-theme] .match-center .mc-team>a,.site-shell[data-theme] .match-center .mc-team>span {flex-direction:column;gap:8px}
+}
+@media(max-width:600px){
+  .site-shell[data-theme] .mc-map-picker {grid-template-columns:1fr;gap:12px}
+  .site-shell[data-theme] .match-center .mc-map-tile {padding:8px 10px;display:grid;grid-template-columns:1fr;gap:3px}
+  .site-shell[data-theme] .match-center .mc-map-picture {min-height:2.7rem;padding:4px 6px}
+  .site-shell[data-theme] .match-center .mc-map-caption {font-size:.77rem;min-height:24px;gap:5px;padding:1px 5px}
+  .site-shell[data-theme] .match-center .mc-map-caption img {width:20px;height:20px}
+  .site-shell[data-theme] .match-center .mc-score {font-size:clamp(28px,8vw,34px);letter-spacing:-.04em}
+  .site-shell[data-theme] .match-center .mc-result :is(.mc-date,.mc-round,.mc-status,.mc-score-label) {font-size:.76rem;overflow-wrap:anywhere}
+}
+@media(max-width:760px){
+  .site-shell[data-theme] .match-center .mc-scoreboard {grid-template-areas:'stage stage stage' 'day day day' 'first score second' 'first label second' 'first state second' 'first logo second';row-gap:.3rem;align-items:center}
+  .site-shell[data-theme] .match-center .mc-result {display:contents}
+  .site-shell[data-theme] .match-center .mc-round {position:static;grid-area:stage;font-size:.94rem}
+  .site-shell[data-theme] .match-center .mc-date {position:static;grid-area:day;margin:0 0 .45rem!important;font-size:.81rem}
+  .site-shell[data-theme] .match-center .mc-score {grid-area:score}
+  .site-shell[data-theme] .match-center .mc-score-label {grid-area:label;margin:0}
+  .site-shell[data-theme] .match-center .mc-status {grid-area:state;margin:0!important}
+  .site-shell[data-theme] .match-center .mc-game-mark {grid-area:logo;justify-self:center;align-self:start;margin:0}
+  .site-shell[data-theme] .match-center .mc-team--1 {grid-area:first}
+  .site-shell[data-theme] .match-center .mc-team--2 {grid-area:second}
+  .site-shell[data-theme] .match-center .mc-team {align-self:center}
+  .site-shell[data-theme] .match-center .mc-team a {min-width:0}
+  .site-shell[data-theme] .match-center .mc-team span {font-size:clamp(.88rem,4vw,1.1rem)}
+}

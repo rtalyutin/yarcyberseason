@@ -52,7 +52,7 @@ function MapPicker({ slots, selected, onSelect, match, dota }) {
       {slots.map((slot) => { const art = mapArt(slot, dota), result = slot.result, score = result?.kills || result?.score;
         return <button type="button" key={slot.key} className={`mc-map-tile${slot.key === selected?.key ? ' is-selected' : ''}${slot.state === 'not-played' ? ' is-unplayed' : ''}`} aria-pressed={slot.key === selected?.key} aria-controls="mc-map-detail" onClick={() => onSelect(slot.key)}>
           <span className="mc-map-picture">{art && <img src={art} alt="" loading="lazy" style={{ objectPosition: `${30 + slot.index * 15}% center` }} />}<span className="mc-map-name">{dota ? `Карта ${slot.number}` : slot.name}</span>{score && <strong>{score.join(' : ')}</strong>}{score && <small>{dota ? 'Убийства' : result?.unit || 'Раунды'}{result?.durationSeconds > 0 && ` · ${durationText(result.durationSeconds)}`}</small>}</span>
-          <span className="mc-map-caption">{slot.winnerTeamId ? <><TeamLogo team={community.teams.get(slot.winnerTeamId)} /><span>Победа <b>{teamName(match, slot.winnerTeamId)}</b></span></> : <span>{slot.technical ? 'Техническое решение · не игралась' : stateLabels[slot.state]}</span>}{slot.key === selected?.key && <Check aria-label="Выбрана" weight="bold" />}</span>
+          <span className="mc-map-caption">{slot.winnerTeamId ? <><TeamLogo team={community.teams.get(slot.winnerTeamId)} /><span>Победа <b>{teamName(match, slot.winnerTeamId)}</b></span></> : <span>{slot.technical ? 'Техническое решение · не игралась' : stateLabels[slot.state]}</span>}{slot.key === selected?.key && <><Check aria-label="Выбрана" weight="bold" /><span className="mc-selected-marker" aria-hidden="true">Выбрана</span></>}</span>
         </button>;
       })}
     </div>
@@ -116,10 +116,27 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
   const heroArtwork = presentation === 'dota2' ? DOTA_ART : presentation === 'corporate' ? CORPORATE_ART : CS_ART;
   const gameArtwork = dota ? presentation === 'dota2' : presentation === 'cs2';
   const slots = getMatchMapSlots(match, dotaState?.snapshot);
-  const [selection, setSelection] = useState(null);
   const [linkedMap, setLinkedMap] = useState(null);
-  useEffect(() => { setLinkedMap(Number(new URLSearchParams(window.location.search).get('map'))); }, [match.id]);
-  const selected = slots.find((s) => s.key === selection) || slots.find((s) => s.number === linkedMap) || slots.find((s) => s.state === 'available') || slots[0];
+  useEffect(() => {
+    const read = () => {
+      const value = new URLSearchParams(window.location.search).get('map');
+      setLinkedMap(/^[1-9]\d?$/.test(value) ? Number(value) : null);
+      setCopyState('');
+    };
+    read();
+    window.addEventListener('popstate', read);
+    return () => window.removeEventListener('popstate', read);
+  }, [match.tournamentId, match.id]);
+  const selected = slots.find((s) => s.number === linkedMap) || slots.find((s) => s.state === 'available') || slots[0];
+  const setSelection = (key) => {
+    const slot = slots.find((s) => s.key === key);
+    if (!slot || slot.number === linkedMap) return;
+    const target = new URL(window.location.href);
+    target.searchParams.set('map', String(slot.number));
+    window.history.pushState(window.history.state, '', target);
+    setLinkedMap(slot.number);
+    setCopyState('');
+  };
   const [copyState, setCopyState] = useState(''), [downloadState, setDownloadState] = useState('');
   const mvp = dota ? getDotaMapMvp({ tournament, match, mapId: selected?.state === 'not-played' ? null : selected?.mapId, ...dotaState }) : getPublishedMapStats(match, selected);
   const seriesMvp = dota ? getDotaSeriesMvp({ tournament, match, ...dotaState }) : null;
@@ -131,7 +148,7 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
   const broadcasts = getMatchBroadcastLinks(match), vod = safeHttps(match.vodUrl || match.replayUrl);
   const highlights = (match.highlights || []).map((item) => ({ ...item, href: safeHttps(item.url) })).filter((item) => item.href);
   const winner = match.result.winnerSide ? match[`team${match.result.winnerSide}`] : null;
-  const url = publicUrl(matchPath(match));
+  const url = publicUrl(matchPath(match) + (slots.length > 1 && selected ? '?map=' + selected.number : ''));
   const copy = async () => { try { await navigator.clipboard.writeText(url); setCopyState('Ссылка скопирована'); } catch { setCopyState('Скопируйте ссылку:'); } };
   const download = async () => { setDownloadState('loading'); try { await downloadResultCard(match, window.location.origin); setDownloadState('PNG передан браузеру для скачивания.'); } catch { setDownloadState('Не удалось подготовить PNG. Попробуйте ещё раз.'); } };
   return <main className={`match-center match-center--${dota ? 'dota' : 'cs2'}`} data-match-theme={presentation}>
@@ -144,8 +161,8 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
     <div className="mc-outcome"><div className="mc-outcome-copy">{winner && <Trophy weight="duotone" aria-hidden="true" />}<div><h2>{winner ? `${winner} выигрывает ${slots.length > 1 ? 'серию' : 'матч'}` : matchStates[match.status] || matchStates.unknown}</h2><p>{match.result.technical ? 'Техническое решение' : match.result.confirmed ? `${match.stageTitle} · ${match.roundTitle}` : matchDateLabel(match)}</p></div></div><div className="mc-actions">{vod && <ExternalLink href={vod} className="mc-button mc-button--primary"><Play weight="fill" aria-hidden="true" />Смотреть запись</ExternalLink>}{broadcasts.map(({ platform, href, label }) => <ExternalLink key={platform} className={`mc-button mc-stream--${platform}`} href={href} aria-label={label}>{platform === 'twitch' ? <TwitchLogo weight="fill" aria-hidden="true" /> : <Play weight="fill" aria-hidden="true" />}{platform === 'twitch' ? 'Twitch' : 'VK Видео'}</ExternalLink>)}<button className="mc-button mc-share" type="button" onClick={copy}><Copy aria-hidden="true" />Поделиться</button></div></div>
     {(match.resultIssue || match.scoreKind === 'unknown') && match.result.sourceScore && <p className="mc-notice mc-source-issue">Опубликованный счёт: {match.result.sourceScore.join(':')}. {match.resultIssue || 'Единицы счёта уточняются.'}</p>}
     {copyState && <div className="mc-copy-feedback" role="status">{copyState}{copyState !== 'Ссылка скопирована' && <input readOnly value={url} aria-label="Ссылка на матч" onFocus={(event) => event.target.select()} />}</div>}
-    {dota && <DotaSeriesMvp mvp={seriesMvp} match={match} />}
     {slots.length > 1 && <MapPicker slots={slots} selected={selected} onSelect={setSelection} match={match} dota={dota} />}
+    {dota && <DotaSeriesMvp mvp={seriesMvp} match={match} />}
     {slots.length <= 1 && <nav className="mc-section-nav" aria-label="Разделы матча"><a href="#mc-map-detail">Обзор</a>{!match.result.technical && <a href="#mc-stats-title">Составы и статистика</a>}{clips.length > 0 && <a href="#mc-clips-title">Видео</a>}</nav>}
     <div id="mc-map-detail" className="mc-map-detail" aria-live="polite"><MapSummary slot={selected} match={match} dota={dota} artwork={gameArtwork} /><MapMvp slot={selected} match={match} mvp={mvp} dota={dota} artwork={gameArtwork} /></div>
     {selected?.state !== 'not-played' && !match.result.technical && <section className="mc-statistics" aria-labelledby="mc-stats-title"><div className="mc-section-heading"><h2 id="mc-stats-title">Составы и статистика{selected ? ` · Карта ${selected.number}` : ''}</h2>{slots.length > 1 && <label className="mc-map-select"><span className="mc-sr-only">Карта для статистики</span><select value={selected?.key || ''} onChange={(event) => setSelection(event.target.value)}>{slots.map((s) => <option key={s.key} value={s.key}>{mapHeading(s, dota)}{s.state === 'not-played' ? ' · Не игралась' : ''}</option>)}</select></label>}</div>

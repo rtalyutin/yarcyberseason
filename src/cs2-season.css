@@ -175,3 +175,4 @@
 @media (forced-colors: active) {
   .site-shell[data-theme='cs2'][data-ycs-theme] { --ycs-bg: Canvas; --ycs-text: CanvasText; --ycs-accent: LinkText; --ycs-line: CanvasText; --ycs-focus: Highlight; }
 }
+.cs2-cover-actions .cs2-cover-live {display:block;max-width:38ch;overflow-wrap:anywhere;line-height:1.45;color:#fff;font:650 1rem/1.5 var(--ycs-font-body);text-underline-offset:.2em}

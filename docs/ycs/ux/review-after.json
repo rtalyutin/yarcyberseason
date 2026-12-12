@@ -1,0 +1,975 @@
+{
+  "version": "after",
+  "fixedTime": "2026-12-12T09:00:00.000Z",
+  "tool": "156.0.8078.79",
+  "contentHash": "becdd156f296e072d02883733457158c5161bb301e14081484aed3ce021bffd8",
+  "checks": [
+    {
+      "key": "home-cs2-1440",
+      "theme": "cs2",
+      "width": 1440,
+      "scene": "home",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "ЯРКИБЕР\nСЕЗОН",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "60e333cf29ba40135c8ef8a1297a95033924f88527fbf2b33b643d6c63472a9b"
+    },
+    {
+      "key": "directory-cs2-1440",
+      "theme": "cs2",
+      "width": 1440,
+      "scene": "directory",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "ТУРНИРЫ",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "d3acc0ae8b1b0ae781c88318f5541888d6df7e196f69b62ddd963419bcea5cb3"
+    },
+    {
+      "key": "match-cs2-1440",
+      "theme": "cs2",
+      "width": 1440,
+      "scene": "match",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "bobr1ki — PIVNAYA KEGA",
+      "score": "2 : 1",
+      "selected": "Anubis\n14 : 16\nРаунды\nПобеда PIVNAYA KEGA",
+      "units": "Раунды",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "cf3502e83f3d7c67aaa5923f11cc3574ba4d20922cbbc34d69669ac26e8e6c8c"
+    },
+    {
+      "key": "dota-cs2-1440",
+      "theme": "cs2",
+      "width": 1440,
+      "scene": "dota",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Team Leto — Easy Gaming",
+      "score": "3 : 0",
+      "selected": "Карта 3\n34 : 49\nУбийства · 62:27\nПобеда Team Leto",
+      "units": "Убийства",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "68a6dbcdb4a5d0d4fddf2b0dd3957e35908ab0e43ce14e1f2bc6359c0dde48a3"
+    },
+    {
+      "key": "stats-cs2-1440",
+      "theme": "cs2",
+      "width": 1440,
+      "scene": "stats",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 16,
+      "heading": "Швейцарская система",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "58d5217b5e0075b0b9cb799e73cbe1d7456ca90173d56ac62e94e62f22ede1ec"
+    },
+    {
+      "key": "calendar-cs2-1440",
+      "theme": "cs2",
+      "width": 1440,
+      "scene": "calendar",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Календарь матчей",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "fdb1f614ba757d7bcd52256f4bd2da180eff1483237d1776c47631ef76c5c9a3"
+    },
+    {
+      "key": "home-cs2-360",
+      "theme": "cs2",
+      "width": 360,
+      "scene": "home",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "ЯРКИБЕР\nСЕЗОН",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "20324a37dd9f0b4c4da31001d3812c4c01a4c15a2d8424eb872f21bf282a75ca"
+    },
+    {
+      "key": "directory-cs2-360",
+      "theme": "cs2",
+      "width": 360,
+      "scene": "directory",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "ТУРНИРЫ",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "bc804b8466c1bbadbdfedae0f112b536c731c3f2c7371df15b68e088856d9626"
+    },
+    {
+      "key": "match-cs2-360",
+      "theme": "cs2",
+      "width": 360,
+      "scene": "match",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "bobr1ki — PIVNAYA KEGA",
+      "score": "2 : 1",
+      "selected": "Anubis\n14 : 16\nРаунды\nПобеда PIVNAYA KEGA",
+      "units": "Раунды",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "c60e6cab2c55b1bb43a6242ad1b5749b6acac499612b79bd8d54b911c0a0f0d9"
+    },
+    {
+      "key": "dota-cs2-360",
+      "theme": "cs2",
+      "width": 360,
+      "scene": "dota",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Team Leto — Easy Gaming",
+      "score": "3 : 0",
+      "selected": "Карта 3\n34 : 49\nУбийства · 62:27\nПобеда Team Leto",
+      "units": "Убийства",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "aef0c609f346acb48ab3e63808009f6971ef4b1bbecd4f11579c3f398c3b2517"
+    },
+    {
+      "key": "stats-cs2-360",
+      "theme": "cs2",
+      "width": 360,
+      "scene": "stats",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 16,
+      "heading": "Швейцарская система",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "d971a5d111aed52d7bd860054fb9aaf78ee2de61ea292c493649b4eb599b6189"
+    },
+    {
+      "key": "calendar-cs2-360",
+      "theme": "cs2",
+      "width": 360,
+      "scene": "calendar",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Календарь матчей",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "cb18c6cc0c5eeb80e7a2bc1828e1a22f4b2dcf56d41ce6f353224d0aee99b387"
+    },
+    {
+      "key": "home-dota2-1440",
+      "theme": "dota2",
+      "width": 1440,
+      "scene": "home",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Твой город.\nТвоя лига.",
+      "ceramic": "true",
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "8304799a4cd30dea33bbdcb18b0469165bacd95c8abbdb5da9f5cff76bb4b83e"
+    },
+    {
+      "key": "directory-dota2-1440",
+      "theme": "dota2",
+      "width": 1440,
+      "scene": "directory",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Турниры",
+      "ceramic": "true",
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "650439aa93fafcea37fd6186761891c0ae9be8b968ae7149bde40338d13c5e44"
+    },
+    {
+      "key": "match-dota2-1440",
+      "theme": "dota2",
+      "width": 1440,
+      "scene": "match",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "bobr1ki — PIVNAYA KEGA",
+      "score": "2 : 1",
+      "selected": "Anubis\n14 : 16\nРаунды\nПобеда PIVNAYA KEGA\nВыбрана",
+      "units": "Раунды",
+      "ceramic": "true",
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "71538de59dbb555b6335dbfb3962ac1b23b94e08166188c27b3f748e80246bd1"
+    },
+    {
+      "key": "dota-dota2-1440",
+      "theme": "dota2",
+      "width": 1440,
+      "scene": "dota",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Team Leto — Easy Gaming",
+      "score": "3 : 0",
+      "selected": "Карта 3\n34 : 49\nУбийства · 62:27\nПобеда Team Leto\nВыбрана",
+      "units": "Убийства",
+      "ceramic": "true",
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "148a1f32ba08101565b581113590cc7a856a15f49b7a12f84e2b6f08e0a066ac"
+    },
+    {
+      "key": "stats-dota2-1440",
+      "theme": "dota2",
+      "width": 1440,
+      "scene": "stats",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 16,
+      "heading": "Швейцарская система",
+      "ceramic": "true",
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "bf87dc8e35eb2d67ad00ecd531377ef18dd179f605f3f717d0c144cc1c83e72b"
+    },
+    {
+      "key": "calendar-dota2-1440",
+      "theme": "dota2",
+      "width": 1440,
+      "scene": "calendar",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Календарь матчей",
+      "ceramic": "true",
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "f8ea4acc70b68f84fb0313c1bd0c319270445e4cd8498f4becaf2e1e67075cf3"
+    },
+    {
+      "key": "home-dota2-360",
+      "theme": "dota2",
+      "width": 360,
+      "scene": "home",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Твой город.\nТвоя лига.",
+      "ceramic": "true",
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "5d9e64c3cc4f1c2cb20a358e5a57e00fde375a4e610e1d2c536300de70361e07"
+    },
+    {
+      "key": "directory-dota2-360",
+      "theme": "dota2",
+      "width": 360,
+      "scene": "directory",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Турниры",
+      "ceramic": "true",
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "491bd8fbef9385f769d316b2a9a8b652ca4ace443919ba71ff4e974419b2a5f4"
+    },
+    {
+      "key": "match-dota2-360",
+      "theme": "dota2",
+      "width": 360,
+      "scene": "match",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "bobr1ki — PIVNAYA KEGA",
+      "score": "2 : 1",
+      "selected": "Anubis\n14 : 16\nРаунды\nПобеда PIVNAYA KEGA\nВыбрана",
+      "units": "Раунды",
+      "ceramic": "true",
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "ae4b8e2e95ff72175090b43eda96b8bd01b7a1fb2e8cd144d9dc9e4df840128f"
+    },
+    {
+      "key": "dota-dota2-360",
+      "theme": "dota2",
+      "width": 360,
+      "scene": "dota",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Team Leto — Easy Gaming",
+      "score": "3 : 0",
+      "selected": "Карта 3\n34 : 49\nУбийства · 62:27\nПобеда Team Leto\nВыбрана",
+      "units": "Убийства",
+      "ceramic": "true",
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "2d339314e85ed9aaddcc47d1cb2b48bb3dab63844773ab5f1d774121d3a8e6b7"
+    },
+    {
+      "key": "stats-dota2-360",
+      "theme": "dota2",
+      "width": 360,
+      "scene": "stats",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 16,
+      "heading": "Швейцарская система",
+      "ceramic": "true",
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "c4f29d27c2c3d4d32d0d82d67dc77948aff71937dab95ae44fb0935483c4c236"
+    },
+    {
+      "key": "calendar-dota2-360",
+      "theme": "dota2",
+      "width": 360,
+      "scene": "calendar",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Календарь матчей",
+      "ceramic": "true",
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "6bbe01772be4c9aa03d9d0d65c260f394f979c5ab9bee9743b60dedeabafa96e"
+    },
+    {
+      "key": "home-corporate-1440",
+      "theme": "corporate",
+      "width": 1440,
+      "scene": "home",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Проводим\nтурниры.",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "4b0a38950e9fa69365b87ede7823403f80c4a03c1cc9323e2e82fe7b6808007b"
+    },
+    {
+      "key": "directory-corporate-1440",
+      "theme": "corporate",
+      "width": 1440,
+      "scene": "directory",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Турниры",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "56679d59f7fa80fda6f8046dc2f27e7a324cd50006f73e9d58483afca4df1a24"
+    },
+    {
+      "key": "match-corporate-1440",
+      "theme": "corporate",
+      "width": 1440,
+      "scene": "match",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "bobr1ki — PIVNAYA KEGA",
+      "score": "2 : 1",
+      "selected": "Anubis\n14 : 16\nРаунды\nПобеда PIVNAYA KEGA",
+      "units": "Раунды",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "c24b3186e486e2da67ee04a6b784d2f095e2117d41143175755d1852b8c2c8c6"
+    },
+    {
+      "key": "dota-corporate-1440",
+      "theme": "corporate",
+      "width": 1440,
+      "scene": "dota",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Team Leto — Easy Gaming",
+      "score": "3 : 0",
+      "selected": "Карта 3\n34 : 49\nУбийства · 62:27\nПобеда Team Leto",
+      "units": "Убийства",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "85901522dcb2716283d111bfae86d28248ecd910aab8651bcdeb62556ccf76ac"
+    },
+    {
+      "key": "stats-corporate-1440",
+      "theme": "corporate",
+      "width": 1440,
+      "scene": "stats",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 16,
+      "heading": "Швейцарская система",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "d1127ad3a4098554d9bed8671d000dd787b4d710366426f42d0893da08489d0c"
+    },
+    {
+      "key": "calendar-corporate-1440",
+      "theme": "corporate",
+      "width": 1440,
+      "scene": "calendar",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Календарь матчей",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "ace936147c1bf138ad0f94420cfb0d453963732ac7575efbf42b6ff1dd9377df"
+    },
+    {
+      "key": "home-corporate-360",
+      "theme": "corporate",
+      "width": 360,
+      "scene": "home",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Проводим\nтурниры.",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "9d731b6d59441870e238a63e333a3a715aa7a9cf4d7b670f6a6b11de48fc5cfc"
+    },
+    {
+      "key": "directory-corporate-360",
+      "theme": "corporate",
+      "width": 360,
+      "scene": "directory",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Турниры",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [],
+      "sha256": "9dc89c4740a8449f7afc2c8e3fbc037f69a97321479a7380cb01d6d4317e05c6"
+    },
+    {
+      "key": "match-corporate-360",
+      "theme": "corporate",
+      "width": 360,
+      "scene": "match",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "bobr1ki — PIVNAYA KEGA",
+      "score": "2 : 1",
+      "selected": "Anubis\n14 : 16\nРаунды\nПобеда PIVNAYA KEGA",
+      "units": "Раунды",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "2ea74788ce07a22dff785171df7650cf874d45c808ee7f1d99b746acd05dbbc3"
+    },
+    {
+      "key": "dota-corporate-360",
+      "theme": "corporate",
+      "width": 360,
+      "scene": "dota",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Team Leto — Easy Gaming",
+      "score": "3 : 0",
+      "selected": "Карта 3\n34 : 49\nУбийства · 62:27\nПобеда Team Leto",
+      "units": "Убийства",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "5fa9d87cc25c688758d08406716623393175de6050c9a1570237de582019ed75"
+    },
+    {
+      "key": "stats-corporate-360",
+      "theme": "corporate",
+      "width": 360,
+      "scene": "stats",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 16,
+      "heading": "Швейцарская система",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "d10f2d2fa192a40e080e6d045b0fe57772db69ba61a76d5fae70bfed867364d0"
+    },
+    {
+      "key": "calendar-corporate-360",
+      "theme": "corporate",
+      "width": 360,
+      "scene": "calendar",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Календарь матчей",
+      "ceramic": null,
+      "missing": [],
+      "form": 0,
+      "channels": [],
+      "sha256": "862ae011493d68be906e73449250bdc0638baab1483d7a38abaa7cb9498e9675"
+    },
+    {
+      "key": "live-cs2-1440",
+      "theme": "cs2",
+      "width": 1440,
+      "scene": "live",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "ЯРКИБЕР\nСЕЗОН",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [
+        "https://example.org/twitch",
+        "https://example.org/vk",
+        "https://example.org/twitch",
+        "https://example.org/vk"
+      ],
+      "sha256": "659982ad8cac6ea5cf58c5438feda1a4e8725984dcabce04ead7e4580e481840"
+    },
+    {
+      "key": "live-cs2-360",
+      "theme": "cs2",
+      "width": 360,
+      "scene": "live",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "ЯРКИБЕР\nСЕЗОН",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [
+        "https://example.org/twitch",
+        "https://example.org/vk",
+        "https://example.org/twitch",
+        "https://example.org/vk"
+      ],
+      "sha256": "bcb8e22825236c1588190166427a92f0032d864c92773019738e11175b0d246a"
+    },
+    {
+      "key": "live-dota2-1440",
+      "theme": "dota2",
+      "width": 1440,
+      "scene": "live",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Твой город.\nТвоя лига.",
+      "ceramic": "true",
+      "missing": [],
+      "form": 1,
+      "channels": [
+        "https://example.org/twitch",
+        "https://example.org/vk",
+        "https://example.org/twitch",
+        "https://example.org/vk"
+      ],
+      "sha256": "32f4ffe5731f960c9120548f98204623b4d97d707d3e1dfe92fa71a328981c22"
+    },
+    {
+      "key": "live-dota2-360",
+      "theme": "dota2",
+      "width": 360,
+      "scene": "live",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Твой город.\nТвоя лига.",
+      "ceramic": "true",
+      "missing": [],
+      "form": 1,
+      "channels": [
+        "https://example.org/twitch",
+        "https://example.org/vk",
+        "https://example.org/twitch",
+        "https://example.org/vk"
+      ],
+      "sha256": "60d9a3684f7554a120cc0221a143f19d06d2c3812408effd1d4cbb42e1a9b952"
+    },
+    {
+      "key": "live-corporate-1440",
+      "theme": "corporate",
+      "width": 1440,
+      "scene": "live",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Проводим\nтурниры.",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [
+        "https://example.org/twitch",
+        "https://example.org/vk"
+      ],
+      "sha256": "9a00d87d9b9f76cc4c2dea3a75e48db9f79d6396199cb588f566b91681acec75"
+    },
+    {
+      "key": "live-corporate-360",
+      "theme": "corporate",
+      "width": 360,
+      "scene": "live",
+      "overflow": 0,
+      "clipped": [],
+      "scoreObstructions": [],
+      "rows": 0,
+      "heading": "Проводим\nтурниры.",
+      "ceramic": null,
+      "missing": [],
+      "form": 1,
+      "channels": [
+        "https://example.org/twitch",
+        "https://example.org/vk"
+      ],
+      "sha256": "f5a8a3f35ba038150245bb9b8c15af7cf9f7a6a40de6e288830e38a14e92535f"
+    }
+  ],
+  "errors": [],
+  "tested": [
+    [
+      "cs2",
+      1440,
+      "theme and calendar on reload"
+    ],
+    [
+      "cs2",
+      1440,
+      "search focus, empty, result and Back"
+    ],
+    [
+      "cs2",
+      1440,
+      "map keys, theme, Back, Forward, reload"
+    ],
+    [
+      "cs2",
+      1440,
+      "day roving focus, Space, Enter, theme, Back"
+    ],
+    [
+      "cs2",
+      1440,
+      ".rune-egg-trigger open ESC focus"
+    ],
+    [
+      "cs2",
+      1440,
+      ".org-screw open ESC focus"
+    ],
+    [
+      "cs2",
+      1440,
+      ".click-highlight-trigger open ESC focus"
+    ],
+    [
+      "cs2",
+      1440,
+      "preference, local palette and league discipline"
+    ],
+    [
+      "cs2",
+      360,
+      "theme and calendar on reload"
+    ],
+    [
+      "cs2",
+      360,
+      "search focus, empty, result and Back"
+    ],
+    [
+      "cs2",
+      360,
+      "map keys, theme, Back, Forward, reload"
+    ],
+    [
+      "cs2",
+      360,
+      "day roving focus, Space, Enter, theme, Back"
+    ],
+    [
+      "cs2",
+      360,
+      ".rune-egg-trigger open ESC focus"
+    ],
+    [
+      "cs2",
+      360,
+      ".org-screw open ESC focus"
+    ],
+    [
+      "cs2",
+      360,
+      ".click-highlight-trigger open ESC focus"
+    ],
+    [
+      "cs2",
+      360,
+      "preference, local palette and league discipline"
+    ],
+    [
+      "dota2",
+      1440,
+      "theme and calendar on reload"
+    ],
+    [
+      "dota2",
+      1440,
+      "search focus, empty, result and Back"
+    ],
+    [
+      "dota2",
+      1440,
+      "map keys, theme, Back, Forward, reload"
+    ],
+    [
+      "dota2",
+      1440,
+      "day roving focus, Space, Enter, theme, Back"
+    ],
+    [
+      "dota2",
+      1440,
+      ".rune-egg-trigger open ESC focus"
+    ],
+    [
+      "dota2",
+      1440,
+      ".org-screw open ESC focus"
+    ],
+    [
+      "dota2",
+      1440,
+      ".techies-egg-trigger open ESC focus"
+    ],
+    [
+      "dota2",
+      1440,
+      "preference, local palette and league discipline"
+    ],
+    [
+      "dota2",
+      360,
+      "theme and calendar on reload"
+    ],
+    [
+      "dota2",
+      360,
+      "search focus, empty, result and Back"
+    ],
+    [
+      "dota2",
+      360,
+      "map keys, theme, Back, Forward, reload"
+    ],
+    [
+      "dota2",
+      360,
+      "day roving focus, Space, Enter, theme, Back"
+    ],
+    [
+      "dota2",
+      360,
+      ".rune-egg-trigger open ESC focus"
+    ],
+    [
+      "dota2",
+      360,
+      ".org-screw open ESC focus"
+    ],
+    [
+      "dota2",
+      360,
+      ".techies-egg-trigger open ESC focus"
+    ],
+    [
+      "dota2",
+      360,
+      "preference, local palette and league discipline"
+    ],
+    [
+      "corporate",
+      1440,
+      "theme and calendar on reload"
+    ],
+    [
+      "corporate",
+      1440,
+      "search focus, empty, result and Back"
+    ],
+    [
+      "corporate",
+      1440,
+      "map keys, theme, Back, Forward, reload"
+    ],
+    [
+      "corporate",
+      1440,
+      "day roving focus, Space, Enter, theme, Back"
+    ],
+    [
+      "corporate",
+      1440,
+      ".rune-egg-trigger open ESC focus"
+    ],
+    [
+      "corporate",
+      1440,
+      ".org-screw open ESC focus"
+    ],
+    [
+      "corporate",
+      1440,
+      "preference, local palette and league discipline"
+    ],
+    [
+      "corporate",
+      360,
+      "theme and calendar on reload"
+    ],
+    [
+      "corporate",
+      360,
+      "search focus, empty, result and Back"
+    ],
+    [
+      "corporate",
+      360,
+      "map keys, theme, Back, Forward, reload"
+    ],
+    [
+      "corporate",
+      360,
+      "day roving focus, Space, Enter, theme, Back"
+    ],
+    [
+      "corporate",
+      360,
+      ".rune-egg-trigger open ESC focus"
+    ],
+    [
+      "corporate",
+      360,
+      ".org-screw open ESC focus"
+    ],
+    [
+      "corporate",
+      360,
+      "preference, local palette and league discipline"
+    ]
+  ]
+}

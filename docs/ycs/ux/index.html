@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>ЯрКиберСезон · Сравнение тем</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      :root {
+        color: #102a31;
+        background: #f6f7f5;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      body {
+        margin: 0 auto;
+        width: min(100%, 2100px);
+        padding: clamp(16px, 3vw, 54px);
+      }
+      header {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: end;
+        gap: 12px;
+        padding-bottom: 22px;
+        border-bottom: 1px solid #adbcb5;
+      }
+      header span {
+        font-size: 0.84rem;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #475f5c;
+      }
+      h1 {
+        font-size: clamp(1.7rem, 3.3vw, 3rem);
+        line-height: 1.13;
+        letter-spacing: -0.04em;
+        margin: 0.2rem 0 0;
+      }
+      p {
+        margin: 0;
+        max-width: 70ch;
+        text-wrap: pretty;
+      }
+      a {
+        color: #07518d;
+        text-underline-offset: 3px;
+      }
+      form {
+        display: flex;
+        align-items: end;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin: 23px 0 14px;
+      }
+      label {
+        display: grid;
+        min-width: 0;
+        gap: 4px;
+        font-size: 0.85rem;
+        font-weight: 650;
+      }
+      button,
+      select {
+        font:
+          500 1rem/1.2 system-ui,
+          sans-serif;
+        border: 1px solid #8a9f9a;
+        border-radius: 4px;
+        padding: 0.65rem 0.85rem;
+        color: inherit;
+        background: white;
+        min-height: 44px;
+        min-width: 0;
+        cursor: pointer;
+      }
+      form label:nth-child(2) {
+        flex: 1;
+      }
+      button {
+        color: white;
+        background: #103d40;
+        border-color: #103d40;
+      }
+      button:hover {
+        background: #1b5358;
+      }
+      :is(a, select, button):focus-visible {
+        outline: 3px solid #c04022;
+        outline-offset: 3px;
+      }
+      #caption {
+        max-width: none;
+        padding-bottom: 17px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px;
+        align-items: start;
+      }
+      main.mobile {
+        max-width: 742px;
+        margin: auto;
+      }
+      figure {
+        padding: 0;
+        margin: 0;
+      }
+      figcaption {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: baseline;
+        color: #526260;
+        font-size: 0.8rem;
+        margin-bottom: 8px;
+      }
+      figcaption strong {
+        font-size: 1.03rem;
+        color: #153538;
+      }
+      figcaption span {
+        font-variant-numeric: tabular-nums;
+      }
+      figure a {
+        display: block;
+        background: white;
+        box-shadow: 0 6px 21px #1f353715;
+        border: 1px solid #dfe4df;
+      }
+      img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+      footer {
+        padding-top: 18px;
+        border-top: 1px solid #aebfb7;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 18px;
+        margin-top: 27px;
+        font-size: 0.9rem;
+      }
+      footer div {
+        display: grid;
+        gap: 8px;
+        align-content: start;
+      }
+      @media (max-width: 850px) {
+        form label {
+          width: calc(50% - 7px);
+        }
+        form label:nth-child(2) {
+          width: 100%;
+          flex: auto;
+          order: 2;
+        }
+        form button {
+          order: 3;
+        }
+        main {
+          grid-template-columns: 1fr;
+        }
+        main.mobile {
+          max-width: 360px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div>
+        <span>ЯрКиберСезон · Проверка интерфейса</span>
+        <h1>Три темы на одних данных</h1>
+      </div>
+      <p>Пробная версия для согласования. Нажмите на снимок, чтобы открыть его в исходном размере.</p>
+    </header>
+    <form id="options">
+      <label
+        >Тема<select id="theme">
+          <option value="dota2">Dota 2</option>
+          <option value="cs2">CS2</option>
+          <option value="corporate">Корпоративная</option>
+        </select></label
+      >
+      <label
+        >Экран<select id="scene">
+          <option value="home">Главная · Регистрация</option>
+          <option value="live">Главная · Прямой эфир</option>
+          <option value="directory">Карточки турниров</option>
+          <option value="match">CS2 · Anubis</option>
+          <option value="dota">Dota 2 · Третья карта</option>
+          <option value="stats">Таблица Swiss</option>
+          <option value="calendar">Календарь · Фильтры</option>
+        </select></label
+      >
+      <label
+        >Размер<select id="width">
+          <option value="1440">1440 × 1000</option>
+          <option value="360">360 × 816</option>
+        </select></label
+      >
+      <button type="button" id="prev" aria-label="Предыдущий экран">←</button>
+      <button type="button" id="next">Следующий →</button>
+    </form>
+    <p id="caption" role="status"></p>
+    <main id="viewer">
+      <figure>
+        <figcaption><strong>До</strong><span>Текущая стилистика</span></figcaption>
+        <a id="before" target="_blank" rel="noopener"><img alt="" /></a>
+      </figure>
+      <figure>
+        <figcaption><strong>После</strong><span>Пробная сборка</span></figcaption>
+        <a id="after" target="_blank" rel="noopener"><img alt="" /></a>
+      </figure>
+    </main>
+    <footer>
+      <div>
+        <p>
+          Контрольная дата 12 декабря 2026 года, 12:00 по Москве. Все 42 пары получены в одном браузере с
+          одинаковой настройкой уменьшения движения. Для проверки эфира добавлен учебный матч с двумя
+          каналами.
+        </p>
+        <p>
+          Рисунок «Ярославский изразец» подготовлен для обсуждения. Оригинала PDF для сверки нет. В
+          стандартной сборке сохраняется прежняя тема Dota 2.
+        </p>
+      </div>
+      <div>
+        <a href="review-before.json">Замеры до изменений</a
+        ><a href="review-after.json">Замеры и проверки после</a>
+      </div>
+    </footer>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      const theme = $('theme'),
+        scene = $('scene'),
+        width = $('width');
+      const captions = {
+        home: 'Открыт приём заявок на «Мир танков» 3×3. В корпоративной теме первым остаётся заказ турнира.',
+        live: 'Два учебных канала одной встречи. В корпоративной теме показан блок событий под описанием услуги.',
+        directory: 'Первая карточка каталога. Турнир без опубликованных матчей ведёт к условиям участия.',
+        match: 'Серия 2 : 1 за bobr1ki. На Anubis победила PIVNAYA KEGA, счёт по раундам 14 : 16.',
+        dota: 'Team Leto выиграла серию 3 : 0 и третью карту. На третьей карте у победителя меньше убийств, 34 против 49.',
+        stats: 'Швейцарская система осеннего турнира Dota 2. Места, победы и коэффициент Бухгольца.',
+        calendar: 'В календаре выбраны Dota 2, осенний турнир и завершённые матчи.',
+      };
+      function render() {
+        $('viewer').classList.toggle('mobile', width.value === '360');
+        $('caption').textContent = captions[scene.value];
+        for (const kind of ['before', 'after']) {
+          const a = $(kind),
+            img = a.querySelector('img');
+          const file = kind + '/' + [scene.value, theme.value, width.value].join('-') + '.jpg';
+          img.alt = [
+            kind === 'before' ? 'До' : 'После',
+            scene.selectedOptions[0].text,
+            theme.selectedOptions[0].text,
+            width.selectedOptions[0].text,
+          ].join(' · ');
+          img.width = Number(width.value);
+          img.height = width.value === '360' ? 816 : 1000;
+          a.href = file;
+          img.src = file;
+        }
+      }
+      for (const [id, direction] of [
+        ['prev', -1],
+        ['next', 1],
+      ])
+        $(id).onclick = () => {
+          scene.selectedIndex =
+            (scene.selectedIndex + direction + scene.options.length) % scene.options.length;
+          render();
+        };
+      $('options').onchange = render;
+      $('options').onsubmit = (e) => e.preventDefault();
+      render();
+    </script>
+  </body>
+</html>

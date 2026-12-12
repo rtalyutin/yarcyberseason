@@ -115,8 +115,13 @@ test('completed Mini App opens results by default and explicit overview survives
   }
 });
 
-test('homepage keeps the finished season and the next alias opens the registration tournament', () => {
-  assert.match(getPageMetadata('/').title, /Team Leto — чемпион/);
-  assert.match(getPageMetadata('/').description, /3:0/);
+test('home stays season-neutral, the finished final is discoverable on its own route and next opens registration', () => {
+  const root=getPageMetadata('/');
+  assert.match(root.title,/ЯрКиберСезон.*турнир/);
+  assert.match(root.description,/команды.*результаты/);
+  assert.doesNotMatch(root.title+' '+root.description,/Team Leto|чемпион|3:0/);
+  const individual=getPageMetadata('/tournaments/dota2-autumn-2026/matches/final-1');
+  assert.match(individual.title,/Team Leto/);
+  assert.match(individual.description,/3\s*:\s*0/);
   assert.equal(getPageMetadata('/tournaments/next').canonicalPath, '/tournaments/mir-tankov-3x3-2026');
 });

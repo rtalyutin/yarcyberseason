@@ -139,7 +139,7 @@ export function CorporateHome({ children }) {
             >
               Обсудить свой турнир
             </a>
-            {!season.notices.length && lead && (
+            {lead && (
               <InternalLink className="operator-link" href={infoHref(lead)}>
                 {lead.title}
               </InternalLink>
@@ -159,7 +159,7 @@ export function CorporateHome({ children }) {
         />
       </section>
       {season.notices.map((t) => (
-        <SeasonNotice key={t.id} t={t} />
+        <SeasonNotice key={t.id} t={t} liveGames={season.liveGames} />
       ))}
       <TournamentOrder examples={examples} />
       {examples.length > 0 && (

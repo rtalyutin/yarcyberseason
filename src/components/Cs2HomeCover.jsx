@@ -4,6 +4,7 @@ import { tournaments } from '../data/tournaments/index.js';
 import { filterTournamentDirectory } from '../lib/site-navigation.js';
 import { InternalLink } from './CommunityLinks.jsx';
 import { infoHref,RegistrationActions } from './SeasonHome.jsx';
+import {getMatchBroadcastLinks} from '../lib/broadcast-links.js';
 import {eventDescription} from '../lib/home-season.js';
 
 const monthFormat = new Intl.DateTimeFormat('ru-RU', { month: 'long', year: 'numeric', timeZone: 'UTC' });
@@ -15,7 +16,7 @@ function seasonDate(tournament) {
 }
 
 export function Cs2HomeCover({season}) {
-  const lead=season.intro;
+  const lead=season.intro,live=season.liveGames[0];
   const recent = filterTournamentDirectory(tournaments).filter(t => !season.notices.some(item=>item.id===t.id)).slice(0, 2);
   return <>
     <section className="cs2-cover" aria-labelledby="home-title">
@@ -25,8 +26,10 @@ export function Cs2HomeCover({season}) {
         <h1 id="home-title" aria-label="ЯрКиберСезон"><span>ЯрКибер</span><span>Сезон</span></h1>
         <p>Твой город. Твоя лига.</p>
         <div className="cs2-cover-actions">
+          {live?<>{getMatchBroadcastLinks(live.match).map(l=><a key={l.platform} href={l.href} rel="noopener noreferrer" target="_blank" className="cs2-cover-action">В эфире · {l.label} <ArrowUpRight aria-hidden="true"/></a>)}
+            <InternalLink className="cs2-cover-live" href={'/tournaments/'+live.t.slug+'/matches/'+live.match.id}>{live.match.team1||'Уточняется'} — {live.match.team2||'Уточняется'}</InternalLink></>:<>
           <InternalLink href={lead?infoHref(lead):'/tournaments'} className="cs2-cover-action">{lead?lead.eventCover==='mir-tankov'?'Турнир «Мир танков» 3×3':lead.title:'Выбрать турнир'} <ArrowUpRight aria-hidden="true" /></InternalLink>
-          <PreparationLink source="/">Подготовка к турнирам</PreparationLink>
+          <PreparationLink source="/">Подготовка к турнирам</PreparationLink></>}
         </div>
       </div>
     </section>

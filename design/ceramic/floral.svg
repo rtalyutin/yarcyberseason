@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 56 216" width="56" height="216" fill="none">
+ <g id="fern">
+  <path d="M28 0C11 37 61 48 28 90M28 89C-14 40 37 49 15 33" stroke="#946124" stroke-width="1.8"/>
+  <path d="M25 25Q3 4 5 37Q8 23 25 25M32 34Q50 29 44 14Q41 25 32 34M21 13Q9 -5 5 8Q10 7 21 13M37 54Q61 37 50 30Q46 41 37 54M24 79C25 63 9 59 20 48Q38 51 24 79" fill="#0a685f"/>
+  <path d="M39 79Q57 69 51 49Q42 51 39 79M29 56C19 42 17 28 9 33Q11 46 29 56" fill="#1e497c"/>
+  <path d="M42 13Q44 3 35 3Q33 12 42 13" fill="#af3020"/>
+ </g>
+ <use href="#fern" transform="rotate(180 28 108)"/>
+ <g transform="translate(28 108)">
+  <g id="petal"><path d="M0 0C-27 -25 28 -25 0 0" fill="#a42e1e" stroke="#7d241b"/><path d="M-5 -11Q-6 -15 1 -16" stroke="#eda35e" stroke-width="2"/></g>
+  <use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(270)"/>
+  <circle r="6" fill="#e2a632" stroke="#91370e" stroke-width="2"/><circle r="2" cx="-2" cy="-2" fill="#ffefb0"/>
+ </g>
+</svg>

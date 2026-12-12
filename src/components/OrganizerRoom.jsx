@@ -20,6 +20,8 @@ export function OrganizerRoom() {
     return () => {
       panel.close();
       document.body.style.overflow = previousOverflow;
+      // Focus is ignored while the rest of the document is inert behind a modal.
+      if (trigger.current?.isConnected) trigger.current.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -33,7 +35,6 @@ export function OrganizerRoom() {
     setOpen(false);
     setTurns(0);
     setPhase("working");
-    trigger.current?.focus();
   }
 
   function unscrew() {

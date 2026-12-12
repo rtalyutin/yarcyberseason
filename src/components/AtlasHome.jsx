@@ -1,3 +1,5 @@
+import {designReview} from '../lib/design-review.js';
+import {CeramicCover} from './CeramicCover.jsx';
 import {RelatedStories} from './Stories.jsx';
 import { PreparationLink } from './PreparationLink.jsx';
 import { useEffect, useRef, useState } from 'react';
@@ -91,12 +93,12 @@ export function AtlasHome({ theme = 'cs2' }) {
   const board = home.broadcast;
 
   return <main className="atlas-home container">
-    {theme === 'cs2' ? <Cs2HomeCover season={season}/> : <><section className="atlas-home-intro" aria-labelledby="home-title">
+    {theme === 'cs2' ? <Cs2HomeCover season={season}/> : <>{designReview?<CeramicCover season={season}/>:<section className="atlas-home-intro" aria-labelledby="home-title">
       <div><p className="atlas-home-kicker">ЯрКиберСезон · Ярославль</p><h1 id="home-title">Твой город. Твоя лига.</h1>{intro && <p><InternalLink href={infoHref(intro)}>{intro.title}</InternalLink> · {intro.statusLabel}</p>}
         <PreparationLink source="/">Подготовка к турнирам</PreparationLink>
       </div>
       <div className="atlas-home-miniature"><img ref={heroImageRef} src="/assets/atlas/backgrounds/dota2-river.webp" alt="" width="1672" height="941" />{theme === 'dota2' && <TechiesEgg />}</div>
-    </section>
+    </section>}
 
     <section className="atlas-home-section" aria-labelledby="atlas-tournaments-title">
       <SectionHeading number="01" title="Турниры" id="atlas-tournaments-title"><InternalLink href="/tournaments">Все сезоны <span aria-hidden="true">→</span></InternalLink></SectionHeading>

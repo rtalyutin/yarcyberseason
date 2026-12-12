@@ -1,3 +1,4 @@
+import {RelatedStories} from './Stories.jsx';
 import { PreparationLink } from './PreparationLink.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { loadHomeContent } from '../data/home-content.js';
@@ -82,7 +83,7 @@ export function AtlasHome({ theme = 'cs2' }) {
   if(!featured)return theme==='corporate'?<CorporateHome/>:<main className="atlas-home container"><section className="atlas-home-section"><h1>Турниры ЯрКиберСезона</h1><InternalLink className="atlas-home-button" href="/tournaments">Выбрать турнир</InternalLink></section></main>;
   const home = loadHomeContent(now,featured);
   const intro=season.intro;
-  if (theme === 'corporate') return <CorporateHome><HomePartners home={home} /></CorporateHome>;
+  if (theme === 'corporate') return <CorporateHome><RelatedStories home/><HomePartners home={home} /></CorporateHome>;
   const tournament = home.featuredTournament;
   const root = `/tournaments/${tournament.slug}`;
   const final = home.outcome?.final;
@@ -129,6 +130,7 @@ export function AtlasHome({ theme = 'cs2' }) {
       </div>
     </section>
 
+    <RelatedStories home/>
     <HomePartners home={home} />
   </main>;
 }

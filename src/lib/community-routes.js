@@ -2,6 +2,12 @@
 // are embedded in static metadata and the old one-time /player/profile stays separate.
 export const sections = [
   {
+    path: '/stories',
+    label: 'Истории',
+    description: 'Спортивные истории ЯрКиберСезона с протоколами матчей и ссылками на источники.',
+    detail: 'История турнира',
+  },
+  {
     path: '/players',
     label: 'Игроки',
     description: 'Подтверждённые выступления, команды и результаты игроков ЯрКиберСезона.',

@@ -1,3 +1,4 @@
+import {RelatedStories} from './Stories.jsx';
 import { PreparationLink } from './PreparationLink.jsx';
 import { RuneEgg } from './river-runes/RuneEgg.jsx';
 import { InternalLink, TeamLink, MatchLink } from './CommunityLinks.jsx';
@@ -223,6 +224,7 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
             <PreparationLink program="team-start" discipline={tournament.discipline} source={`/tournaments/${tournament.slug}?section=participants`}>
               Подготовить свой состав к турниру
             </PreparationLink>}
+          {['info','results'].includes(active?.id)&&<RelatedStories query={{tournamentId:tournament.id}}/>}
         </div>
       </div>
     </main>

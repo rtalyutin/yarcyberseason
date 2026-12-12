@@ -110,6 +110,46 @@ export const routes = {
     "method": "POST",
     "schema": "AwardResult"
   },
+  "facts": {
+    "path": "/api/orgs/ycs/v1/facts",
+    "method": "GET",
+    "schema": "FactQueue"
+  },
+  "storyDesk": {
+    "path": "/api/orgs/ycs/v1/stories",
+    "method": "GET",
+    "schema": "StoryQueue"
+  },
+  "storyAction": {
+    "path": "/api/orgs/ycs/v1/stories/actions",
+    "method": "POST",
+    "schema": "StoryResult"
+  },
+  "stories": {
+    "path": "/api/ycs/v1/stories",
+    "method": "GET",
+    "schema": "Stories"
+  },
+  "story": {
+    "path": "/api/ycs/v1/stories/{id}",
+    "method": "GET",
+    "schema": "Story"
+  },
+  "draftBudget": {
+    "path": "/api/orgs/ycs/v1/drafts/budget",
+    "method": "GET",
+    "schema": "DraftBudget"
+  },
+  "generateDraft": {
+    "path": "/api/orgs/ycs/v1/drafts",
+    "method": "POST",
+    "schema": "Generation"
+  },
+  "draftStatus": {
+    "path": "/api/orgs/ycs/v1/drafts/{requestId}",
+    "method": "GET",
+    "schema": "GenerationStatus"
+  },
   "quote": {
     "path": "/api/ycs/v1/quote",
     "method": "POST",

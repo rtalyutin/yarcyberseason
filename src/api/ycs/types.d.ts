@@ -374,6 +374,142 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/orgs/ycs/v1/facts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description DESK. Reproducible facts from confirmed games. Source scores keep their original side order and units. Dates are Moscow calendar days. */
+        get: operations["facts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orgs/ycs/v1/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description DESK. Private draft, published pointer, history and checks. A corrected or unavailable fact blocks the affected edition. */
+        get: operations["storyDesk"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orgs/ycs/v1/stories/actions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description DESK. Saving does not publish. Explicit reviewed release verifies facts, entity permissions, sources, text and both preview sizes. Withdraw even if the source is unavailable. */
+        post: operations["storyAction"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ycs/v1/stories": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description FEED. Publications with current evidence, newest first. Drafts are excluded. */
+        get: operations["stories"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ycs/v1/stories/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description FEED. Resolve permanent slug or opaque ID, no fallback to obsolete text. */
+        get: operations["story"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orgs/ycs/v1/drafts/budget": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description BUDGET. No invocation. Integer billing units. Outstanding reservations reduce the available period balance. */
+        get: operations["draftBudget"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orgs/ycs/v1/drafts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** @description DRAFT. Reserve a provable upper bound before a single server-side request. Same ID and input never call again. No publication or changes to an article. */
+        post: operations["generateDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/orgs/ycs/v1/drafts/{requestId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** @description DRAFT. Status and cost, never initiates generation. Unknown charges remain reserved. Text requires current source revisions and draft. */
+        get: operations["draftStatus"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/ycs/v1/quote": {
         parameters: {
             query?: never;
@@ -2182,6 +2318,455 @@ export interface components {
             inputRevision: string;
             /** @constant */
             verified: true;
+        };
+        FactQueue: {
+            nextCursor: string | null;
+            revision: string;
+            items: {
+                id: string;
+                revision: string;
+                /** @enum {string} */
+                kind: "revenge" | "daily" | "upset" | "streak" | "final" | "mvp" | "moment";
+                tournamentId: string;
+                slug: string;
+                tournament: string;
+                disciplineId: string;
+                discipline: string;
+                seasonId: string;
+                /** Format: date */
+                date: string;
+                /** Format: date */
+                from: string;
+                /** Format: date */
+                through: string;
+                headline: string;
+                summary: string;
+                condition: string;
+                coverage: string;
+                /** @enum {string} */
+                status: "verified" | "partial" | "ongoing";
+                teamIds: string[];
+                playerIds: string[];
+                mediaIds: string[];
+                sources: {
+                    tournamentId: string;
+                    slug: string;
+                    matchId: string;
+                    stage: string;
+                    team1: string;
+                    team2: string;
+                    team1Id: string;
+                    team2Id: string;
+                    winnerTeamId: string | null;
+                    /** Format: date */
+                    date: string;
+                    revision: string;
+                    score: [
+                        number,
+                        number
+                    ] | null;
+                    /** @enum {string} */
+                    unit: "rounds" | "series" | "unknown";
+                    maps: {
+                        number: number;
+                        rounds: [
+                            number,
+                            number
+                        ];
+                        winnerTeamId: string | null;
+                    }[];
+                }[];
+                proof: {
+                    id: string;
+                    revision: string;
+                }[];
+                measurements: {
+                    name: string;
+                    value: number;
+                    unit: string;
+                }[];
+                storyId: string | null;
+                publication: ("draft" | "published" | "changed" | "withdrawn") | null;
+            }[];
+        };
+        StoryQueue: {
+            nextCursor: string | null;
+            revision: string;
+            items: {
+                id: string;
+                slug: string;
+                revision: number;
+                draft: number;
+                released: number | null;
+                publishedAt: string | null;
+                /** @enum {string} */
+                status: "draft" | "published" | "changed" | "withdrawn";
+                needsReview: boolean;
+                draftChanged: boolean;
+                /** Format: date-time */
+                updatedAt: string;
+                content: {
+                    title: string;
+                    lead: string;
+                    body: string;
+                    facts: {
+                        id: string;
+                        revision: string;
+                    }[];
+                    teamIds: string[];
+                    playerIds: string[];
+                    mediaIds: string[];
+                };
+                issues: string[];
+                history: {
+                    revision: number;
+                    /** Format: date-time */
+                    createdAt: string;
+                    content: {
+                        title: string;
+                        lead: string;
+                        body: string;
+                        facts: {
+                            id: string;
+                            revision: string;
+                        }[];
+                        teamIds: string[];
+                        playerIds: string[];
+                        mediaIds: string[];
+                    };
+                }[];
+            }[];
+            canPublish: boolean;
+            author: string | null;
+            approval: string | null;
+        };
+        StoryResult: {
+            id: string;
+            revision: number;
+        };
+        StoryResultInput: {
+            expectedRevision: number;
+            requestId: string;
+            /** @constant */
+            action: "save";
+            id: string | null;
+            slug: string;
+            content: {
+                title: string;
+                lead: string;
+                body: string;
+                facts: {
+                    id: string;
+                    revision: string;
+                }[];
+                teamIds: string[];
+                playerIds: string[];
+                mediaIds: string[];
+            };
+        } | {
+            expectedRevision: number;
+            requestId: string;
+            /** @constant */
+            action: "publish";
+            id: string;
+            /** @constant */
+            verified: true;
+            /** @constant */
+            rights: true;
+            /** @constant */
+            phone: true;
+            /** @constant */
+            desktop: true;
+        } | {
+            expectedRevision: number;
+            requestId: string;
+            /** @constant */
+            action: "withdraw";
+            id: string;
+        };
+        Stories: {
+            nextCursor: string | null;
+            revision: string;
+            items: {
+                title: string;
+                lead: string;
+                body: string;
+                id: string;
+                slug: string;
+                author: string;
+                /** Format: date-time */
+                publishedAt: string;
+                disciplineId: string;
+                discipline: string;
+                seasonId: string;
+                tournamentId: string;
+                tournament: string;
+                revision: string;
+                facts: {
+                    id: string;
+                    revision: string;
+                    /** @enum {string} */
+                    kind: "revenge" | "daily" | "upset" | "streak" | "final" | "mvp" | "moment";
+                    tournamentId: string;
+                    slug: string;
+                    tournament: string;
+                    disciplineId: string;
+                    discipline: string;
+                    seasonId: string;
+                    /** Format: date */
+                    date: string;
+                    /** Format: date */
+                    from: string;
+                    /** Format: date */
+                    through: string;
+                    headline: string;
+                    summary: string;
+                    condition: string;
+                    coverage: string;
+                    /** @enum {string} */
+                    status: "verified" | "partial" | "ongoing";
+                    teamIds: string[];
+                    playerIds: string[];
+                    mediaIds: string[];
+                    sources: {
+                        tournamentId: string;
+                        slug: string;
+                        matchId: string;
+                        stage: string;
+                        team1: string;
+                        team2: string;
+                        team1Id: string;
+                        team2Id: string;
+                        winnerTeamId: string | null;
+                        /** Format: date */
+                        date: string;
+                        revision: string;
+                        score: [
+                            number,
+                            number
+                        ] | null;
+                        /** @enum {string} */
+                        unit: "rounds" | "series" | "unknown";
+                        maps: {
+                            number: number;
+                            rounds: [
+                                number,
+                                number
+                            ];
+                            winnerTeamId: string | null;
+                        }[];
+                    }[];
+                    proof: {
+                        id: string;
+                        revision: string;
+                    }[];
+                    measurements: {
+                        name: string;
+                        value: number;
+                        unit: string;
+                    }[];
+                }[];
+                teams: {
+                    id: string;
+                    name: string;
+                }[];
+                players: {
+                    id: string;
+                    name: string;
+                }[];
+                media: {
+                    id: string;
+                    name: string;
+                }[];
+            }[];
+        };
+        Story: {
+            title: string;
+            lead: string;
+            body: string;
+            id: string;
+            slug: string;
+            author: string;
+            /** Format: date-time */
+            publishedAt: string;
+            disciplineId: string;
+            discipline: string;
+            seasonId: string;
+            tournamentId: string;
+            tournament: string;
+            revision: string;
+            facts: {
+                id: string;
+                revision: string;
+                /** @enum {string} */
+                kind: "revenge" | "daily" | "upset" | "streak" | "final" | "mvp" | "moment";
+                tournamentId: string;
+                slug: string;
+                tournament: string;
+                disciplineId: string;
+                discipline: string;
+                seasonId: string;
+                /** Format: date */
+                date: string;
+                /** Format: date */
+                from: string;
+                /** Format: date */
+                through: string;
+                headline: string;
+                summary: string;
+                condition: string;
+                coverage: string;
+                /** @enum {string} */
+                status: "verified" | "partial" | "ongoing";
+                teamIds: string[];
+                playerIds: string[];
+                mediaIds: string[];
+                sources: {
+                    tournamentId: string;
+                    slug: string;
+                    matchId: string;
+                    stage: string;
+                    team1: string;
+                    team2: string;
+                    team1Id: string;
+                    team2Id: string;
+                    winnerTeamId: string | null;
+                    /** Format: date */
+                    date: string;
+                    revision: string;
+                    score: [
+                        number,
+                        number
+                    ] | null;
+                    /** @enum {string} */
+                    unit: "rounds" | "series" | "unknown";
+                    maps: {
+                        number: number;
+                        rounds: [
+                            number,
+                            number
+                        ];
+                        winnerTeamId: string | null;
+                    }[];
+                }[];
+                proof: {
+                    id: string;
+                    revision: string;
+                }[];
+                measurements: {
+                    name: string;
+                    value: number;
+                    unit: string;
+                }[];
+            }[];
+            teams: {
+                id: string;
+                name: string;
+            }[];
+            players: {
+                id: string;
+                name: string;
+            }[];
+            media: {
+                id: string;
+                name: string;
+            }[];
+        };
+        DraftBudget: {
+            available: boolean;
+            reason: string | null;
+            model: string | null;
+            provider: string | null;
+            remaining: number | null;
+            reserved: number | null;
+            paid: number | null;
+            limit: number | null;
+            maxRequest: number | null;
+            units: {
+                period: string;
+                currency: string;
+                unitsPerCurrency: number;
+            } | null;
+            permitted: ("revenge" | "daily" | "upset" | "streak" | "final" | "mvp" | "moment")[];
+        };
+        Generation: {
+            requestId: string;
+            /** @enum {string} */
+            kind: "revenge" | "daily" | "upset" | "streak" | "final" | "mvp" | "moment";
+            facts: {
+                id: string;
+                revision: string;
+            }[];
+            editionId: string | null;
+            expectedRevision: number;
+            /** @enum {string} */
+            status: "pending" | "completed" | "invalid" | "stale" | "uncertain" | "settled" | "expired";
+            /** Format: date-time */
+            startedAt: string;
+            finishedAt: string | null;
+            units: {
+                period: string;
+                currency: string;
+                unitsPerCurrency: number;
+            };
+            model: string;
+            promptVersion: string;
+            maximum: number;
+            held: number;
+            paid: number | null;
+            draft: {
+                title: string;
+                lead: string;
+                body: string;
+                factIds: string[];
+                warnings: string[];
+            } | null;
+            issues: string[];
+        };
+        GenerationInput: {
+            requestId: string;
+            /** @enum {string} */
+            kind: "revenge" | "daily" | "upset" | "streak" | "final" | "mvp" | "moment";
+            facts: {
+                id: string;
+                revision: string;
+            }[];
+            editionId: string | null;
+            expectedRevision: number;
+        };
+        GenerationStatus: {
+            requestId: string;
+            /** @enum {string} */
+            kind: "revenge" | "daily" | "upset" | "streak" | "final" | "mvp" | "moment";
+            facts: {
+                id: string;
+                revision: string;
+            }[];
+            editionId: string | null;
+            expectedRevision: number;
+            /** @enum {string} */
+            status: "pending" | "completed" | "invalid" | "stale" | "uncertain" | "settled" | "expired";
+            /** Format: date-time */
+            startedAt: string;
+            finishedAt: string | null;
+            units: {
+                period: string;
+                currency: string;
+                unitsPerCurrency: number;
+            };
+            model: string;
+            promptVersion: string;
+            maximum: number;
+            held: number;
+            paid: number | null;
+            draft: {
+                title: string;
+                lead: string;
+                body: string;
+                factIds: string[];
+                warnings: string[];
+            } | null;
+            issues: string[];
         };
         Quote: {
             /** @constant */
@@ -5278,6 +5863,1209 @@ export interface operations {
                      *     }
                      */
                     "application/json": components["schemas"]["AwardResult"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Session missing or expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    facts: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: string;
+                revision?: string;
+                discipline?: string;
+                tournamentId?: string;
+                kind?: "revenge" | "daily" | "upset" | "streak" | "final" | "mvp" | "moment";
+                date?: string;
+                state?: "draft" | "published" | "changed" | "withdrawn";
+                changed?: "yes" | "no";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "revision": "0000000000000000000000000000000000000000000000000000000000000000",
+                     *       "nextCursor": null,
+                     *       "items": [
+                     *         {
+                     *           "id": "dddddddddddddddddddddddddddddddd",
+                     *           "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                     *           "headline": "Итоги дня",
+                     *           "summary": "А — Б · 1:0 по картам.",
+                     *           "condition": "Подтверждённый итог.",
+                     *           "date": "2026-12-10",
+                     *           "from": "2026-12-10",
+                     *           "through": "2026-12-10",
+                     *           "tournamentId": "pilot",
+                     *           "tournament": "Учебный турнир",
+                     *           "slug": "pilot",
+                     *           "kind": "daily",
+                     *           "disciplineId": "dota2",
+                     *           "discipline": "Dota 2",
+                     *           "seasonId": "test-season",
+                     *           "teamIds": [
+                     *             "alpha",
+                     *             "beta"
+                     *           ],
+                     *           "mediaIds": [],
+                     *           "playerIds": [],
+                     *           "coverage": "Одна игра",
+                     *           "status": "verified",
+                     *           "proof": [],
+                     *           "measurements": [],
+                     *           "sources": [
+                     *             {
+                     *               "slug": "pilot",
+                     *               "tournamentId": "pilot",
+                     *               "matchId": "upper-1",
+                     *               "team1": "А",
+                     *               "team2": "Б",
+                     *               "team1Id": "alpha",
+                     *               "team2Id": "beta",
+                     *               "winnerTeamId": "alpha",
+                     *               "stage": "Финал",
+                     *               "score": [
+                     *                 1,
+                     *                 0
+                     *               ],
+                     *               "maps": [],
+                     *               "date": "2026-12-10",
+                     *               "unit": "series",
+                     *               "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                     *             }
+                     *           ],
+                     *           "storyId": null,
+                     *           "publication": null
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["FactQueue"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Session missing or expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    storyDesk: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: string;
+                revision?: string;
+                tournamentId?: string;
+                state?: "draft" | "published" | "changed" | "withdrawn";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "revision": "0000000000000000000000000000000000000000000000000000000000000000",
+                     *       "nextCursor": null,
+                     *       "items": [],
+                     *       "author": null,
+                     *       "approval": null,
+                     *       "canPublish": false
+                     *     }
+                     */
+                    "application/json": components["schemas"]["StoryQueue"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Session missing or expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    storyAction: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "requestId": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                 *       "id": "cccccccccccccccccccccccccccccccc",
+                 *       "expectedRevision": 2,
+                 *       "action": "publish",
+                 *       "verified": true,
+                 *       "desktop": true,
+                 *       "phone": true,
+                 *       "rights": true
+                 *     }
+                 */
+                "application/json": components["schemas"]["StoryResultInput"];
+            };
+        };
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "cccccccccccccccccccccccccccccccc",
+                     *       "revision": 3
+                     *     }
+                     */
+                    "application/json": components["schemas"]["StoryResult"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Session missing or expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    stories: {
+        parameters: {
+            query?: {
+                cursor?: string;
+                limit?: string;
+                revision?: string;
+                discipline?: string;
+                tournamentId?: string;
+                season?: string;
+                teamId?: string;
+                playerId?: string;
+                matchId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "revision": "0000000000000000000000000000000000000000000000000000000000000000",
+                     *       "nextCursor": null,
+                     *       "items": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Stories"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    story: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "id": "cccccccccccccccccccccccccccccccc",
+                     *       "slug": "demo-day",
+                     *       "title": "Итоги дня",
+                     *       "lead": "Подтверждённый итог.",
+                     *       "body": "А — Б · 1:0 по картам.",
+                     *       "author": "Редакция",
+                     *       "publishedAt": "2026-12-12T09:00:00Z",
+                     *       "tournamentId": "pilot",
+                     *       "tournament": "Учебный турнир",
+                     *       "disciplineId": "dota2",
+                     *       "discipline": "Dota 2",
+                     *       "seasonId": "test-season",
+                     *       "revision": "eeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeeee",
+                     *       "facts": [
+                     *         {
+                     *           "id": "dddddddddddddddddddddddddddddddd",
+                     *           "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                     *           "headline": "Итоги дня",
+                     *           "summary": "А — Б · 1:0 по картам.",
+                     *           "condition": "Подтверждённый итог.",
+                     *           "date": "2026-12-10",
+                     *           "from": "2026-12-10",
+                     *           "through": "2026-12-10",
+                     *           "tournamentId": "pilot",
+                     *           "tournament": "Учебный турнир",
+                     *           "slug": "pilot",
+                     *           "kind": "daily",
+                     *           "disciplineId": "dota2",
+                     *           "discipline": "Dota 2",
+                     *           "seasonId": "test-season",
+                     *           "teamIds": [
+                     *             "alpha",
+                     *             "beta"
+                     *           ],
+                     *           "mediaIds": [],
+                     *           "playerIds": [],
+                     *           "coverage": "Одна игра",
+                     *           "status": "verified",
+                     *           "proof": [],
+                     *           "measurements": [],
+                     *           "sources": [
+                     *             {
+                     *               "slug": "pilot",
+                     *               "tournamentId": "pilot",
+                     *               "matchId": "upper-1",
+                     *               "team1": "А",
+                     *               "team2": "Б",
+                     *               "team1Id": "alpha",
+                     *               "team2Id": "beta",
+                     *               "winnerTeamId": "alpha",
+                     *               "stage": "Финал",
+                     *               "score": [
+                     *                 1,
+                     *                 0
+                     *               ],
+                     *               "maps": [],
+                     *               "date": "2026-12-10",
+                     *               "unit": "series",
+                     *               "revision": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+                     *             }
+                     *           ]
+                     *         }
+                     *       ],
+                     *       "media": [],
+                     *       "players": [],
+                     *       "teams": [
+                     *         {
+                     *           "id": "alpha",
+                     *           "name": "А"
+                     *         }
+                     *       ]
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Story"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    draftBudget: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "available": false,
+                     *       "reason": "cfg-ai",
+                     *       "model": null,
+                     *       "provider": null,
+                     *       "remaining": null,
+                     *       "reserved": null,
+                     *       "paid": null,
+                     *       "limit": null,
+                     *       "maxRequest": null,
+                     *       "units": null,
+                     *       "permitted": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["DraftBudget"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Session missing or expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    generateDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                /**
+                 * @example {
+                 *       "requestId": "cccccccccccccccccccccccccccccccc",
+                 *       "facts": [
+                 *         {
+                 *           "id": "dddddddddddddddddddddddddddddddd",
+                 *           "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                 *         }
+                 *       ],
+                 *       "editionId": null,
+                 *       "expectedRevision": 0,
+                 *       "kind": "daily"
+                 *     }
+                 */
+                "application/json": components["schemas"]["GenerationInput"];
+            };
+        };
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "requestId": "cccccccccccccccccccccccccccccccc",
+                     *       "facts": [
+                     *         {
+                     *           "id": "dddddddddddddddddddddddddddddddd",
+                     *           "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                     *         }
+                     *       ],
+                     *       "editionId": null,
+                     *       "expectedRevision": 0,
+                     *       "kind": "daily",
+                     *       "status": "pending",
+                     *       "startedAt": "2026-12-12T09:00:00Z",
+                     *       "finishedAt": null,
+                     *       "model": "simulator",
+                     *       "promptVersion": "draft-test",
+                     *       "maximum": 20,
+                     *       "paid": null,
+                     *       "held": 20,
+                     *       "units": {
+                     *         "period": "2026-12",
+                     *         "currency": "demo",
+                     *         "unitsPerCurrency": 100
+                     *       },
+                     *       "draft": null,
+                     *       "issues": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Generation"];
+                };
+            };
+            /** @description Invalid request */
+            400: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Session missing or expired */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Access or origin denied */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unknown or withdrawn object */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Method not allowed */
+            405: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Stale revision, cursor or conflicting operation */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Body exceeds UTF-8 byte limit */
+            413: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Invalid input */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Request limit */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+            /** @description Unavailable dependency or disabled feature */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "error": "service_unavailable",
+                     *       "operationId": "00000000000000000000000000000000"
+                     *     }
+                     */
+                    "application/json": components["schemas"]["Error"];
+                };
+            };
+        };
+    };
+    draftStatus: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                requestId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Validated response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    /**
+                     * @example {
+                     *       "requestId": "cccccccccccccccccccccccccccccccc",
+                     *       "facts": [
+                     *         {
+                     *           "id": "dddddddddddddddddddddddddddddddd",
+                     *           "revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+                     *         }
+                     *       ],
+                     *       "editionId": null,
+                     *       "expectedRevision": 0,
+                     *       "kind": "daily",
+                     *       "status": "pending",
+                     *       "startedAt": "2026-12-12T09:00:00Z",
+                     *       "finishedAt": null,
+                     *       "model": "simulator",
+                     *       "promptVersion": "draft-test",
+                     *       "maximum": 20,
+                     *       "paid": null,
+                     *       "held": 20,
+                     *       "units": {
+                     *         "period": "2026-12",
+                     *         "currency": "demo",
+                     *         "unitsPerCurrency": 100
+                     *       },
+                     *       "draft": null,
+                     *       "issues": []
+                     *     }
+                     */
+                    "application/json": components["schemas"]["GenerationStatus"];
                 };
             };
             /** @description Invalid request */

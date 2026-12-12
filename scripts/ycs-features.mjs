@@ -16,10 +16,16 @@ const { demonstration } = await load('test/ycs-stand.ts');
 const { features } = await load('test/ycs-demo-config.ts');
 const origin = 'http://127.0.0.1:4173',
   api = 'http://127.0.0.1:4174';
-const stand = await demonstration(catalogInput(1), {
+const { report, lce } = await load('test/ycs-edit-fixture.ts');
+const { generation, simulate } = await load('test/ycs-provider-fixture.ts');
+const input = catalogInput(1);
+if (enabled('editorial'))
+  input.events = input.events.map((e) => (e.tournament.id === lce ? report().events[0] : e));
+const stand = await demonstration(input, {
   origin,
   port: 4174,
-  settings: features(),
+  settings: { ...features(), ...(enabled('editorial') ? { generation: generation() } : {}) },
+  provider: enabled('editorial') ? simulate : null,
   compiled: true,
 });
 const backend = await stand.start();
@@ -430,6 +436,91 @@ async function testCareer() {
     'ID PRO RATE ACH • confirmed player, historical team and match, rating, PNG fallback, MVP, revalidation after revoke',
   );
 }
+async function approveRelease(target, name) {
+  const root = target.locator('.desk');
+  await root.getByLabel('Проверил на компьютере', { exact: true }).check();
+  await button(root, 'Телефон').click();
+  await root.getByLabel('Проверил на телефоне', { exact: true }).check();
+  await root.getByLabel('Сверены числа, имена, единицы и источники').check();
+  await root.getByLabel('Подтверждены права на публикацию').check();
+  await button(root, name).click();
+}
+async function testEditorial() {
+  const desk = org.locator('.desk');
+  const label = (name) => desk.getByLabel(name, { exact: true });
+  const title = 'Реванш команды «Нижний Интранет»';
+  const slug = 'revenge-lce';
+  const url = origin + '/stories/' + slug;
+  await org.setViewportSize({ width: 1440, height: 940 });
+  await login();
+  await button(org, 'Редакция').click();
+  await label('Турнир').selectOption(lce);
+  await label('Тип факта').selectOption('revenge');
+  await desk.locator('.desk-list button').filter({ hasText: title }).click();
+  await button(org, 'Подготовить черновик').waitFor();
+  await screenshot(org, 'edit-fact');
+  assert.ok((await label('Текст истории').inputValue()).includes('19:15'));
+  await label('Текст истории').fill('Материал перед проверкой');
+  await button(org, 'Подготовить черновик').click();
+  await label('Заменить текст в форме этим черновиком').waitFor();
+  assert.equal(await label('Текст истории').inputValue(), 'Материал перед проверкой');
+  await label('Заменить текст в форме этим черновиком').check();
+  await button(org, 'Перенести текст').click();
+  const confirmed = await label('Текст истории').inputValue();
+  assert.ok(confirmed.includes('7:13 по раундам') && confirmed.includes('3:0 по картам'));
+  await label('Адрес истории').fill(slug);
+  await label('Текст истории').fill(confirmed.replace('7:13', '7:33'));
+  await button(org, 'Сохранить черновик').click();
+  await org.getByText('Число без источника · 7:33').waitFor();
+  assert.ok(await button(org, 'Опубликовать историю').isDisabled());
+  await guest.goto(url);
+  await guest.getByText('История недоступна').waitFor();
+  assert.ok(!(await guest.content()).includes('7:33'));
+  await label('Текст истории').fill(confirmed);
+  await button(org, 'Сохранить черновик').click();
+  await org.getByText(/Редакция · версия 2/).waitFor();
+  await approveRelease(org, 'Опубликовать историю');
+  await org.getByText('Открыть на сайте').waitFor();
+  await guest.reload();
+  await guest.locator('.story-page h1').waitFor();
+  assert.equal(await guest.locator('.story-page h1').innerText(), title);
+  assert.equal(await guest.locator('.story-sources a').count(), 2);
+  const links = await guest.locator('.story-sources a').evaluateAll((nodes) => nodes.map((a) => a.pathname));
+  assert.deepEqual(
+    links,
+    ['lce-group-09', 'lce-final'].map((m) => '/tournaments/' + lce + '/matches/' + m),
+  );
+  assert.ok(!(await guest.title()).includes('Интранет'));
+  await screenshot(guest, 'story-desktop');
+  await guest.setViewportSize({ width: 360, height: 800 });
+  await screenshot(guest, 'story-small');
+  await guest.goto(origin + '/');
+  await guest
+    .locator('a[href="/stories/' + slug + '"]')
+    .first()
+    .waitFor();
+  await guest.goto(origin + links[1]);
+  await guest
+    .locator('a[href="/stories/' + slug + '"]')
+    .first()
+    .waitFor();
+  await label('Заголовок').fill('Рабочая правка');
+  await button(org, 'Сохранить черновик').click();
+  await org.getByText(/На сайте остаётся предыдущая версия/).waitFor();
+  await guest.goto(url);
+  await guest.locator('.story-page h1').waitFor();
+  assert.equal(await guest.locator('.story-page h1').innerText(), title);
+  await button(org, 'Снять с публикации').click();
+  await org.getByText('История снята с публикации.').waitFor();
+  await guest.reload();
+  await guest.getByText('История недоступна').waitFor();
+  await guest.goto(origin + '/stories');
+  await guest.getByText('Здесь пока нет историй').waitFor();
+  await logout();
+  console.log(
+    'EDIT AI • source verification, isolated simulator, human control, correction, release, feeds and withdrawal',
+  );
+}
 try {
   await context.route('**/*', async (route) => {
     const req = route.request(),
@@ -465,6 +556,7 @@ try {
   if (enabled('lfg')) await testRequests();
   if (enabled('biz')) await testOrder();
   if (enabled('career')) await testCareer();
+  if (enabled('editorial')) await testEditorial();
   assert.deepEqual(errors, []);
 } catch (error) {
   console.log('Runtime errors', errors, ids.length, error.message.slice(0, 800));

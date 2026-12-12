@@ -1,3 +1,4 @@
+import {RelatedStories} from './Stories.jsx';
 import { PreparationLink } from './PreparationLink.jsx';
 import { useEffect, useState } from 'react';
 import { ArrowRight, ArrowUpRight, Check, Copy, Crown, DownloadSimple, Play, Trophy, TwitchLogo } from '@phosphor-icons/react';
@@ -149,7 +150,7 @@ export function MatchCenterPage({ tournament, match, dotaState = null, theme = '
       {match.status === 'completed' && match.result.confirmed && match.outcome !== 'series_forfeit' && <PreparationLink program="individual" discipline={tournament.discipline} source={matchPath(match)} map={selected?.number}>Разобрать свою игру с тренером</PreparationLink>}
     </section>}
     <div className={`mc-bottom${clips.length ? ' has-clips' : ''}`}>{clips.length > 0 && <section className="mc-clips" aria-label={`Моменты карты ${selected.number}`}><h2 id="mc-clips-title">Момент карты {selected.number}</h2>{clips.map((clip) => <ExternalLink key={clip.id} className="mc-clip" href={clip.href}><span className="mc-clip-play"><Play weight="fill" aria-hidden="true" /></span><span><strong>{clip.title || `Момент карты ${selected.number}`}</strong><small>{clip.kind === 'recording' ? `Запись · с ${durationText(clip.startSeconds || 0)}` : 'Смотреть клип'}</small></span></ExternalLink>)}</section>}<MatchContext match={match} tournament={tournament} slots={slots} /></div>
-    {enabled&&<MatchPlayers match={match}/>}
+    {enabled&&<><MatchPlayers match={match}/><RelatedStories query={{tournamentId:match.tournamentId,matchId:match.id}}/></>}
     <footer className="mc-footer"><InternalLink className="mc-button" href={`/tournaments/${tournament.slug}#matches`}>Все матчи турнира <ArrowRight aria-hidden="true" /></InternalLink><div className="mc-footer-links">{highlights.map(({ title, href }) => <ExternalLink key={href} href={href}>{title || 'Видео матча'}</ExternalLink>)}<button type="button" onClick={download} disabled={!match.result.canDownload || downloadState === 'loading'}><DownloadSimple aria-hidden="true" />{downloadState === 'loading' ? 'Готовим карточку…' : 'Скачать результат'}</button></div>{downloadState && downloadState !== 'loading' && <p role="status">{downloadState}</p>}</footer>
   </main>;
 }

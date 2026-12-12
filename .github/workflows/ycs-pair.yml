@@ -1,0 +1,52 @@
+name: YCS compatibility rehearsal
+# Run only on an explicitly selected pair. No deployment, publication or production credentials.
+on:
+  workflow_dispatch:
+    inputs:
+      counterpart:
+        description: Reviewed 40-character commit of Tg-mcp
+        type: string
+        required: true
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Require immutable peer revision
+        env:
+          SHA: ${{ inputs.counterpart }}
+        run: '[[ "$SHA" =~ ^[a-f0-9]{40}$ ]]'
+      - uses: actions/checkout@v4
+        with:
+          path: yarcyberseason
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: rtalyutin/Tg-mcp
+          ref: ${{ inputs.counterpart }}
+          path: Tg-mcp
+          token: ${{ secrets.YCS_PAIR_READ || github.token }}
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install both locked dependency sets
+        run: |
+          npm ci --prefix Tg-mcp --include=dev --ignore-scripts
+          npm ci --prefix yarcyberseason --include=dev --ignore-scripts
+          npm ci --prefix yarcyberseason/backend --ignore-scripts
+      - name: Run import and four HTTP and browser combinations
+        working-directory: yarcyberseason
+        run: |
+          node node_modules/playwright-core/cli.js install --with-deps chromium
+          export CHROMIUM_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
+          npm run ycs:matrix -- ../Tg-mcp "$RUNNER_TEMP/ycs-proof"
+      - name: Check public static pages after restoring the standard build
+        working-directory: yarcyberseason
+        run: |
+          export CHROMIUM_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
+          node scripts/ycs-ui.mjs "$RUNNER_TEMP/ui"

@@ -52,6 +52,7 @@ export function createClient({ base = apiBase, fetcher = (...args) => fetch(...a
       redirect: 'error',
       referrerPolicy: 'no-referrer',
       credentials: 'omit',
+      keepalive: path === '/api/orgs/logout',
       signal,
       headers: {
         Accept: 'application/json',

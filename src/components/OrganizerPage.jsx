@@ -1,4 +1,5 @@
 import OrganizerLce from './OrganizerLce.jsx';
+import { flushSync } from 'react-dom';
 import { UtilityThemeSwitcher } from "./ThemedUtilityShell.jsx";
 import { lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { filterOrganizerRows, organizerDate, organizerTimeNote } from '../lib/organizer-table.js';
@@ -75,23 +76,59 @@ export function OrganizerCell({ column, row }) {
 export default function OrganizerPage() {
   const [token, setToken] = useState(null);
   const [expiresAt,setExpiresAt]=useState(null);
-  const [features,setFeatures]=useState(null);
-  function expire() {
-    setToken(null);setData(null);setSection('matches');setBusy(false);setFeatures(null);setError(errors.unauthorized);
+  const [refresh, setRefresh] = useState(0);
+  const [features, setFeatures] = useState(null);
+  const [featuresUnavailable, setFeaturesUnavailable] = useState(false);
+  function clearSession() {
+    setToken(null);
+    setExpiresAt(null);
+    setFeatures(null);
+    setFeaturesUnavailable(false);
+    setData(null);
+    setSection('matches');
+    setFilters({ tournament: '', round: '', broadcast: '', query: '' });
+    setBusy(false);
+    setColumnsOpen(false);
   }
-  useEffect(()=>{
-    if(!token || !Number.isFinite(expiresAt))return;
-    const timer=window.setTimeout(expire,Math.max(0,expiresAt-Date.now()));
-    const controller=new AbortController();
-    if(migrated)client.private('capabilities',{token,signal:controller.signal}).then(value=>{
-      if(!controller.signal.aborted)setFeatures(value);
-    }).catch(error=>{if(!controller.signal.aborted&&error.status===401)expire();});
-    return ()=>{window.clearTimeout(timer);controller.abort();};
-  },[token,expiresAt]);
+  function expire() {
+    clearSession();
+    setError(errors.unauthorized);
+  }
+  useEffect(() => {
+    if (!token || !Number.isFinite(expiresAt)) return;
+    const timer = window.setTimeout(expire, Math.max(0, expiresAt - Date.now()));
+    const onResume = () => { if (Date.now() >= expiresAt) expire(); };
+    // A previous page restored from the browser's back/forward cache must show login.
+    const onLeave = () => { flushSync(logout); };
+    window.addEventListener('pagehide', onLeave);
+    document.addEventListener('visibilitychange', onResume);
+    return () => {
+      window.clearTimeout(timer);
+      window.removeEventListener('pagehide', onLeave);
+      document.removeEventListener('visibilitychange', onResume);
+    };
+  }, [token, expiresAt]);
+  useEffect(() => {
+    if (!token || !migrated) return;
+    const controller = new AbortController();
+    const signal = AbortSignal.any([controller.signal, AbortSignal.timeout(15000)]);
+    client.private('capabilities', { token, signal }).then(value => {
+      if (!controller.signal.aborted) {
+        setFeatures(value);
+        setFeaturesUnavailable(false);
+      }
+    }).catch(error => {
+      if (controller.signal.aborted) return;
+      if (error.status === 401) return expire();
+      setFeatures(null);
+      setFeaturesUnavailable(true);
+      setSection(current => Object.hasOwn(deskSections, current) ? 'matches' : current);
+    });
+    return () => controller.abort();
+  }, [token, refresh]);
   const [data, setData] = useState(null);
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
-  const [refresh, setRefresh] = useState(0);
   const [section, setSection] = useState('matches');
   const [filters, setFilters] = useState({ tournament: '', round: '', broadcast: '', query: '' });
   const [columnOrder, setColumnOrder] = useState(defaultColumnOrder);
@@ -147,8 +184,9 @@ export default function OrganizerPage() {
     finally { if (!controller.signal.aborted) setBusy(false); }
   }
   function logout() {
-    const previous = token;setFeatures(null);setExpiresAt(null);setFilters({tournament:'',round:'',broadcast:'',query:''});
-    setToken(null); setData(null); setError(''); setBusy(false); setSection('matches');
+    const previous = token;
+    clearSession();
+    setError('');
     // Clear the screen immediately; the token lives only in this mounted page.
     api('logout', { token: previous, body: {} }).catch(() => {});
   }
@@ -216,9 +254,10 @@ export default function OrganizerPage() {
           {data && <small>Получено {new Intl.DateTimeFormat('ru-RU', { timeZone: 'Europe/Moscow', hour: '2-digit', minute: '2-digit' }).format(new Date(data.generatedAt))} МСК</small>}
         </div>
       </section>
+      {migrated && featuresUnavailable && <p role="status" className="orgs-notice">Дополнительные разделы недоступны. Проверьте подключение и CFG-API, затем обновите таблицу.</p>}
       {migrated && features?.blocked.length>0 && <details className="orgs-notice">
         <summary>Разделы, ожидающие согласования</summary>
-        <ul>{features.blocked.map(({section,reason})=><li key={section}>{{requests:'Поиск команды',identities:'Игроки и команды',rankings:'Рейтинги',stories:'Истории',media:'Видеотека',hall:'Зал славы',achievements:'Достижения',drafts:'Черновики ИИ',quote:'Расчёт цены'}[section]||section} · {reason}</li>)}</ul>
+        <ul>{features.blocked.map(({section,reason})=><li key={section}>{{season:'Автоматический выбор события',points:'Личный зачёт',requests:'Поиск команды',identities:'Игроки и команды',rankings:'Рейтинги',stories:'Истории',media:'Видеотека',hall:'Зал славы',achievements:'Достижения',drafts:'Черновики ИИ',quote:'Расчёт цены'}[section]||section} · {reason}</li>)}</ul>
       </details>}
       <div className="orgs-filters" aria-label="Фильтры матчей">
         <label>Турнир<select value={filters.tournament} onChange={(e) => setFilter('tournament', e.target.value)}><option value="">Все турниры</option>{data?.tournaments.map((t) => <option value={t.id} key={t.id}>{t.title} · {t.season || t.id}</option>)}</select></label>

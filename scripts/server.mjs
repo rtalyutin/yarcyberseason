@@ -67,11 +67,15 @@ export function createAppServer({ directory = path.join(root, "dist/client"), lo
         const shell=await bindings.ASSETS.fetch(new Request(new URL('/ycs-shell.html',url),{method:request.method}));
         if(shell.status===200)response=shell;
       }
+      if (outgoing.destroyed || outgoing.writableEnded) return;
       outgoing.writeHead(response.status, Object.fromEntries(response.headers));
       if (incoming.method === "HEAD" || !response.body) outgoing.end();
       else await pipeline(Readable.fromWeb(response.body), outgoing);
     } catch (error) {
-      logger.error(`HTTP request failed: ${error.message}`);
+      if (outgoing.destroyed || outgoing.writableEnded || incoming.aborted) return;
+      // The exception may contain a private path or a query string.
+      const code = /^[A-Z_]{2,48}$/.test(error?.code || '') ? error.code : 'REQUEST_FAILED';
+      logger.error('HTTP request failed (' + code + ')');
       if (!outgoing.headersSent) outgoing.writeHead(500, { "content-type": "text/plain" });
       outgoing.end("Internal server error");
     }

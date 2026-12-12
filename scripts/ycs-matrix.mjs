@@ -77,6 +77,12 @@ try {
   build({ VITE_YCS_V1: '1' });
   build({ VITE_YCS_V1: '1', YCS_PUBLIC_SNAPSHOT: file });
   run(root, 'node', ['scripts/ycs-pair.mjs', api, previousApi, join(previousWeb, 'dist/client'), out]);
+  // Use a new local database and the compiled API for product QA. Only aggregate
+  // checks are retained. The test screenshots stay in the local scratch area.
+  const features = join(scratch, 'features');
+  run(root, 'node', ['scripts/ycs-features.mjs', api, features]);
+  for (const proof of ['features.json', 'privacy.json'])
+    await writeFile(join(out, proof), await readFile(join(features, proof)));
 } finally {
   // End the rehearsal with the regular build. Neither localhost nor fixtures go into the release files.
   run(root, 'npm', ['run', 'build'], { VITE_YCS_ORGS_API_URL: '' });
@@ -90,6 +96,8 @@ const receipt = {
   source: sha(JSON.stringify(source)),
   snapshot: await hashOf(file),
   matrix: await hashOf(join(out, 'matrix.json')),
+  features: await hashOf(join(out, 'features.json')),
+  privacy: await hashOf(join(out, 'privacy.json')),
   migration: await hashOf(join(out, 'import.json')),
   manifest: await hashOf(join(api, 'ycs-dota/captain-manifest.json')),
 };

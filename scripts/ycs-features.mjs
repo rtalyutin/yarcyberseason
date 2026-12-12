@@ -5,6 +5,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { startApp } from './server.mjs';
 import { catalogInput } from './ycs-catalog.mjs';
+import { watchPrivacy } from './ycs-privacy.mjs';
 
 const apiRoot = resolve(process.argv[2] || '../Tg-mcp');
 const output = resolve(process.argv[3] || 'dist/ui-features');
@@ -19,8 +20,6 @@ const origin = 'http://127.0.0.1:4173',
 const { report, lce } = await load('test/ycs-edit-fixture.ts');
 const { generation, simulate } = await load('test/ycs-provider-fixture.ts');
 const input = catalogInput(1);
-if (enabled('editorial'))
-  input.events = input.events.map((e) => (e.tournament.id === lce ? report().events[0] : e));
 const { isolatedMedia } = await load('test/ycs-fixture.ts');
 const stand = await demonstration(input, {
   mediaStore: isolatedMedia(),
@@ -45,6 +44,13 @@ const context = await browser.newContext({
 context.setDefaultTimeout(7500);
 const guest = await context.newPage(),
   org = await context.newPage();
+const privacy = watchPrivacy({
+  context,
+  api,
+  auth: backend.auth,
+  httpServer: backend.httpServer,
+  pages: [guest, org],
+});
 const errors = [],
   checks = [];
 let lost = false;
@@ -70,6 +76,7 @@ const logout = async () => {
   await button(org, 'Выйти').click();
   await button(org, 'Войти').waitFor();
   assert.ok(!(await org.content()).includes(synthetic));
+  await privacy.checkStorage(org);
 };
 const noLeak = async (page) => {
   assert.ok(!page.url().includes('synthetic_demo'));
@@ -151,6 +158,7 @@ async function testRequests() {
   await org.getByLabel('Личность проверена', { exact: false }).check();
   await button(org, 'Подтвердить место').click();
   await org.getByText('Напомните капитану', { exact: false }).waitFor();
+  await privacy.checkStorage(org);
   await screenshot(org, 'queue-confirmed');
   await org.getByLabel('Основание отмены').selectOption('changed_plans');
   await button(org, 'Отменить связь').click();
@@ -474,6 +482,7 @@ async function testEditorial() {
   await label('Текст истории').fill(confirmed.replace('7:13', '7:33'));
   await button(org, 'Сохранить черновик').click();
   await org.getByText('Число без источника · 7:33').waitFor();
+  await privacy.checkStorage(org);
   assert.ok(await button(org, 'Опубликовать историю').isDisabled());
   await guest.goto(url);
   await guest.getByText('История недоступна').waitFor();
@@ -680,6 +689,55 @@ async function testHall() {
   await logout();
   console.log('HOF • empty, manual releases, order, related match, direct link, withdrawal and mobile');
 }
+async function testSession() {
+  const { entry } = await load('test/ycs-queue-scenario.ts');
+  const sent = await backend.send('/api/ycs/v1/requests', undefined, entry());
+  assert.equal(sent.status, 200);
+  const marker = 'synthetic-contact@example.org';
+  const open = async () => {
+    const reply = org.waitForResponse(
+      (r) => r.url() === api + '/api/orgs/login' && r.request().method() === 'POST',
+    );
+    await login();
+    const token = (await (await reply).json()).token;
+    await button(org, 'Подбор').click();
+    await org.getByLabel('Турнир для подбора').selectOption('pilot');
+    await org.locator('.desk-list').getByText('Лис', { exact: true }).first().click();
+    await org.getByText(marker, { exact: true }).waitFor();
+    await privacy.checkStorage(org);
+    return token;
+  };
+  const clean = async () => {
+    await button(org, 'Войти').waitFor();
+    assert.ok(!(await org.content()).includes(marker), 'session data survived');
+    await privacy.checkStorage(org);
+  };
+  const token = await open();
+  const closed = org.waitForResponse(
+    (r) => r.url() === api + '/api/orgs/logout' && r.request().method() === 'POST',
+  );
+  await org.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pagehide', { persisted: true })));
+  await closed;
+  await org.evaluate(() => window.dispatchEvent(new PageTransitionEvent('pageshow', { persisted: true })));
+  await clean();
+  assert.equal((await backend.send('/api/orgs/matches', token)).status, 401);
+  const revoked = await open();
+  assert.equal((await backend.send('/api/orgs/logout', revoked, {})).status, 204);
+  await org.evaluate(() => window.dispatchEvent(new Event('focus')));
+  await clean();
+  await open();
+  await org.clock.setFixedTime(new Date('2026-12-12T18:00:00Z'));
+  await org.evaluate(() => document.dispatchEvent(new Event('visibilitychange')));
+  await clean();
+  await org.clock.setFixedTime(new Date('2026-12-12T09:00:00Z'));
+  await login();
+  await org.goto(origin + '/');
+  await org.goBack();
+  await clean();
+  console.log(
+    'Q11 • session cleared on pagehide, browser back, revocation and expiry without automatic replays.',
+  );
+}
 try {
   await context.route('**/*', async (route) => {
     const req = route.request(),
@@ -715,9 +773,19 @@ try {
   if (enabled('lfg')) await testRequests();
   if (enabled('biz')) await testOrder();
   if (enabled('career')) await testCareer();
-  if (enabled('editorial')) await testEditorial();
+  if (enabled('editorial')) {
+    // The operator case is the real 5-team programme. The two-match newsroom exercise
+    // starts in a separate catalog revision and is imported through the same writer.
+    input.events = input.events.map((e) => (e.tournament.id === lce ? report().events[0] : e));
+    await stand.advance(2);
+    await testEditorial();
+  }
   if (enabled('media')) await testMedia();
   if (enabled('hall')) await testHall();
+  if (enabled('privacy')) await testSession();
+  const audit = await privacy.finish(resolve('dist/client'));
+  console.log('Privacy checks', audit);
+  await writeFile(join(output, 'privacy.json'), JSON.stringify(audit, null, 2) + '\n');
   assert.deepEqual(errors, []);
 } catch (error) {
   console.log('Runtime errors', errors, ids.length, error.message.slice(0, 800));

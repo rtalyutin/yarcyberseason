@@ -3,7 +3,7 @@
 [Сравнение экранов](index.html) работает со своей папкой снимков. Файлы из docs не публикуются на сайте. Для просмотра в закрытой сети можно запустить `python3 -m http.server 4181 --bind 127.0.0.1 --directory docs/ycs/ux` из WEB и открыть `http://127.0.0.1:4181/`. Сторонних запросов нет. Показаны 42 пары. В обоих вариантах открыты одинаковые разделы с одинаковыми данными в Chromium 156.0.8078.79, 12.12.2026 12:00 МСК. В сравнении карточек и таблиц прокрутка выставлена по началу блока.
 
 - **До** — WEB `dd5f99d29bf4fbca0b2c7b0c1af84d2fdf79d828` после разработки R4.
-- **После** — контрольные экраны UX на той же версии контракта 1.6.0. API `ac9cd4f72e3c1b974d486f335d90997eed9f9e49`. Событие с двумя эфирами добавлено только на тестовом стенде. Ссылки учебного события используют зарезервированный домен example.org.
+- **После** — WEB `0c951c3`, контрольные экраны UX на той же версии контракта 1.6.0. API `ac9cd4f72e3c1b974d486f335d90997eed9f9e49`. Событие с двумя эфирами добавлено только на тестовом стенде. Ссылки учебного события используют зарезервированный домен example.org.
 - Состояния включают первый экран с регистрацией, учебный эфир, карточку каталога, Anubis в полуфинале CS2, третью карту финала Dota 2, таблицу Swiss и фильтры календаря. На коммерческой главной пример эфира показан в блоке события.
 - [Измерения до](review-before.json) и [после](review-after.json) включают контрольные суммы изображений и входных данных. [Ещё 225 замеров](bounds.json) охватывают пять маршрутов, три темы и 15 размеров окна от 320 до 1920 пикселей с длинным именем и недоступным логотипом. Они проверяют ширину, пересечения элементов шапки и счёта. Пиксельное совпадение с оригинальным заданием по этим измерениям установить нельзя.
 
@@ -19,7 +19,7 @@
 
 ```bash
 mkdir -p ../work
-node scripts/ycs-catalog.mjs ../work/catalog-demo.json 1
+node scripts/ycs-catalog.mjs 1 ../work/catalog-demo.json
 (cd ../Tg-mcp && node test/ycs-stand.ts ../work/catalog-demo.json ../work/archive-demo-v1.json 1)
 export VITE_YCS_V1=1 VITE_YCS_ORGS_API_URL=http://127.0.0.1:4174
 export YCS_PUBLIC_SNAPSHOT="$PWD/../work/archive-demo-v1.json"
@@ -28,6 +28,8 @@ node scripts/ycs-review-check.mjs ../Tg-mcp ../work/ux-before before ../work/pre
 YCS_REVIEW_INTERACTIONS=1 node scripts/ycs-review-check.mjs ../Tg-mcp ../work/ux-after after dist/client
 node scripts/ycs-review-bounds.mjs ../Tg-mcp ../work/ux-bounds
 node scripts/ycs-review-bundle.mjs ../work ../work/gallery
+cp docs/ycs/ux/index.html ../work/gallery/
+cp ../work/ux-bounds/bounds.json ../work/gallery/
 ```
 
 Команды запускают локальные службы только на время проверок. Не направляют заявки в форму. При смене исходных данных нужно заново получить обе стороны сравнения. Старые контрольные суммы остаются привязанными к указанной паре.

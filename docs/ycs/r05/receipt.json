@@ -1,0 +1,19 @@
+{
+  "original": {
+    "web": "81c27b0955ed53b1e25b5ffe14d5c2372fdcb003",
+    "api": "527718d5030b4fa78fc7b15969a9730ad115edb1"
+  },
+  "revisions": {
+    "web": "0b39f56de1ee0430a5ee7b279d9d64656845dac0",
+    "api": "1a00366a1bebef3b5bc7606e6c1ff343def28b30"
+  },
+  "dirty": false,
+  "version": "1.0.0",
+  "contract": "830b8fbb9892f9c8d51807f834b4776f69a310ed8d55e48364583190d9b3ca77",
+  "examples": "5d210ea74235fc78ebbef9c103e32ea839f199bbda5c18abf8e4ad38796a0991",
+  "source": "5773e48e58668b2f7f465c70e6fe62d1fe5157ad7d9bae28b7d111b8966e292c",
+  "snapshot": "b871333de5d4b29b4a18a02fdeb3ea045bbe79a102333b8890de17e35ffb8221",
+  "matrix": "f04fc83b29594e0e936e14c373b185260bd059616e794fb97b20aa6ebecbdc05",
+  "migration": "653e721c64bbfaaba2259f43837034e62a5407cc3657399415ff9229a3280252",
+  "manifest": "a62c765798e391fab9d5ebac3c0e78a493c45d2af4646a579471baf0998b20fe"
+}

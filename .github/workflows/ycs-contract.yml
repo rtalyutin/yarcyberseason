@@ -1,0 +1,29 @@
+name: YCS public and organizer consumers
+on:
+  pull_request:
+    paths:
+      - "contracts/ycs/**"
+      - "docs/ycs/**"
+      - "scripts/**"
+      - "src/**"
+      - "backend/**"
+      - "tests/**"
+      - "package*.json"
+      - "vite.config.mjs"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  consumer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --include=dev --ignore-scripts
+      - run: npm run ycs:contract && node scripts/ycs-proof.mjs
+      - run: npm run data:check && npm run build
+      - run: npm run test:ycs
+      - run: node --test tests/mir-tankov*.test.mjs tests/site-navigation*.test.mjs tests/organizer*.test.mjs

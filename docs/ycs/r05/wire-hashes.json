@@ -1,0 +1,21 @@
+{
+  "paths": {
+    "/api/ycs/v1/events": "b4aa24416ec9b66d7642f5f7c5988c9060519dc8ddbcb6cabec61bba48ee68f4",
+    "/api/ycs/v1/events/{tournamentId}/matches": "959ecf9739f30ebde77378bae40e4c71841dfb7e79df57704bbb156c4b6b039d",
+    "/api/ycs/v1/matches": "007e1acdf1afe2df444ff1de8073621d8c6fe9bf6d92dec42e8b66a050811aab",
+    "/api/ycs/v1/events/{tournamentId}/matches/{matchId}": "c6571a97be69edb45787eaf6e6704d7d512b7014c9775aba54a76dd459986947",
+    "/api/orgs/matches": "3cef8be03e214f580902965c1e36323f720655a47e763b532f43f2f5ac4406de",
+    "/api/orgs/ycs/v1/capabilities": "57336f9cad51963aa59d72d163cc791d3db2160a0cb29fef17954e1250373d0b"
+  },
+  "schemas": {
+    "Event": "7e9e85df184cb9af699603c68634535b9ba4d9bd64e03f7221e2bd0342dcede2",
+    "Match": "34ba4eb8fce6c4ae5ab3457de500c62cc55fd44ecd014bb53f07ae874526794c",
+    "Snapshot": "e3055f6c0bb0f74289eb055d47eb118c904b749ba1fc979b77bbc864256670b3",
+    "Error": "1839f00a6d80f7b1a09fefd780a0da01c2c907b4586752e8fc6c0fa03c628f3f",
+    "Catalog": "3afc34ccad33929f7409a245efd403861a544feeea67b7a9a979f328ca5faa4d",
+    "Matches": "a61a3af0ebfe5dec97b45bf70b049c4e716a30cb854fbd4adfdcadc631a11a08",
+    "Detail": "a94ae0c5438dc9f08a61702ea336b0b3b6dcc53984564174289db29785632cf1",
+    "OrganizerTable": "f0a00bb1c513be8aace0baffef363955ca056e4dd0c952903a9bc84e851a4ad4",
+    "Capabilities": "0380a57fa54ca0be2ec90e0ab0ae744e96bca37bc50754aa74366dd15ddd58ef"
+  }
+}

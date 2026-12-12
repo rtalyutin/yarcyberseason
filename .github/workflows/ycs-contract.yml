@@ -18,12 +18,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
           cache: npm
       - run: npm ci --include=dev --ignore-scripts
+      - run: npm ci --prefix backend --ignore-scripts
       - run: npm run ycs:contract && node scripts/ycs-proof.mjs
       - run: npm run data:check && npm run build
-      - run: npm run test:ycs
-      - run: node --test tests/mir-tankov*.test.mjs tests/site-navigation*.test.mjs tests/organizer*.test.mjs
+      # SSR tests use Vite middleware. Run sequentially to avoid competing dev sockets.
+      - run: node --test --test-concurrency=1 tests/*.test.mjs

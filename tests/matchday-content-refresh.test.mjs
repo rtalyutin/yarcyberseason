@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { formatMatchday, getDisplayedResult, getMatchdayModel, getPreviousMatchday, isFinishedMatch } from '../src/lib/matchday.js';
 
-const currentDota = JSON.parse(readFileSync(new URL('../src/data/tournaments/dota2-autumn-2026.json', import.meta.url), 'utf8'));
+const currentDota = JSON.parse(readFileSync(new URL('./fixtures/season/dota-swiss-4.json', import.meta.url), 'utf8'));
 const fixture = (matches) => ({ id: 'dota-fixture', discipline: 'Dota 2', stages: [{ id: 'swiss', title: 'Швейцарская система', matches }] });
 
 test('current Dota Matchday retains all actual results, partial R2 dates and no empty playoff slots', () => {

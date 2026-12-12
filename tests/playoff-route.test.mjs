@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import tournament from '../src/data/tournaments/dota2-autumn-2026.json' with { type: 'json' };
+import tournament from './fixtures/season/dota-bracket.json' with { type: 'json' };
 import { getPlayoffRoute } from '../src/lib/playoff-route.js';
 
 const base = tournament.stages.find((stage) => stage.id === 'playoffs').rounds.flatMap((round) => round.matches);

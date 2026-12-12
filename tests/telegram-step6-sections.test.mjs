@@ -5,6 +5,8 @@ import { createRequire } from "node:module";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { loadMiniAppModel } from "../src/telegram/data/load.js";
+import publication from "./fixtures/season/dota-swiss-4.json" with { type: "json" };
+import registryAtRead from "../src/data/teams.json" with { type: "json" };
 import { buildMiniAppModel } from "../src/telegram/data/model.js";
 import { projectContent } from "../src/data/project-content.js";
 import { syntheticFixtures } from "./fixtures/telegram/fixtures.mjs";
@@ -39,6 +41,7 @@ test("step6 rules render all published stage rules and participation conditions"
   assert.ok(!html.includes("forms.yandex"));
 });
 test("step6 schedule renders completed first three rounds and fourth-round pairs on October13 without a start time", () => {
+  const real = buildMiniAppModel(publication, registryAtRead, projectContent);
   const html = render(real, "schedule");
   for (const item of real.timeline) {
     assert.ok(html.includes(item.label)); assert.ok(html.includes(item.date));

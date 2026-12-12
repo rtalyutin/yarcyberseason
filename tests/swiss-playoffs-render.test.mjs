@@ -4,7 +4,7 @@ import { build } from 'esbuild';
 import { createRequire } from 'node:module';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import tournament from '../src/data/tournaments/dota2-autumn-2026.json' with { type: 'json' };
+import tournament from './fixtures/season/dota-bracket.json' with { type: 'json' };
 
 const bundle = await build({ entryPoints: ['src/components/SwissPlayoffs.jsx'], bundle: true, write: false,
   platform: 'node', format: 'cjs', external: ['react', 'react-dom/server'], mainFields: ['module', 'main'], jsx: 'automatic', loader: { '.css': 'empty' } });

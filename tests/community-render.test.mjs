@@ -1,8 +1,23 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import React from 'react';
-import { renderToStaticMarkup } from 'react-dom/server';
 import { createServer } from 'vite';
+import { renderToStaticMarkup, renderToPipeableStream } from 'react-dom/server';
+import { PassThrough } from 'node:stream';
+import registration from './fixtures/season/dota-swiss-4.json' with { type: 'json' };
+
+// Match detail is split by discipline. Wait for the same Suspense boundary as prerender.
+function renderMatch(element) {
+  return new Promise((resolve, reject) => {
+    const stream = new PassThrough();
+    stream.setEncoding('utf8');
+    let html = '';
+    stream.on('data', part => { html += part; });
+    stream.on('end', () => resolve(html.replaceAll('<!-- -->', '')));
+    stream.on('error', reject);
+    const output = renderToPipeableStream(element, { onAllReady(){ output.pipe(stream); }, onError: reject });
+  });
+}
 
 test('all published team and match templates render with real JSON', async () => {
   // Transform JSX without starting an HTTP server or a browser.
@@ -40,23 +55,24 @@ test('all published team and match templates render with real JSON', async () =>
       assert.equal(oldHtml, canonicalHtml, oldId);
     }
     for (const match of community.matches.values()) {
-      const html = renderToStaticMarkup(React.createElement(MatchPage, { tournamentSlug: match.tournamentSlug, matchId: match.id }));
-      assert.ok(html.includes('Скопировать ссылку'), match.id);
-      if (match.result.canDownload) assert.ok(html.includes('Скачать карточку результата'), match.id);
+      const html = await renderMatch(React.createElement(MatchPage, { tournamentSlug: match.tournamentSlug, matchId: match.id }));
+      assert.match(html, /<button[^>]*\bmc-share\b[^>]*>[^]*?Поделиться<\/button>/,match.id);
+      const download = html.match(/<button([^>]*)><svg[^]*?<\/svg>Скачать результат<\/button>/);
+      assert.ok(download, match.id);
+      assert.equal(/<button[^>]*disabled=""[^>]*><svg[^>]*>[^]*?<\/svg>Скачать результат<\/button>/.test(html.split('class="mc-footer-links"').at(-1)),!match.result.canDownload,match.id);
       assert.ok(!html.includes('<iframe'), match.id);
     }
-    const final = renderToStaticMarkup(React.createElement(MatchPage, { tournamentSlug: 'cs2-august-2026', matchId: 'cs2-aug-grand-final' }));
+    const final = await renderMatch(React.createElement(MatchPage, { tournamentSlug: 'cs2-august-2026', matchId: 'cs2-aug-grand-final' }));
     assert.ok(final.includes('Счёт отдельных карт не опубликован'));
     assert.ok(final.includes('2026'));
-    const disputed = renderToStaticMarkup(React.createElement(MatchPage, { tournamentSlug: 'dota2-main-2026', matchId: 'dota-main-group-16' }));
+    const disputed = await renderMatch(React.createElement(MatchPage, { tournamentSlug: 'dota2-main-2026', matchId: 'dota-main-group-16' }));
     assert.match(disputed, /Опубликованный счёт: 1:1/);
     assert.match(disputed, /disabled=""/);
     assert.ok(renderToStaticMarkup(React.createElement(TeamPage, { teamId: 'missing' })).includes('Команда не найдена'));
-    assert.ok(renderToStaticMarkup(React.createElement(MatchPage, { tournamentSlug: 'missing', matchId: 'missing' })).includes('Матч не найден'));
+    assert.ok((await renderMatch(React.createElement(MatchPage, { tournamentSlug: 'missing', matchId: 'missing' }))).includes('Матч не найден'));
     const { TournamentNavigator } = await server.ssrLoadModule('/src/components/TournamentNavigator.jsx');
-    const { nextTournament } = await server.ssrLoadModule('/src/data/tournaments/index.js');
     const tournament = renderToStaticMarkup(React.createElement(TournamentNavigator, {
-      tournament: nextTournament,
+      tournament: registration,
       renderStage: () => null,
       renderRewards: () => null,
     }));

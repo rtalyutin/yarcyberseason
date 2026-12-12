@@ -144,6 +144,9 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
   const playoffs = arena && Boolean(active?.stage?.seeding);
   const compactHeader = swiss || playoffs;
   const archived = isArchive(tournament);
+  const registrationReason = !archived && tournament.registration?.status === 'closed'
+    && tournament.registration.message && /регистраци/i.test(tournament.statusLabel || '')
+    ? tournament.registration.message : null;
   const regulation = regulationsByTournament[tournament.id] ?? regulationsByDiscipline[tournament.discipline];
   const sourceFacts = (tournament.facts || []).filter((fact) => !/подтвержд[её]нн.*матч/i.test(fact));
   const sections = [...model.sections].sort((a, b) => {
@@ -183,7 +186,7 @@ export function TournamentNavigator({ tournament, navigate, theme, renderStage, 
           {arena ? <div className="tn-passport">
             {tournament.participants ? <span><Users aria-hidden="true" />{participantCount(tournament)?participantCount(tournament)+' команд':'Составы появятся после подтверждения'}</span> : sourceFacts.filter((fact) => /команд/i.test(fact)).map((fact) => <span key={fact}><Users aria-hidden="true" />{fact}</span>)}
             {(tournament.prizeDistribution?.total || sourceFacts.find((fact) => /₽|руб/i.test(fact))) && <span><Trophy aria-hidden="true" />{tournament.prizeDistribution?.total || sourceFacts.find((fact) => /₽|руб/i.test(fact))}</span>}
-            {tournament.statusLabel && <span><LockSimple aria-hidden="true" />{tournament.statusLabel}</span>}
+            {tournament.statusLabel && <span><LockSimple aria-hidden="true" />{registrationReason || tournament.statusLabel}</span>}
             {sourceFacts.filter((fact) => !/команд|₽|руб/i.test(fact) && fact !== tournament.statusLabel).map((fact) => <span key={fact}>{fact}</span>)}
             {regulation && <a href={regulation.url} target="_blank" rel="noopener noreferrer"><FileText aria-hidden="true" />Регламент PDF<ArrowUpRight aria-hidden="true" /></a>}
           </div> : !archived && tournament.registration?.status === 'closed' && <p className="tn-registration-closed">{tournament.registration.message||'Регистрация закрыта'}{tournament.registration.capacity && ' · '+registrationCountLabel(tournament)}</p>}

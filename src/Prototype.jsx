@@ -29,7 +29,7 @@ import "./dota-home.css";
 import { getHomeBroadcastContent } from './lib/home-content.js';
 import { matchDateLabel, normalizeResult, safeHttps } from './lib/community.js';
 import { TeamPage, MatchPage } from './components/CommunityPages.jsx';
-import { NavigationContext, TeamLink, MatchLink } from './components/CommunityLinks.jsx';
+import { NavigationContext, TeamLink, MatchLink, InternalLink } from './components/CommunityLinks.jsx';
 import { AboutPage } from "./components/AboutPage.jsx";
 import { PreparationPage } from "./components/PreparationPage.jsx";
 import { preparationPath } from "./lib/preparation.js";
@@ -157,6 +157,8 @@ function PageFrame({ children, navigate, path, theme, onThemeChange }) {
 function Footer({ path = '/' }) {
   const tournament = getNavigationTournament(path);
   const rules = tournament && regulationsByTournament[tournament.id];
+  // From a registration page, offer the latest verified result with its own event and date.
+  const previous = tournament?.status === 'registration_open' && archivedTournaments.find(t => t.id !== tournament.id && getTournamentOutcome(t));
   return <footer className="legal-footer container">
     <div className="legal-footer-grid">
       <div><p className="legal-company">{projectLegal.companyName}</p>
@@ -167,6 +169,7 @@ function Footer({ path = '/' }) {
         <a href={`mailto:${projectContent.contactEmail}`}>{projectContent.contactEmail}</a>
         <a href="/about#requisites">Контакты и реквизиты</a>
         <a href="/webmcp">Данные для ИИ</a>
+        {previous && <InternalLink absolute href={'/tournaments/'+previous.slug}>Последние итоги · {previous.title} · {previous.dates?.display || previous.season}</InternalLink>}
         <a href={projectLegal.privacyUrl} target="_blank" rel="noopener noreferrer">Политика обработки персональных данных <ArrowUpRight aria-hidden="true" /></a>
         {tournament ? <a href={rules?.url || `/tournaments/${tournament.slug}#format`}>{rules?.url ? rules.label : 'Условия турнира'}</a> : <a href="/tournaments">Турниры и регламенты</a>}
       </nav>

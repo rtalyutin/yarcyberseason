@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import publishedTournament from '../src/data/tournaments/dota2-autumn-2026.json' with { type: 'json' };
+import publishedTournament from './fixtures/season/dota-swiss-4.json' with { type: 'json' };
 import { collectMvpImport, publishMvpImport, readJsonObject, writeJsonObject, mvpSource } from '../backend/dota-mvp-import.mjs';
 import { collectDotaResults } from '../src/lib/dota-import.js';
 import { startResultsWorker } from '../backend/dota-results-worker.mjs';
@@ -393,7 +393,8 @@ test('the Docker COPY manifest contains a runnable backend dependency closure', 
     }
     // Dependencies are the same already-installed packages; the test exercises
     // the files copied into the image, without an external npm/Docker build.
-    await symlink(resolve('node_modules'), join(stage, 'node_modules'), 'dir');
+    // Docker installs the production lockfile in backend, not the browser build's dev tree.
+    await symlink(resolve('backend/node_modules'), join(stage, 'backend/node_modules'), 'dir');
     const { startResultsBackend } = await import(pathToFileURL(join(stage, 'backend/server.mjs')).href);
     const server = await startResultsBackend({ port: 0, host: '127.0.0.1', env: { YCS_DOTA_RESULTS_IMPORT_ENABLED: 'false' }, logger: { log() {} } });
     try {

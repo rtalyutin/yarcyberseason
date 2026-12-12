@@ -34,7 +34,7 @@ export function Cs2HomeCover({season}) {
       </div>
     </section>
     <section className="cs2-index" aria-labelledby="atlas-tournaments-title">
-      <header><h2 id="atlas-tournaments-title">Турниры</h2><InternalLink href="/results">Весь архив ↗</InternalLink></header>
+      <header><h2 id="atlas-tournaments-title"><InternalLink href="/tournaments">Турниры</InternalLink></h2><InternalLink href="/results">Весь архив ↗</InternalLink></header>
       <ul>
         {season.notices.map(t=><li key={t.id} className="mt-index-row">
           <span className="cs2-index-date mt-index-date">{t.dates.display||'Даты уточняются'}<small>{t.statusLabel}</small></span>

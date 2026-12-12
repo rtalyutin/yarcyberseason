@@ -80,6 +80,7 @@
 .cs2-index { display: grid; grid-template-columns: minmax(150px,21%) minmax(0,1fr); gap: var(--club-gutter); padding: 22px var(--club-gutter) 28px; border-block: 1px solid var(--ycs-line-soft); }
 .site-shell[data-theme='cs2'] .cs2-index h2 { margin: 0 0 5px; font: 700 clamp(26px,2.45vw,42px)/1.1 Arial,sans-serif; letter-spacing: -.055em; text-transform: none; }
 .cs2-index header a { display: inline-flex; align-items: center; min-height: 40px; font-size: 14px; }
+.cs2-index header h2 a { font: inherit; color: inherit; }
 .cs2-index ul { list-style:none; padding: 0; margin: 0; }
 .cs2-index li { border-bottom: 1px solid var(--ycs-line); }
 .cs2-index a { text-decoration: none; }

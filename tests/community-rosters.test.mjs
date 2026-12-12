@@ -15,8 +15,12 @@ const rosterAt = (id, tournamentId) => model.getTeam(id).entries.find((entry) =>
 
 test('public archive has provenance and keeps each roster within its source tournament', () => {
   assert.deepEqual(validatePublicRosters(tournaments, registry, rosters), []);
-  assert.equal(rosters.records.length, 41);
-  assert.equal(rosters.records.reduce((total, record) => total + record.members.length, 0), 217);
+  const league = rosters.records.filter(r => r.tournamentId === 'cs2-lce-november-2026');
+  const previous = rosters.records.filter(r => !league.includes(r));
+  const size = records => records.reduce((total, record) => total + record.members.length, 0);
+  assert.deepEqual([previous.length, size(previous)], [41, 217]);
+  assert.deepEqual([league.length, size(league)], [5, 28]);
+  assert.deepEqual([rosters.records.length, size(rosters.records)], [46, 245]);
   assert.equal(rosters.records.filter((record) => record.tournamentId === 'dota2-qual-2026').length, 14);
   assert.equal(rosters.records.filter((record) => record.tournamentId === 'cs2-february-2026').length, 11);
   for (const team of model.teams.values()) for (const entry of team.entries) {

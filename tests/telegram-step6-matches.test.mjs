@@ -4,7 +4,8 @@ import { build } from "esbuild";
 import { createRequire } from "node:module";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { loadMiniAppModel } from "../src/telegram/data/load.js";
+import publication from "./fixtures/season/dota-swiss-4.json" with { type: "json" };
+import registryAtRead from "../src/data/teams.json" with { type: "json" };
 import { buildMiniAppModel } from "../src/telegram/data/model.js";
 import { validateMiniAppModel } from "../src/telegram/contracts.js";
 import { projectContent } from "../src/data/project-content.js";
@@ -14,7 +15,7 @@ const bundle = await build({ entryPoints: ["src/telegram/MatchesSection.jsx"], b
 const output = { exports: {} };
 new Function("require", "module", "exports", bundle.outputFiles[0].text)(createRequire(import.meta.url), output, output.exports);
 const { MatchesSection, MatchDetails, MatchResult } = output.exports;
-const real = loadMiniAppModel();
+const real = buildMiniAppModel(publication, registryAtRead, projectContent);
 const render = (model) => renderToStaticMarkup(React.createElement(MatchesSection, { model }));
 
 // Explicit synthetic fixture only; never imported by application source.

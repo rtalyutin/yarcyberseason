@@ -1,11 +1,12 @@
 import { createContext, useContext } from 'react';
+import { publicUrl } from '../lib/public-url.js';
 import { community } from '../data/community.js';
 import { matchKey, matchPath, teamPath } from '../lib/community.js';
 
 export const NavigationContext = createContext(null);
-export function InternalLink({ href, children, ...props }) {
+export function InternalLink({ href, children, absolute = false, ...props }) {
   const navigate = useContext(NavigationContext);
-  return <a {...props} href={href} onClick={(event) => {
+  return <a {...props} href={absolute ? publicUrl(href) : href} onClick={(event) => {
     if (navigate && event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); navigate(href); }
   }}>{children}</a>;
 }

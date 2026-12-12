@@ -379,7 +379,9 @@ test('actual tournament identifiers load; known result absence is valid baseline
   assert.equal(failed.captainResultsAvailable, false);
   const s = setup({ tournament: loaded });
   const data = await s.service.organizer();
-  assert.equal(data.teams.length, 16); assert.equal(data.matches.length, 30);
+  assert.equal(data.teams.length, 16); assert.equal(data.matches.length, 47);
+  assert.equal(data.matches.filter((item) => item.match.id.startsWith('dota-autumn-swiss-r5-')).length, 3);
+  assert.equal(data.matches.filter((item) => !item.match.id.startsWith('dota-autumn-swiss-')).length, 14);
   const fourth = data.matches.filter((item) => item.match.id.startsWith('dota-autumn-swiss-r4-'));
   assert.equal(fourth.length, 6);
   const vnext = fourth.find((item) => item.match.id === 'dota-autumn-swiss-r4-04');

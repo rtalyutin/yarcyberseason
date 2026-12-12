@@ -10,7 +10,8 @@ import { createRegistryProjection, validateSelectedSource } from "../src/telegra
 import { createBrowserRuntime } from "../src/telegram/runtime/browser.js";
 import { createRuntime } from "../src/telegram/runtime/create-runtime.js";
 import { createTelegramRuntime } from "../src/telegram/runtime/telegram.js";
-import { realFixture, syntheticFixtures } from "./fixtures/telegram/fixtures.mjs";
+import announcedBracket from "./fixtures/season/dota-bracket.json" with { type: "json" };
+import { realFixture as finalFixture, syntheticFixtures } from "./fixtures/telegram/fixtures.mjs";
 
 function pinnedFixture(source) {
   const tournament = structuredClone(source.tournament);
@@ -63,7 +64,8 @@ function fakeTelegram(startParam = "participants") {
   };
 }
 
-test("the real adapter builds the selected tournament without copying source data", () => {
+test("the real adapter builds the announced R4 bracket without copying source data", () => {
+  const realFixture = { ...finalFixture, tournament: announcedBracket };
   const tournamentBefore = structuredClone(realFixture.tournament);
   const registryBefore = structuredClone(realFixture.registry);
   const model = buildMiniAppModel(realFixture.tournament, realFixture.registry, projectContent);
@@ -80,6 +82,17 @@ test("the real adapter builds the selected tournament without copying source dat
   assert.equal(model.stages.find((stage) => stage.id === "playoffs").rounds.flatMap((round) => round.slots).length, 14);
   assert.equal(model.stages.find((stage) => stage.id === "playoffs").rounds.flatMap((round) => round.slots).every((slot) => slot.kind === "empty"), true);
   assert.equal(model.sections.some((section) => section.id === "results"), false);
+});
+
+test("the current adapter exposes the completed tournament without altering its source", () => {
+  const copy = structuredClone(finalFixture.tournament);
+  const model = loadMiniAppModel();
+  assert.equal(model.matches.length, 47);
+  assert.equal(model.matches.filter((m) => m.result.confirmed).length, 47);
+  assert.equal(model.stages.find(s=>s.id==='playoffs').rounds.flatMap(r=>r.slots).filter(s=>s.kind==='empty').length, 0);
+  assert.deepEqual(model.matches.find((m)=>m.id==='final-1').result.score,[3,0]);
+  assert.ok(model.sections.some((section) => section.id==='results'));
+  assert.deepEqual(finalFixture.tournament,copy);
 });
 
 test("Swiss rows follow published positions and preserve source order when absent", () => {

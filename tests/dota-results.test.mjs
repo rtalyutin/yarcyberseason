@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import publishedTournament from "../src/data/tournaments/dota2-autumn-2026.json" with { type: "json" };
+import earlyFifth from "./fixtures/season/dota-swiss-5-first-results.json" with { type: "json" };
+import publishedTournament from "./fixtures/season/dota-swiss-4.json" with { type: "json" };
 import { collectDotaResults, isPollWindow, inFixtureWindow, fixtureFor } from "../src/lib/dota-import.js";
 import { validateMvpEstimates } from "../src/lib/dota-mvp.js";
 import { applyDotaSnapshot, validateDotaSnapshot } from "../src/lib/dota-results.js";
@@ -101,7 +102,11 @@ test("published R1–R3 results update Swiss once and retain organizer map evide
     team: "Aegis Guardians", teamId: "dota2-autumn-2026-aegis-guardians", played: 3, won: 3, lost: 0,
   });
   assert.equal(rows.find((row) => row.team === "strela team").lost, 2);
-  assert.equal(rows.reduce((sum, row) => sum + row.played, 0), 52);
+  assert.equal(rows.reduce((sum, row) => sum + row.played, 0), 48); // R1–3, 24 matches.
+  const partial = structuredClone(publishedTournament);
+  partial.stages[0].rounds.push(structuredClone(earlyFifth));
+  const later = applyDotaSnapshot(partial, collectDotaResults(partial, []).snapshot);
+  assert.equal(later.stages[0].groups[0].rows.reduce((sum, row) => sum + row.played, 0), 52);
   assert.deepEqual(collected.snapshot.matches['dota-autumn-swiss-r2-01'].maps.map((map) => [map.matchId, map.kills1, map.kills2, map.durationSeconds]),
     [['9039436432', 37, 21, 2395]]);
   assert.equal(collectDotaResults(publishedTournament, [], collected.snapshot).changed, false);

@@ -48,6 +48,8 @@ function MatchTeam({ match, side }) {
 function MapPicker({ slots, selected, onSelect, match, dota }) {
   return <section className="mc-maps" aria-labelledby="mc-series-title">
     <div className="mc-section-heading"><h2 id="mc-series-title">{slots.length > 1 ? 'Ход серии' : 'Карта матча'}</h2><p>Порядок счёта: {match.team1 || 'Команда 1'} — {match.team2 || 'Команда 2'}</p></div>
+    {match.result.confirmed && !match.result.technical && !match.result.maps.length &&
+      <p className="mc-notice">Счёт отдельных карт не опубликован. На табло указан счёт серии.</p>}
     <div className="mc-map-picker" role="group" aria-label="Выбор карты" style={{ '--map-count': slots.length }}>
       {slots.map((slot) => { const art = mapArt(slot, dota), result = slot.result, score = result?.kills || result?.score;
         return <button type="button" key={slot.key} className={`mc-map-tile${slot.key === selected?.key ? ' is-selected' : ''}${slot.state === 'not-played' ? ' is-unplayed' : ''}`} aria-pressed={slot.key === selected?.key} aria-controls="mc-map-detail" onClick={() => onSelect(slot.key)}>

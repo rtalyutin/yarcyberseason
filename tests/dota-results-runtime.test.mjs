@@ -7,7 +7,7 @@ import { startResultsWorker } from "../backend/dota-results-worker.mjs";
 import { startResultsBackend } from "../backend/server.mjs";
 import { run } from "../scripts/dota-results-import.mjs";
 import { startApp, createAssetBinding } from "../scripts/server.mjs";
-import sourceTournament from '../src/data/tournaments/dota2-autumn-2026.json' with { type: 'json' };
+import sourceTournament from './fixtures/season/dota-swiss-4.json' with { type: 'json' };
 
 const kickoff = new Date("2026-10-09T20:30:00+03:00");
 const quiet = { error() {}, log() {} };

@@ -175,6 +175,7 @@ export function CorporateHome({ children }) {
               <TournamentCase key={t.id} title={t.title} tournament={t} />
             ))}
           </ul>
+          <InternalLink className="operator-link" href="/tournaments">Каталог турниров и условия участия <ArrowUpRight aria-hidden="true" /></InternalLink>
         </section>
       )}
       <div className="atlas-home operator-partners">{children}</div>

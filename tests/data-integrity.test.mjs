@@ -40,13 +40,19 @@ test('prior sporting values survive identity metadata and the approved KEGA logo
       for (const [k, v] of Object.entries(before)) preserve(v, after[k], `${path}/${k}`);
     } else assert.deepEqual(after, before, path);
   };
-  for (const f of filenames.filter(f => f !== 'cs2-lce-november-2026.json')) {
+  // Only these files existed at the original checkpoint. The two newer events
+  // are included in validate(tournaments) below and have dedicated release tests.
+  const baseline = ['current-cs2-2026.json','cs2-february-2026.json','dota2-main-2026.json','dota2-autumn-2026.json','dota2-qual-2026.json'];
+  assert.deepEqual([...baseline, 'mir-tankov-3x3-2026.json', 'cs2-lce-november-2026.json'].sort(), [...filenames].sort());
+  for (const f of baseline) {
+    const published = read(`src/data/tournaments/${f}`);
+    const checkpoint = f === 'dota2-autumn-2026.json' ? read('tests/fixtures/season/dota-bracket.json') : published;
     const before = JSON.parse(execFileSync('git', ['show', `2800ce2e4aa48642ffe0f86343b2ffb0b160bc40:src/data/tournaments/${f}`], { cwd: root, encoding: 'utf8' }));
     // Organizer-supplied replacement approved on 2026-09-16; all sporting values remain pinned.
     if (f === 'current-cs2-2026.json') before.teamLogos['PIVNAYA KEGA'] = '/assets/teams/pivnaya-kega/logo-2026-09.png';
     if (f === 'dota2-autumn-2026.json') {
       // Organizer confirmed Borisogleb–ARB on October 9 at 20:30 Moscow.
-      const current = read(`src/data/tournaments/${f}`);
+      const current = checkpoint;
       before.homeDate = current.homeDate;
       before.dates = current.dates;
       before.timeline[2] = current.timeline[2];
@@ -62,6 +68,17 @@ test('prior sporting values survive identity metadata and the approved KEGA logo
       assert.equal(newSlots.length, 14);
       assert.ok(oldIds.every((id) => newSlots.some((match) => match.id === id)));
       assert.ok(newSlots.every((match) => !match.team1 && !match.team2 && !match.team1Id && !match.team2Id && match.score1 == null && match.score2 == null && !match.resultConfirmed));
+      // Only after the announcement did the actual playoff results arrive.
+      const completed = published.stages[1].rounds.flatMap(round => round.matches);
+      assert.deepEqual(completed.map(m=>m.id), newSlots.map(m=>m.id));
+      for(const slot of completed) {
+        const original = newSlots.find(m=>m.id===slot.id);
+        for(const key of ['winnerTo','loserTo','bestOf']) assert.deepEqual(slot[key],original[key],slot.id+'.'+key);
+        assert.ok(slot.team1Id && slot.team2Id && slot.resultConfirmed,slot.id);
+      }
+      assert.equal(published.status,'completed');
+      assert.deepEqual(published.participants,current.participants);
+      assert.deepEqual(published.stages[0].rounds.slice(0,3),current.stages[0].rounds.slice(0,3));
       before.stages[1] = current.stages[1];
       before.additionalAwards = current.additionalAwards;
       before.teamLogos = { PSB_Bank: '/assets/teams/dota2-autumn-2026/psb-bank/logo.png' };
@@ -74,7 +91,7 @@ test('prior sporting values survive identity metadata and the approved KEGA logo
       const current = read(`src/data/tournaments/${f}`);
       for (const field of ['summary', 'archiveLabel', 'facts', 'primaryAction', 'sourceNote']) before[field] = current[field];
     }
-    preserve(before, read(`src/data/tournaments/${f}`), f);
+    preserve(before, checkpoint, f);
   }
   assert.deepEqual(validate(tournaments), []);
 });

@@ -4,7 +4,8 @@ import { build } from "esbuild";
 import { createRequire } from "node:module";
 import React from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { loadMiniAppModel } from "../src/telegram/data/load.js";
+import publication from "./fixtures/season/dota-bracket.json" with { type: "json" };
+import registryAtRead from "../src/data/teams.json" with { type: "json" };
 import { buildMiniAppModel } from "../src/telegram/data/model.js";
 import { projectContent } from "../src/data/project-content.js";
 import { syntheticFixtures } from "./fixtures/telegram/fixtures.mjs";
@@ -17,7 +18,7 @@ async function components(path) {
 }
 const { SwissSection, PlayoffSection } = await components("src/telegram/StageSections.jsx");
 const { TournamentScreen } = await components("src/telegram/MiniApp.jsx");
-const real = loadMiniAppModel();
+const real = buildMiniAppModel(publication, registryAtRead, projectContent);
 const render = (component, model, extra = {}) => renderToStaticMarkup(React.createElement(component, { model, ...extra }));
 
 function fixture(name = "empty", edit = () => {}) {

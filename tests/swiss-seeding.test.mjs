@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import tournament from '../src/data/tournaments/dota2-autumn-2026.json' with { type: 'json' };
+import fifth from './fixtures/season/dota-swiss-5-first-results.json' with { type: 'json' };
+import tournament from './fixtures/season/dota-bracket.json' with { type: 'json' };
 import { getSwissStandings, getPlayoffView, getPlayoffSeeding, formatBuchholz } from '../src/lib/swiss-seeding.js';
 import { sortSwissRows } from '../src/lib/swiss-presentation.js';
 import { getTournamentModel } from '../src/lib/tournament.js';
@@ -151,6 +152,11 @@ test('full 14-match topology has the approved halves, crossover and one BO5', ()
 });
 
 test('projection cannot create real fixtures, schedule counts or team history', () => {
+  const snapshot = structuredClone(tournament);
+  snapshot.stages[0].rounds.push(structuredClone(fifth));
+  checkProjection(snapshot);
+});
+function checkProjection(tournament) {
   const before = structuredClone(tournament);
   const schedule = getTournamentModel(tournament);
   const history = buildCommunityModel([tournament], registry);
@@ -161,7 +167,7 @@ test('projection cannot create real fixtures, schedule counts or team history', 
   assert.deepEqual(getTournamentModel(tournament), schedule);
   assert.deepEqual([...buildCommunityModel([tournament], registry).matches.keys()], [...history.matches.keys()]);
   assert.equal(schedule.matches.length, 33);
-});
+}
 
 test('only confirmed actual playoff pairs supply later slots; corrections drop old participants', () => {
   const source = structuredClone(tournament), stage = playoffs(source);

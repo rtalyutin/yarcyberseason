@@ -5,7 +5,9 @@ import { buildCommunityModel, exactStart, validateCommunity, teamForDiscipline, 
 import { getTournamentModel, resolveTournamentView, participantCount } from '../src/lib/tournament.js';
 const read = (path) => JSON.parse(fs.readFileSync(new URL(path, import.meta.url), 'utf8'));
 const registry = read('../src/data/teams.json');
-const tournaments = fs.readdirSync(new URL('../src/data/tournaments/', import.meta.url)).filter((p) => p.endsWith('.json')).map((p) => read(`../src/data/tournaments/${p}`));
+// This suite checks the entry list at the announcement of R4, before the six results.
+const tournaments = fs.readdirSync(new URL('../src/data/tournaments/', import.meta.url)).filter((p) => p.endsWith('.json'))
+  .map((p) => read(p === 'dota2-autumn-2026.json' ? './fixtures/season/dota-swiss-4.json' : `../src/data/tournaments/${p}`));
 const dota = tournaments.find((t) => t.id === 'dota2-autumn-2026');
 const model = buildCommunityModel(tournaments, registry);
 

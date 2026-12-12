@@ -29,7 +29,21 @@ const expected = JSON.parse(await readFile(join(apiRoot, 'docs/ycs/baseline.json
 const report = [];
 const settings =
   process.env.YCS_TEST_FEATURES === '1' ? (await load(apiRoot, 'test/ycs-demo-config.ts')).features() : {};
-const prepare = () => demonstration(catalogInput(1), { origin, port: 4174, compiled: true, settings });
+async function prepare() {
+  const local = structuredClone(catalogInput(1));
+  const stand = await demonstration(local, { origin, port: 4174, compiled: true, settings });
+  return {
+    ...stand,
+    async closeRegistration() {
+      // Only a copy of the input is changed. The external form is never requested.
+      const event = local.events.find((e) => e.tournament.id === 'mir-tankov-3x3-2026').tournament;
+      event.status = 'registration_closed';
+      event.statusLabel = 'Регистрация закрыта';
+      delete event.primaryAction;
+      await stand.advance(5);
+    },
+  };
+}
 const capture = async (page, name) =>
   page.screenshot({ path: join(out, name + '.png'), animations: 'disabled' });
 await mkdir(out, { recursive: true });
@@ -329,6 +343,24 @@ async function runPair(newWeb, newApi) {
       assert.equal(new URL(canonical).pathname, target);
       assert.equal(await guest.locator('a[href="https://example.org/vk"]').count(), 0);
       pair.eventAndMatchAliases = true;
+      // The visitor has the old page open during the entire sequence. A
+      // rollback must replace its controls even if the catalog version matches.
+      await guest.goto(origin + '/tournaments/mir-tankov-3x3-2026?section=info');
+      const registration = guest.locator('.mt-tournament a.mt-register');
+      await registration.first().waitFor();
+      assert.equal(await registration.count(), 2);
+      await stand.closeRegistration();
+      await stand.restore(4);
+      await guest.evaluate(() => window.dispatchEvent(new Event('focus')));
+      await guest.locator('.mt-brand').getByText('Регистрация недоступна', { exact: true }).waitFor();
+      assert.equal(await guest.locator('a[href*="forms.yandex.ru"]').count(), 0);
+      assert.equal(await guest.locator('a[href*="lfg="]').count(), 0);
+      assert.equal((await backend.catalog.read()).catalogRevision, 4);
+      await stand.advance(5);
+      await guest.reload();
+      await guest.locator('.mt-brand').getByText('Регистрация закрыта', { exact: true }).waitFor();
+      assert.equal(await registration.count(), 0);
+      pair.registrationStayedClosed = true;
     } else if (newWeb) {
       await guest.getByText(/Не удалось обновить календарь/).waitFor();
       assert.equal(await guest.locator('a[href*="forms.yandex.ru"]').count(), 0);

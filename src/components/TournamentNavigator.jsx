@@ -33,7 +33,7 @@ function MatchRow({ match, tournament, teamLogos }) {
       <p className="tn-match-meta">{metadata.join(" · ")}</p>
       <div className="tn-scoreboard">
         <strong className={`tn-team${!winner || winner === match.team1 ? " is-winner" : ""}`}>{teamLogos?.[match.team1] && <img src={teamLogos[match.team1]} alt="" />}<TeamLink tournamentId={tournament.id} name={match.team1} /></strong>
-        <span className="tn-score" aria-label={scored ? `Счёт ${result.score.join(":")}` : "Счёт пока не опубликован"}>{scored ? result.score.join(" : ") : result.confirmed && match.outcome ? result.label : "— : —"}</span>
+        <output className="tn-score" aria-live="off" aria-label={scored ? `Счёт ${result.score.join(":")}` : "Счёт пока не опубликован"}>{scored ? result.score.join(" : ") : result.confirmed && match.outcome ? result.label : "— : —"}</output>
         <strong className={`tn-team tn-team--second${!winner || winner === match.team2 ? " is-winner" : ""}`}><TeamLink tournamentId={tournament.id} name={match.team2} />{teamLogos?.[match.team2] && <img src={teamLogos[match.team2]} alt="" />}</strong>
       </div>
       {match.resultIssue && <p>{match.resultIssue}</p>}

@@ -262,7 +262,7 @@ export default function OrganizerPage() {
         <summary>Разделы, ожидающие согласования</summary>
         <ul>{features.blocked.map(({section,reason})=><li key={section}>{{season:'Автоматический выбор события',points:'Личный зачёт',requests:'Поиск команды',identities:'Игроки и команды',rankings:'Рейтинги',stories:'Истории',media:'Видеотека',hall:'Зал славы',achievements:'Достижения',drafts:'Черновики ИИ',quote:'Расчёт цены'}[section]||section} · {reason}</li>)}</ul>
       </details>}
-      <div className="orgs-filters" aria-label="Фильтры матчей">
+      <div className="orgs-filters" role="group" aria-label="Фильтры матчей">
         <label>Турнир<select value={filters.tournament} onChange={(e) => setFilter('tournament', e.target.value)}><option value="">Все турниры</option>{data?.tournaments.map((t) => <option value={t.id} key={t.id}>{t.title} · {t.season || t.id}</option>)}</select></label>
         <label>Тур / стадия<select value={filters.round} onChange={(e) => setFilter('round', e.target.value)}><option value="">Все туры</option>{rounds.map((r) => <option key={r.id} value={r.id}>{r.label}</option>)}</select></label>
         <label>Трансляция<select value={filters.broadcast} onChange={(e) => setFilter('broadcast', e.target.value)}><option value="">Все матчи</option><option value="planned">Эфир запланирован</option><option value="unassigned">Эфир не назначен</option></select></label>

@@ -13,8 +13,8 @@ const paths = [
 ];
 
 export function SwissWins({ wins }) {
-  if (wins === null) return <span aria-label="Число побед уточняется">—</span>;
-  return <span className="ds-wins" aria-label={`Победы: ${wins} из 3`}>
+  if (wins === null) return <span role="img" aria-label="Число побед уточняется">—</span>;
+  return <span className="ds-wins" role="img" aria-label={`Победы: ${wins} из 3`}>
     {[0, 1, 2].map((index) => <Circle key={index} aria-hidden="true" weight={index < wins ? 'fill' : 'regular'} className={index < wins ? 'is-filled' : undefined} />)}
   </span>;
 }

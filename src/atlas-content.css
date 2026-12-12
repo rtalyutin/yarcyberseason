@@ -145,8 +145,8 @@
 .site-shell[data-theme] .tn-page.tn-page .tn-arena-logo { border-color: var(--ac-edge); color: var(--ac-accent); border-radius: 0; }
 .site-shell[data-theme='dota2'] .tn-page.tn-page .tn-arena-logo { border: 2px solid var(--ycs-bronze); border-radius: 50%; padding: 2px; }
 .site-shell[data-theme='corporate'] .tn-page.tn-page .tn-arena-logo { border: 0; border-bottom: 1px solid var(--ac-text); }
-.site-shell[data-theme] .tn-page.tn-page .tn-arena-score strong { color: var(--ac-accent); font-family: var(--ac-numbers); font-size: 30px; }
-.site-shell[data-theme] .tn-page.tn-page .tn-arena-score strong[aria-label='Счёт пока не опубликован'] { color: var(--ac-muted); font-size: 18px; }
+.site-shell[data-theme] .tn-page.tn-page .tn-arena-score output { color: var(--ac-accent); font-family: var(--ac-numbers); font-size: 30px; }
+.site-shell[data-theme] .tn-page.tn-page .tn-arena-score output[aria-label='Счёт пока не опубликован'] { color: var(--ac-muted); font-size: 18px; }
 .site-shell[data-theme] .tn-page.tn-page .tn-arena-details a { color: var(--ac-accent); }
 
 /* Data surfaces: row semantics and qualifier colours remain the data components'. */
@@ -343,7 +343,7 @@
   .site-shell[data-theme] .tn-page.tn-page .tn-final-result .tn-score { font-size: 34px; }
   .site-shell[data-theme] .tn-page.tn-page .tn-final-result .tn-team { flex-direction: column; gap: 10px; font-size: 14px; }
   .site-shell[data-theme] .tn-participant-list { grid-template-columns: 1fr; }
-  .site-shell[data-theme] .tn-page.tn-page .tn-arena-score strong { font-size: 22px; }
+  .site-shell[data-theme] .tn-page.tn-page .tn-arena-score output { font-size: 22px; }
   .site-shell[data-theme] .directory-heading h1 { max-width: 100%; }
   .site-shell[data-theme] .directory-tools { grid-template-columns: 1fr; }
   .site-shell[data-theme] .directory-search { grid-column: auto; }

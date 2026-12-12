@@ -18,7 +18,7 @@ import { homeSeason, publicResult } from '../lib/home-season.js';
 
 // Editorial selection. Dates, participants, fixtures and outcomes stay with the tournament.
 const TournamentOrder = lazy(() =>
-  import('./TournamentOrder.jsx').then(module => ({ default: module.TournamentOrder })),
+  import('./TournamentOrder.jsx').then((module) => ({ default: module.TournamentOrder })),
 );
 const cases = [
   { slug: 'cs2-lce-november-2026', title: 'Лига цифровой экономики' },
@@ -88,8 +88,13 @@ function TournamentCase({ tournament, title }) {
           <summary>Результат финала</summary>
           <InternalLink href={`${root}/matches/${final.id}`}>
             {final.team1}{' '}
-            <b aria-label={result?.score ? result.label + ' ' + result.score.join(':') : result?.label}>
-              {result?.score?.join(':') || '—'}
+            <b>
+              <output
+                aria-live="off"
+                aria-label={result?.score ? result.label + ' ' + result.score.join(':') : result?.label}
+              >
+                {result?.score?.join(':') || '—'}
+              </output>
             </b>{' '}
             {final.team2} · {result?.label} · Страница матча
           </InternalLink>
@@ -167,7 +172,11 @@ export function CorporateHome({ children }) {
       ))}
       <LazySection
         loading="Загружаем варианты заказа…"
-        fallback={<a id="order" href={projectContent.contactTelegramUrl} rel="noreferrer" target="_blank">Написать организатору</a>}
+        fallback={
+          <a id="order" href={projectContent.contactTelegramUrl} rel="noreferrer" target="_blank">
+            Написать организатору
+          </a>
+        }
       >
         <TournamentOrder examples={examples} />
       </LazySection>

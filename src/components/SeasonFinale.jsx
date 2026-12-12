@@ -20,7 +20,7 @@ export function SeasonFinale({ content }) {
     </div>
     <div className="home-victory-results">
       <p className="home-kicker">ГРАНДФИНАЛ</p>
-      {final ? <><p className="home-victory-score" aria-label={`Счёт серии ${final.score1}:${final.score2}`}>{final.score1}<span>:</span>{final.score2}</p><p className="home-victory-match">{final.team1} — {final.team2}<span>{final.bestOf}</span></p></> : <p className="home-victory-pending">Итог грандфинала ожидает публикации.</p>}
+      {final ? <><p className="home-victory-score"><output aria-live="off" aria-label={`Счёт серии ${final.score1}:${final.score2}`}>{final.score1}<span>:</span>{final.score2}</output></p><p className="home-victory-match">{final.team1} — {final.team2}<span>{final.bestOf}</span></p></> : <p className="home-victory-pending">Итог грандфинала ожидает публикации.</p>}
       {outcome?.placements.length > 0 && <ol className="home-victory-podium" aria-label="Подтверждённые призовые места">{outcome.placements.filter((place) => place.position <= 3).map((place) => <li key={`${place.position}-${place.team}`} value={place.position}><span>{String(place.position).padStart(2, '0')}</span><TeamLink tournamentId={tournament.id} name={place.team} /></li>)}</ol>}
       <div className="home-victory-actions">
         <InternalLink className="button button--primary" href={`${root}?section=results`}>Итоги турнира</InternalLink>

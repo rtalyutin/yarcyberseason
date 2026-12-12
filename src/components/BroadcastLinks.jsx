@@ -10,7 +10,7 @@ export function BroadcastLinks({ match, className = 'md-link' }) {
 
 export function BroadcastActions({ match, className = 'broadcast-actions', linkClassName = 'md-link' }) {
   if (!getMatchBroadcastLinks(match).length) return null;
-  return <div className={className} aria-label="Трансляция матча"><BroadcastLinks match={match} className={linkClassName} /></div>;
+  return <div className={className} role="group" aria-label="Трансляция матча"><BroadcastLinks match={match} className={linkClassName} /></div>;
 }
 
 export function MatchCasters({ match, className = 'match-casters' }) {

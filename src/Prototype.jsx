@@ -218,7 +218,7 @@ function HomeBroadcastBoard({ tournament, navigate }) {
       <p className="home-board-date">{date} · {format}</p>
       <div className="home-board-teams">
         <TeamIdentity tournament={tournament} team={match.team1} />
-        <strong aria-label={score ? `Счёт серии ${score.join(':')}` : 'Против'}>{score ? score.join(':') : 'VS'}</strong>
+        <strong><output aria-live="off" aria-label={score ? `Счёт серии ${score.join(':')}` : 'Против'}>{score ? score.join(':') : 'VS'}</output></strong>
         <TeamIdentity tournament={tournament} team={match.team2} align="end" />
       </div>
       <MatchCasters match={match} />
@@ -385,7 +385,7 @@ function RoundRobinStage({ stage, number, tournament }) {
         ))}
       </div>
       {stage.sortRules?.length > 0 && (
-        <div className="standings-order" aria-label="Порядок сортировки турнирной таблицы">
+        <div className="standings-order" role="group" aria-label="Порядок сортировки турнирной таблицы">
           <span className="standings-order-label">Порядок мест</span>
           <ol>
             {stage.sortRules.map((rule, index) => (
@@ -395,7 +395,7 @@ function RoundRobinStage({ stage, number, tournament }) {
         </div>
       )}
       {thresholds && (
-        <div className="standings-key" aria-label="Цветовая маркировка турнирной таблицы">
+        <div className="standings-key" role="group" aria-label="Цветовая маркировка турнирной таблицы">
           <span className="standings-key-item standings-key-item--wins">{thresholds.wins} победы · место зафиксировано</span>
           <span className="standings-key-item standings-key-item--losses">{thresholds.losses} поражения · выбыла</span>
         </div>
@@ -534,7 +534,7 @@ function BracketStage({ stage, number, tournament }) {
       <StageTitle number={number} title={stage.title} description={stage.notice} />
       {hasPublishedMatches ? <>
         {stage.formatNotes?.length > 0 && (
-          <div className="bracket-rules" aria-label="Правила сетки плей-офф">
+          <div className="bracket-rules" role="group" aria-label="Правила сетки плей-офф">
             {stage.formatNotes.map((item) => (
               <div className="bracket-rule" key={item.label}>
                 <span>{item.label}</span>
@@ -567,7 +567,7 @@ function SwissStage({ stage, number, tournament }) {
     <section className="container tournament-stage" id={stage.id}>
       <StageTitle number={number} title={stage.title} description={stage.notice} />
       {stage.rules?.length > 0 && (
-        <div className="swiss-rule-grid" aria-label="Правила швейцарской системы">
+        <div className="swiss-rule-grid" role="group" aria-label="Правила швейцарской системы">
           {stage.rules.map((rule) => (
             <article className="swiss-rule-card" key={rule.label}>
               <span>{rule.label}</span>

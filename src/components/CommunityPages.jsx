@@ -73,7 +73,7 @@ function TournamentRoster({ entry }) {
 function TeamStats({ team, discipline = team.disciplines[0] }) {
   const summary = teamSummary(team);
   return <div className="tp-statistics">
-    <div className="community-stats" aria-label={`${discipline} · По опубликованным матчам`}>
+    <div className="community-stats" role="group" aria-label={`${discipline} · По опубликованным матчам`}>
       {[['wins', 'Победы'], ['losses', 'Поражения'], ['draws', 'Ничьи'], ['technical', 'Тех. решения']].map(([key, label]) => <div key={key}><strong>{summary[key]}</strong><span>{label}</span></div>)}
     </div>
     <p className="community-muted community-stat-note">По матчам на сайте. Тех. решения — отдельно.</p>

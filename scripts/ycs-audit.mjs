@@ -32,6 +32,14 @@ export async function inspectPage(page, screen) {
   return { screen, ...metrics };
 }
 export function checkAudit(entries) {
+  // A named but untyped div may be returned as "incomplete" by axe.
+  // Require suitable semantics even when the element is initially collapsed.
+  const untyped = entries.filter((row) => row.review.some(([id]) => id === 'aria-prohibited-attr'));
+  assert.deepEqual(
+    untyped.map((row) => row.screen),
+    [],
+    'Check accessible names and roles',
+  );
   const issues = entries
     .filter((row) => row.findings.length)
     .map(({ screen, width, findings }) => [screen, width, findings]);

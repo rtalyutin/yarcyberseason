@@ -51,11 +51,27 @@ assert.equal(
   receipt.dataset.matches,
 );
 for (const row of migration.counts) {
+  for (const [object, expected] of [
+    ['events', 1],
+    ['matches', row.accepted],
+    ['channels', row.links],
+  ]) {
+    const stats = row.objects[object];
+    assert.deepEqual(
+      [stats.read, stats.accepted, stats.skipped, stats.duplicates, stats.conflicts],
+      [expected, expected, 0, 0, 0],
+      row.tournamentId + '/' + object,
+    );
+  }
   assert.equal(row.read, row.accepted);
   assert.deepEqual([row.skipped, row.duplicates, row.conflicts], [0, 0, 0]);
 }
 for (const id of ['pilot', 'mir-tankov-3x3-2026'])
   assert.equal(migration.counts.find((x) => x.tournamentId === id).reason, 'awaiting_draw');
+assert.equal(
+  migration.counts.reduce((n, row) => n + row.objects.channels.accepted, 0),
+  9,
+);
 const matrix = json('matrix');
 assert.deepEqual(
   matrix.map((x) => x.pair),
@@ -70,6 +86,7 @@ assert.deepEqual(matrix.at(-1).public, { keys: 47, linked: 8, channels: 9 });
 assert.equal(matrix.at(-1).rendered.cards, receipt.dataset.matches);
 assert.equal(matrix.at(-1).rendered.calendar, receipt.dataset.matches);
 assert.equal(matrix.at(-1).rendered.matchday, receipt.dataset.matches);
+assert.equal(matrix.at(-1).registrationStayedClosed, true);
 assert.equal(matrix.at(-1).rollback, 'revocation persisted');
 assert.equal(matrix.at(-1).result, 'pilot/upper-1 · 2:1');
 const quotes = json('price');

@@ -42,7 +42,7 @@ function PartnerIdentity({ partner }) {
 function MatchPartners({ tournament, match }) {
   const partners = getMatchPartners(tournament, match);
   if (!partners.length) return null;
-  return <div className="md2-match-partners" aria-label="Партнёры матча"><span>Партнёры матча</span><div>{partners.map((partner) => <div key={partner.id || partner.name}><PartnerIdentity partner={partner} /></div>)}</div></div>;
+  return <div className="md2-match-partners" role="group" aria-label="Партнёры матча"><span>Партнёры матча</span><div>{partners.map((partner) => <div key={partner.id || partner.name}><PartnerIdentity partner={partner} /></div>)}</div></div>;
 }
 
 function TeamIdentity({ tournament, name, winner, side }) {
@@ -69,7 +69,7 @@ function ProgramMatch({ match, tournament, matches }) {
       <h3 className="md2-round">{match.roundTitle}{match.bestOf && <span> · {match.bestOf}</span>}</h3>
       <div className="md2-scoreboard">
         <TeamIdentity tournament={tournament} name={match.team1} winner={result.winner === match.team1 && finished} side="first" />
-        <div className="md2-score" aria-label={scoreKnown ? `Счёт ${result.score1}:${result.score2}` : finished ? 'Счёт не опубликован' : 'Результат не опубликован'}>{scoreKnown ? <>{result.score1}<span>:</span>{result.score2}</> : finished || pendingResult ? <><span>—</span><span>:</span><span>—</span></> : 'VS'}</div>
+        <output className="md2-score" aria-live="off" aria-label={scoreKnown ? `Счёт ${result.score1}:${result.score2}` : finished ? 'Счёт не опубликован' : 'Результат не опубликован'}>{scoreKnown ? <>{result.score1}<span>:</span>{result.score2}</> : finished || pendingResult ? <><span>—</span><span>:</span><span>—</span></> : 'VS'}</output>
         <TeamIdentity tournament={tournament} name={match.team2} winner={result.winner === match.team2 && finished} side="second" />
       </div>
       <div className="md2-match-action"><span className="md2-status">{statusOf(match, tournament.discipline)}</span><MatchLink tournamentId={tournament.id} matchId={match.id} className={live ? 'md2-button md2-button--primary' : 'md2-button'}>{live ? 'Открыть матч' : 'Матч'} <ArrowRight aria-hidden="true" /></MatchLink></div>

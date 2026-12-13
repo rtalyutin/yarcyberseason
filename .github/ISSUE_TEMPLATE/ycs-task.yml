@@ -1,0 +1,30 @@
+name: Задача ЯрКиберСезона
+description: Что должно измениться для участника, зрителя или организатора
+body:
+  - type: markdown
+    attributes:
+      value: Репозиторий публичный. Используйте вымышленные примеры без контактов, ключей и закрытых ссылок.
+  - type: textarea
+    id: scenario
+    attributes:
+      label: Сценарий
+      description: Кто, на какой странице и что делает? Что происходит сейчас и что ожидается?
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Критерии приёмки
+      description: Наблюдаемый результат для обычного случая, ошибки и повторной попытки.
+    validations:
+      required: true
+  - type: textarea
+    id: boundaries
+    attributes:
+      label: Границы
+      description: Что сохранить? Какие темы, данные и потребители могут пострадать?
+  - type: input
+    id: requirements
+    attributes:
+      label: Связанные задачи ТЗ 1.1
+      description: Если есть, укажите коды из docs/ycs/release/tasks.md.

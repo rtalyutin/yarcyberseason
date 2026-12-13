@@ -1,6 +1,11 @@
 name: YCS compatibility rehearsal
-# Run only on an explicitly selected pair. No deployment, publication or production credentials.
+# The caller selects an immutable public API commit. No production tokens or deployment.
 on:
+  workflow_call:
+    inputs:
+      counterpart:
+        type: string
+        required: true
   workflow_dispatch:
     inputs:
       counterpart:
@@ -12,12 +17,12 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 40
+    env:
+      YCS_API_SHA: ${{ inputs.counterpart }}
     steps:
       - name: Require immutable peer revision
-        env:
-          SHA: ${{ inputs.counterpart }}
-        run: '[[ "$SHA" =~ ^[a-f0-9]{40}$ ]]'
+        run: '[[ "$YCS_API_SHA" =~ ^[a-f0-9]{40}$ ]]'
       - uses: actions/checkout@v4
         with:
           path: yarcyberseason
@@ -28,26 +33,45 @@ jobs:
           repository: rtalyutin/Tg-mcp
           ref: ${{ inputs.counterpart }}
           path: Tg-mcp
-          token: ${{ secrets.YCS_PAIR_READ || github.token }}
           fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Install both locked dependency sets
+      - name: Verify the two checkouts and install locked dependencies
         run: |
+          test "$(git -C yarcyberseason rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C Tg-mcp rev-parse HEAD)" = "$YCS_API_SHA"
           npm ci --prefix Tg-mcp --include=dev --ignore-scripts
           npm ci --prefix yarcyberseason --include=dev --ignore-scripts
           npm ci --prefix yarcyberseason/backend --ignore-scripts
-      - name: Run import and four HTTP and browser combinations
+      - name: Install Chromium
         working-directory: yarcyberseason
         run: |
-          node node_modules/playwright-core/cli.js install --with-deps chromium
-          export CHROMIUM_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
-          npm run ycs:matrix -- ../Tg-mcp "$RUNNER_TEMP/ycs-proof"
-      - name: Check public static pages after restoring the standard build
+          node node_modules/playwright-core/cli.js install --with-deps chromium --no-shell
+          echo "CHROMIUM_PATH=$(node -p "require('playwright-core').chromium.executablePath()")" >> "$GITHUB_ENV"
+      - name: Check four combinations, pricing, privacy and accessibility
+        id: matrix
         working-directory: yarcyberseason
+        run: npm run ycs:matrix -- ../Tg-mcp "$RUNNER_TEMP/ycs-proof"
+      - name: Check public pages after restoring the standard build
+        id: ui
+        working-directory: yarcyberseason
+        run: node scripts/ycs-ui.mjs "$RUNNER_TEMP/ycs-ui"
+      - name: Rehearse the isolated demo
+        id: demo
+        working-directory: yarcyberseason
+        run: npm run ycs:demo -- ../Tg-mcp --ceramic --check
+      - name: Verify fresh evidence and summarize this run
+        if: always() && !cancelled()
+        env:
+          MATRIX_RESULT: ${{ steps.matrix.outcome }}
+          UI_RESULT: ${{ steps.ui.outcome }}
+          DEMO_RESULT: ${{ steps.demo.outcome }}
         run: |
-          export CHROMIUM_PATH="$(node -p "require('playwright-core').chromium.executablePath()")"
-          node scripts/ycs-ui.mjs "$RUNNER_TEMP/ui"
-          npm run ycs:demo -- ../Tg-mcp --ceramic --check
+          if [[ ! -f yarcyberseason/scripts/ycs-ci-report.mjs ]]; then
+            echo '### ЯКС · нет отчёта, проверьте подготовку стенда' >> "$GITHUB_STEP_SUMMARY"
+            exit 1
+          fi
+          cd yarcyberseason
+          node scripts/ycs-ci-report.mjs "$RUNNER_TEMP/ycs-proof" "$RUNNER_TEMP/ycs-ui/checks.json"

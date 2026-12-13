@@ -1,25 +1,21 @@
 name: YCS public and organizer consumers
 on:
   pull_request:
-    paths:
-      - "contracts/ycs/**"
-      - "docs/ycs/**"
-      - "scripts/**"
-      - "src/**"
-      - "backend/**"
-      - "tests/**"
-      - "package*.json"
-      - "vite.config.mjs"
   workflow_dispatch:
 permissions:
   contents: read
+concurrency:
+  group: ycs-consumers-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
 jobs:
   consumer:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: "24"
@@ -30,3 +26,20 @@ jobs:
       - run: npm run data:check && npm run build
       # SSR tests use Vite middleware. Run sequentially to avoid competing dev sockets.
       - run: node --test --test-concurrency=1 tests/*.test.mjs
+      - name: Summarize web checks
+        if: always()
+        env:
+          RESULT: ${{ job.status }}
+        run: |
+          echo "### ЯКС · сайт · $RESULT" >> "$GITHUB_STEP_SUMMARY"
+          echo "Контракт, контроль данных, сборка и тесты. Проверяемый коммит: \`$GITHUB_SHA\`." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$RESULT" != "success" ]]; then
+            echo "Совместная проверка не начата. Сначала устраните ошибку сайта." >> "$GITHUB_STEP_SUMMARY"
+          fi
+  compatibility:
+    if: github.event_name == 'pull_request'
+    needs: consumer
+    uses: ./.github/workflows/ycs-pair.yml
+    with:
+      # Update only after reviewing the corresponding API revision in rtalyutin/Tg-mcp.
+      counterpart: 'db67732ee212bb07bdacd01dae126810d0a35828'

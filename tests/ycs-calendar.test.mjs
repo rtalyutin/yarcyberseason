@@ -91,7 +91,8 @@ test('Q02 • global calendar and scoped matchday links, closed stale event, tim
   assert.match(after.statusLabel, /итоги пока недоступны/);
   assert.equal(lce.status, 'upcoming');
   assert.match(registrationLink(t), /^https:\/\/forms.yandex.ru/);
-  assert.equal(registrationLink(datedFallback(t, '2027-01-11T00:00:00+03:00')), null);
+  assert.ok(registrationLink(datedFallback(t, '2027-01-21T23:59:00+03:00')));
+  assert.equal(registrationLink(datedFallback(t, '2027-01-22T00:00:00+03:00')), null);
   assert.equal(timeRemaining(null, now), null);
   assert.equal(timeRemaining('2026-12-13T00:01:00+03:00', now), '2 мин');
   const selection = homeSeason(tournaments, null, t, tournaments[1]);

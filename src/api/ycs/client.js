@@ -1,4 +1,5 @@
 import { client, enabled, failure } from './transport.js';
+import { validTechnicalMapNumbers } from '../../lib/match-center.js';
 /** @typedef {import('./types').components['schemas']['Snapshot']} Snapshot */
 const mismatch = () => failure('source_changed', 409);
 export const fixtureKey = (m) => m.tournamentId + '/' + m.matchId;
@@ -156,7 +157,8 @@ function checkMatch(m, event) {
         m.resultConfirmed ||
         m.technical ||
         event.freshness !== 'current')) ||
-    !consistentResult(m)
+    !consistentResult(m) ||
+    !validTechnicalMapNumbers(m)
   )
     throw failure('invalid_response');
 }

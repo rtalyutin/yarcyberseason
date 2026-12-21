@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import openapiTS, { astToString } from 'openapi-typescript';
 import Ajv2020 from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
+import { validTechnicalMapNumbers } from '../src/lib/match-center.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const dir = resolve(root, 'contracts/ycs/v1');
@@ -45,7 +46,7 @@ export function archiveSnapshot(file = process.env.YCS_PUBLIC_SNAPSHOT) {
   if (
     keys.size !== snapshot.matches.length ||
     ids.size !== snapshot.events.length ||
-    snapshot.matches.some((m) => ids.get(m.tournamentId)?.slug !== m.tournamentSlug) ||
+    snapshot.matches.some((m) => ids.get(m.tournamentId)?.slug !== m.tournamentSlug || !validTechnicalMapNumbers(m)) ||
     snapshot.events.some(
       (e) => e.matchCount !== snapshot.matches.filter((m) => m.tournamentId === e.tournamentId).length,
     )

@@ -10,6 +10,8 @@ import { archiveOf, readOrganizer, readSnapshot } from '../src/api/ycs/client.js
 import { projectSnapshot, selectionOf } from '../src/api/ycs/projection.js';
 import { getMatchBroadcastLinks } from '../src/lib/broadcast-links.js';
 import { getTournamentModel } from '../src/lib/tournament.js';
+import { getMatchMapSlots } from '../src/lib/match-center.js';
+import { getDotaSeriesMvp } from '../src/lib/dota-match-mvp.js';
 import examples from '../contracts/ycs/v1/examples.json' with { type: 'json' };
 import { tournaments } from '../src/data/tournaments/index.js';
 
@@ -35,6 +37,54 @@ function mock(snapshot = examples.full, override = () => undefined) {
   });
   return { client, calls };
 }
+function mixedSeries() {
+  const snapshot = structuredClone(examples.full);
+  Object.assign(snapshot.matches[0], {
+    status: 'completed', resultConfirmed: true, scoreKind: 'series', outcome: 'played',
+    score: [2, 1], sourceScore: [2, 1], series: [2, 1], winnerSide: 1, winnerTeamId: 'alpha',
+    maps: [{ matchId: '701', winnerTeamId: 'alpha' }, { matchId: '702', winnerTeamId: 'beta' }],
+    technicalMapNumbers: [3],
+  });
+  return snapshot;
+}
+
+test('a confirmed v1 technical decider closes BO3 without a third map or missing MVP', async () => {
+  const snapshot = mixedSeries();
+  snapshot.matches[0].mapLinks = [{ url: 'https://www.opendota.com/matches/702' }];
+  const data = await readSnapshot(route, undefined, mock(snapshot).client);
+  const [tournament] = projectSnapshot(data);
+  const match = { ...getTournamentModel(tournament).matches[0], discipline: tournament.discipline };
+  assert.equal(match.resultSource, undefined);
+  const slots = getMatchMapSlots(match);
+  assert.deepEqual(slots.map(s => s.state), ['available', 'available', 'not-played']);
+  assert.deepEqual(slots.map(s => s.technical), [false, false, true]);
+  assert.equal(slots[2].map, null);
+  const mvp = getDotaSeriesMvp({ tournament, match });
+  assert.equal(mvp.playedMapCount, 2);
+  assert.deepEqual(mvp.pendingMapNumbers, [1, 2]);
+});
+
+test('v1 rejects technical decisions hiding played maps or contradicting the series', async () => {
+  for (const edit of [
+    m => { m.technicalMapNumbers = [2]; },
+    m => { m.technicalMapNumbers = [3, 3]; },
+    m => { m.technicalMapNumbers = [4]; },
+    m => { m.technicalMapNumbers = '3'; },
+    m => { m.technicalMapNumbers = [null]; },
+    m => { m.series = [2, 0]; },
+    m => { m.maps[0].number = 3; },
+    m => { m.mapLinks = [{ matchId: '703' }]; },
+    m => { m.mapLinks = [{ matchId: '701', number: 3 }]; },
+  ]) {
+    const data = mixedSeries();
+    edit(data.matches[0]);
+    await assert.rejects(readSnapshot(route, undefined, mock(data).client), /invalid_response/);
+  }
+  const scheduled = structuredClone(examples.full);
+  scheduled.matches[0].technicalMapNumbers = [3];
+  await assert.rejects(readSnapshot(route, undefined, mock(scheduled).client), /invalid_response/);
+});
+
 test('ARCH-04–05 • reproducible OpenAPI declarations, examples and private boundary', async () => {
   const lock = await verifyContract();
   assert.equal(lock.version, '1.6.0');
@@ -143,6 +193,9 @@ test('Q11–14 • the public build refuses forbidden fields, missing keys, chan
       delete s.matches[0].score;
     },
     (s) => s.matches.push(s.matches[0]),
+    (s) => {
+      s.matches[0].technicalMapNumbers = [3];
+    },
     (s) => {
       s.events[0].matchCount = 5;
     },

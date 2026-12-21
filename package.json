@@ -4,6 +4,9 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "check": "npm run ycs:contract && node scripts/ycs-proof.mjs && npm run data:check && npm run build && node --test --test-concurrency=1 tests/*.test.mjs",
+    "ycs:explain": "node scripts/ycs-explain.mjs",
+    "check:explain": "node --test tests/ycs-explain*.test.mjs",
     "ycs:sync": "node scripts/ycs-contract.mjs --sync",
     "ycs:matrix": "node scripts/ycs-matrix.mjs",
     "ycs:demo": "node scripts/ycs-demo.mjs",

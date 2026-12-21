@@ -44,6 +44,49 @@ function publishedMaps(match, dota) {
   return records;
 }
 
+/** The series score bounds map slots, including any technical decider. */
+export function decidedMapCount(bestOf, series) {
+  if (!Array.isArray(series) || series.length !== 2 ||
+    !series.every((n) => Number.isSafeInteger(n) && n >= 0)) return null;
+  const formatCount = bestOfCount(bestOf);
+  const requiredWins = formatCount ? Math.ceil(formatCount / 2) : null;
+  return requiredWins &&
+    Math.max(...series) === requiredWins && Math.min(...series) < requiredWins &&
+    series[0] + series[1] <= formatCount ? series[0] + series[1] : null;
+}
+
+function validDecision(match, series, dota) {
+  const numbers = match.technicalMapNumbers;
+  const count = decidedMapCount(match.bestOf, series);
+  if (!count || match.resultConfirmed !== true || match.status !== 'completed' || match.scoreKind !== 'series' ||
+    !Array.isArray(numbers) || !numbers.length || numbers.length > count ||
+    new Set(numbers).size !== numbers.length) return false;
+
+  // A link may be the only evidence for a map, or point to a map already listed.
+  // Use the display order and also protect any explicit numbers before links merge.
+  const { maps = [], mapLinks = [] } = match;
+  if (!Array.isArray(maps) || !Array.isArray(mapLinks)) return false;
+  const occupied = Math.max(maps.length, publishedMaps(match, dota).length);
+  return numbers.every((n) => Number.isSafeInteger(n) && n > occupied && n <= count &&
+    !maps.some((map) => map?.number === n) && !mapLinks.some((link) => link?.number === n));
+}
+
+export function validOrganizerDecision(match, discipline) {
+  return match.resultSource === 'organizer' &&
+    validDecision(match, [match.score1, match.score2], discipline === 'Dota 2');
+}
+
+// API v1 publishes the decision itself and omits the local organizer evidence.
+export function validTechnicalMapNumbers(match) {
+  const numbers = match.technicalMapNumbers;
+  if (!Array.isArray(numbers)) return false;
+  if (!numbers.length) return true;
+  return match.technical === false && Array.isArray(match.maps) && Array.isArray(match.mapLinks) &&
+    validDecision(match, match.series, match.disciplineId === 'dota2') &&
+    [match.sourceScore, match.score].every((pair) => Array.isArray(pair) && pair.length === 2 &&
+      pair.every((value, i) => value === match.series[i]));
+}
+
 /** One map order for the match center and manual clip catalog. No clock-based states. */
 export function getMatchMapSlots(match, snapshot = null) {
   const dota = match.discipline === 'Dota 2';
@@ -53,10 +96,11 @@ export function getMatchMapSlots(match, snapshot = null) {
   const technical = ['walkover', 'bye'].includes(match.status) || match.scoreKind === 'technical';
   const confirmed = match.status === 'completed' && match.resultConfirmed === true;
   const series = normalizeResult(match, match.discipline).series;
-  const requiredWins = formatCount ? Math.ceil(formatCount / 2) : null;
-  const finalPlayedCount = confirmed && series && requiredWins &&
-    Math.max(...series) === requiredWins && Math.min(...series) < requiredWins &&
-    series[0] + series[1] <= formatCount ? series[0] + series[1] : null;
+  const finalPlayedCount = confirmed ? decidedMapCount(match.bestOf, series) : null;
+  // A local overlay can retain stale map links. The organizer's explicit decision
+  // still excludes those maps from MVP after the original fixture was validated.
+  const decision = confirmed && (match.authoritative === true
+    ? validTechnicalMapNumbers(match) : match.resultSource === 'organizer');
   // Only a BO1 snapshot with one explicit fixture binding can fill an absent map link.
   if (snapshot && !records.length && formatCount === 1 && snapshot.tournamentId === match.tournamentId) {
     const ids = unique([
@@ -82,7 +126,7 @@ export function getMatchMapSlots(match, snapshot = null) {
     const statistics = Boolean(result?.score || result?.kills || result?.durationSeconds || winnerTeamId ||
       getPublishedMapStats(match, { map: raw, state: 'awaiting-data' }));
     const snapshotReady = dota && mapId && ['ready', 'estimated'].includes(snapshot?.maps?.[mapId]?.status);
-    const technicalMap = raw?.technical === true || confirmed && match.resultSource === 'organizer' &&
+    const technicalMap = raw?.technical === true || decision &&
       match.technicalMapNumbers?.includes(index + 1);
     const notPlayed = technical || technicalMap || raw?.status === 'cancelled' || finalPlayedCount !== null && index >= finalPlayedCount || !raw && match.status === 'cancelled';
     const explicitlyScheduled = raw?.status === 'scheduled' || raw?.status === 'postponed';

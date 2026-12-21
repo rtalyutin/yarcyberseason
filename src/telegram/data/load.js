@@ -9,6 +9,9 @@ import { MINI_APP_CONFIG } from "../config.js";
 import { buildMiniAppModel } from "./model.js";
 
 const sources = () => [currentDotaTournament, cs2, dotaMain, cs2February, dotaQual];
+export function hasMiniAppTournament(id) {
+  return sources().some((item) => item.id === id);
+}
 export function loadMiniAppModel(slug = MINI_APP_CONFIG.tournamentSlug) {
   const source = sources().find((item) => item.slug === slug);
   if (!source) throw new Error("Unknown miniapp tournament");

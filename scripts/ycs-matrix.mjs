@@ -58,6 +58,7 @@ if (
   (git(root, 'status', '--porcelain') || git(api, 'status', '--porcelain'))
 )
   throw Error('Use two clean local code snapshots. YCS_ALLOW_DIRTY_TEST is for development only.');
+run(root, 'node', ['scripts/ycs-explain.mjs', 'compare', '--api', api]);
 const previousApi = await checkout(api, original.api, 'old-api');
 const previousWeb = await checkout(root, original.web, 'old-web');
 run(previousApi, 'node_modules/.bin/tsc', ['-p', 'tsconfig.build.json']);

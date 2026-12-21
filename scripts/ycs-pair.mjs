@@ -111,6 +111,32 @@ async function inspectRendered(page, fixtures) {
   await page.locator('.directory-list').waitFor();
   return { cards: cards.length, calendar: labels.size };
 }
+async function inspectTechnicalDeciders(page) {
+  const viewport = page.viewportSize();
+  for (const [id, width] of [['dota-autumn-swiss-r3-02', 1440], ['lower-4', 390]]) {
+    await page.setViewportSize({ width, height: 900 });
+    const detail = '/api/ycs/v1/events/' + dota + '/matches/' + id;
+    const [response] = await Promise.all([
+      page.waitForResponse(r => r.request().method() === 'GET' && new URL(r.url()).pathname === detail),
+      page.goto(origin + '/tournaments/' + dota + '/matches/' + id),
+    ]);
+    assert.equal(response.status(), 200);
+    await page.locator('.catalog-notice').waitFor({ state: 'detached' });
+    const tiles = page.locator('.mc-map-tile');
+    await tiles.nth(2).click();
+    await page.locator('.mc-map-tile.is-selected.is-unplayed').waitFor();
+    assert.match(await tiles.nth(2).innerText(), /Техническое решение/i);
+    assert.match(await page.locator('#mc-map-detail').innerText(), /MVP не начисляется/i);
+    assert.equal(await page.locator('.mc-statistics').count(), 0);
+    for (const tile of [tiles.nth(0), tiles.nth(1)]) {
+      await tile.click();
+      await page.locator('.mc-statistics').waitFor();
+      assert.equal(await page.locator('.mc-map-numbers').count(), 1);
+    }
+  }
+  await page.setViewportSize(viewport);
+}
+
 async function inspectClient(server, page, pair) {
   const transport = createClient({ base: api });
   const path = '/tournaments/' + dota + '/matches/dota-autumn-swiss-r1-04';
@@ -361,6 +387,7 @@ async function runPair(newWeb, newApi) {
       await guest.locator('.mt-brand').getByText('Регистрация закрыта', { exact: true }).waitFor();
       assert.equal(await registration.count(), 0);
       pair.registrationStayedClosed = true;
+      await inspectTechnicalDeciders(guest);
     } else if (newWeb) {
       await guest.getByText(/Не удалось обновить календарь/).waitFor();
       assert.equal(await guest.locator('a[href*="forms.yandex.ru"]').count(), 0);

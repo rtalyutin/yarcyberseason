@@ -20,6 +20,7 @@ test('technical map decisions require an organizer confirmation and cannot cover
     (match) => { match.technicalMapNumbers = [2]; },
     (match) => { match.technicalMapNumbers = [3, 3]; },
     (match) => { match.technicalMapNumbers = [4]; },
+    (match) => { match.mapLinks = [{ id: 'test-map', matchId: '703' }]; },
     (match) => { match.resultSource = 'opendota'; },
     (match) => { match.resultConfirmed = false; },
   ]) {

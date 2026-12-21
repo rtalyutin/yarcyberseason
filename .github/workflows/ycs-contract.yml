@@ -2,6 +2,9 @@ name: YCS public and organizer consumers
 on:
   pull_request:
     paths:
+      - ".github/workflows/ycs-contract.yml"
+      - "README.md"
+      - "docs/design/match-detail/**"
       - "contracts/ycs/**"
       - "docs/ycs/**"
       - "scripts/**"
@@ -26,7 +29,5 @@ jobs:
           cache: npm
       - run: npm ci --include=dev --ignore-scripts
       - run: npm ci --prefix backend --ignore-scripts
-      - run: npm run ycs:contract && node scripts/ycs-proof.mjs
-      - run: npm run data:check && npm run build
       # SSR tests use Vite middleware. Run sequentially to avoid competing dev sockets.
-      - run: node --test --test-concurrency=1 tests/*.test.mjs
+      - run: npm run check

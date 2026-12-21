@@ -41,6 +41,15 @@ test('an organizer technical decider preserves actual maps and has no played dat
   assert.equal(getMatchMapSlots(source)[2].state, 'awaiting-data');
 });
 
+test('a stale supplemental link cannot revive a technical map after the organizer decision', () => {
+  const match = fixture({ score2: 1, resultSource: 'organizer', technicalMapNumbers: [3],
+    maps: [{ matchId: '701' }, { matchId: '702' }], mapLinks: [{ matchId: '703' }] });
+  const third = getMatchMapSlots(match)[2];
+  assert.equal(third.technical, true);
+  assert.equal(third.state, 'not-played');
+  assert.equal(third.map, null);
+});
+
 test('Dota map kills never establish a winner; explicit winner can have fewer kills', () => {
   const source = fixture({ bestOf: 'BO1', score1: 1, maps: [{ matchId: '701', kills1: 5, kills2: 35 }] });
   assert.equal(getMatchMapSlots(source)[0].winnerTeamId, null);

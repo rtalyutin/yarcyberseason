@@ -1,5 +1,19 @@
 # Dota match detail — selected option 1
 
+## Technical maps in a confirmed series
+
+Local fixtures require the organizer's explicit decision. API v1 publishes the
+decision in `technicalMapNumbers` and omits the private confirmation source.
+The [match center](../../../src/lib/match-center.js) checks that the numbers are
+unique, follow the played maps and fit the confirmed score. A separate map link
+occupies a slot. A supplemental link to an existing map shares its slot.
+The source validator, HTTP reader and archive build reject inconsistent
+declarations. If an overlay retains stale statistics after a local organizer
+decision, the technical map remains excluded. In a 2–1 BO3 with a technical
+third map, both real maps remain eligible for statistics and the
+series MVP. The last slot has no game, player statistics or pending MVP.
+Use [the diagnostic CLI](../../ycs/explain.md) to compare the two paths.
+
 User selection: 11 October 2026, «1», from the revised Dota designs. Source target:
 `exec-caff50b9-0b57-46a7-a9f7-0bfecfcf2d9b.png` (1672 × 941 preview).
 The selected composition is a Dota/Volga panorama, central score and team crests,

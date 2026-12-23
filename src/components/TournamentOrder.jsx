@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
@@ -16,7 +16,10 @@ import {
 import { flushSync } from 'react-dom';
 import { client, quoteEnabled } from '../api/ycs/transport.js';
 import {
+  availableGames,
   games,
+  gameLabel,
+  validCount,
   modes,
   sizes,
   broadcasts,
@@ -47,16 +50,16 @@ const icons = {
   training: GraduationCap,
   support: Handshake,
 };
-const orderCode = (choice) => JSON.stringify(choice);
-function usePrice(choice) {
-  const key = choice && estimate(choice) ? orderCode(choice) : '';
+function usePrice(choice, ready) {
+  // A new selection has a fresh identity, including a return to the same game (A → B → A).
+  const code = ready && estimate(choice) ? JSON.stringify(choice) : '';
+  const key = useMemo(() => (code ? JSON.parse(code) : null), [code]);
   const [last, remember] = useState(null);
   useEffect(() => {
     if (!key || !quoteEnabled) {
       remember(null);
       return;
     }
-    const current = JSON.parse(key);
     let timer, pending, validUntil;
     function cancel() {
       pending?.abort();
@@ -89,7 +92,7 @@ function usePrice(choice) {
       remember({ key, status: 'pending' });
       try {
         const result = await client.public('quote', {
-          body: current,
+          body: key,
           signal: AbortSignal.any([request.signal, AbortSignal.timeout(12000)]),
         });
         if (request.signal.aborted) return;
@@ -131,8 +134,9 @@ function usePrice(choice) {
       document.removeEventListener('visibilitychange', visibility);
     };
   }, [key]);
-  if (!key) return { status: 'individual' };
   if (!quoteEnabled) return { status: 'manual' };
+  if (!ready) return { status: 'pending' };
+  if (!key) return { status: 'individual' };
   if (last?.key !== key) return { status: 'pending' };
   return last.price && !permittedQuote(last.price) ? { status: 'unavailable' } : last;
 }
@@ -164,11 +168,71 @@ function Packages({ order, update }) {
     </fieldset>
   );
 }
+function GameField({ id, update }) {
+  const game = games[id];
+  const hidden = game && !Object.hasOwn(availableGames, id);
+  const field = useRef();
+  const label = useRef();
+  const [clipped, setClipped] = useState(false);
+  useEffect(() => {
+    const select = field.current;
+    const text = label.current;
+    // The width of a native select includes the arrow. Measure with the actual
+    // typeface again when the web font loads or the settings column resizes.
+    const measure = () => {
+      const css = getComputedStyle(select);
+      const padding = parseFloat(css.paddingLeft) + parseFloat(css.paddingRight);
+      setClipped(text.offsetWidth + padding + 24 > select.clientWidth);
+    };
+    const observer = new ResizeObserver(measure);
+    observer.observe(select);
+    observer.observe(text);
+    return () => observer.disconnect();
+  }, []);
+  const selected = game && !hidden ? gameLabel(game) : '';
+  return (
+    <div className="order-field">
+      {hidden && <p id="order-game-hint">Из ссылки: {gameLabel(game)}. Стоимость уточнит организатор.</p>}
+      <label htmlFor="order-game">Игра и формат</label>
+      <select
+        id="order-game"
+        ref={field}
+        value={hidden ? '' : id}
+        aria-invalid={!game}
+        aria-describedby={!game || hidden ? 'order-game-hint' : undefined}
+        onChange={(e) => update({ game: e.target.value })}
+      >
+        {(!game || hidden) && (
+          <option value="" disabled>
+            {hidden ? 'Выберите другую игру' : 'Выберите игру'}
+          </option>
+        )}
+        {Object.entries(availableGames).map(([code, item]) => (
+          <option key={code} value={code}>
+            {gameLabel(item)}
+          </option>
+        ))}
+      </select>
+      <div className="order-game-measure" aria-hidden="true">
+        <span ref={label}>{selected}</span>
+      </div>
+      {selected && clipped && <p aria-hidden="true">{selected}</p>}
+      {!game && (
+        <p id="order-game-hint" role="alert">
+          Игра из ссылки недоступна. Выберите игру и платформу.
+        </p>
+      )}
+    </div>
+  );
+}
+
 function Workshop({ order, update, quote, example }) {
   const choice = selection(order),
     volume = estimate(choice),
     game = games[order.game];
-  const unit = game.roster === 1 ? 'Участников' : 'Команд';
+  const unit = !game ? 'Количество заявок' : game.roster === 1 ? 'Участников' : 'Команд';
+  const countError = !validCount(order.count);
+  const priceStatus = quote.price ? priceLabel(quote.price) : amountLabels[quote.status];
   return (
     <>
       {example && (
@@ -181,20 +245,7 @@ function Workshop({ order, update, quote, example }) {
       )}
       <div className="order-board">
         <div className="order-settings">
-          <label className="order-field">
-            Игра и формат
-            <select
-              aria-label="Игра и формат"
-              value={order.game}
-              onChange={(e) => update({ game: e.target.value })}
-            >
-              {Object.entries(games).map(([id, item]) => (
-                <option key={id} value={id}>
-                  {item.title} · {item.platform}
-                </option>
-              ))}
-            </select>
-          </label>
+          <GameField id={order.game} update={update} />
           <div className="order-field">
             <label htmlFor="order-count">{unit}</label>
             <div className="order-count">
@@ -206,7 +257,8 @@ function Workshop({ order, update, quote, example }) {
                 placeholder="Число"
                 inputMode="numeric"
                 value={order.count}
-                aria-invalid={!choice}
+                aria-invalid={countError}
+                aria-describedby={countError ? 'order-count-error' : undefined}
                 onChange={(e) => update({ count: e.target.value })}
               />
               <div className="order-options">
@@ -222,22 +274,43 @@ function Workshop({ order, update, quote, example }) {
                 ))}
               </div>
             </div>
-            {!choice && <p role="alert">Укажите целое число заявок больше нуля.</p>}
+            {countError && (
+              <p id="order-count-error" role="alert">
+                Укажите целое число от 1.
+              </p>
+            )}
           </div>
           <Packages {...{ order, update }} />
         </div>
-        <div className="order-stats" aria-live="polite">
+        <div className="order-stats">
+          <div className="order-status" role="status">
+            {choice &&
+              gameLabel(game) +
+                '. ' +
+                unit +
+                ' — ' +
+                order.count +
+                '. ' +
+                (volume ? priceStatus : 'Нужен индивидуальный сценарий')}
+          </div>
           <p className="order-small">
-            {game.platform} · {modes[order.mode]}
+            {game && (
+              <>
+                <strong>{game.platform}</strong> ·{' '}
+              </>
+            )}
+            {modes[order.mode]}
           </p>
-          <h4>{game.title}</h4>
-          {!choice ? (
+          <h4>{game ? game.title.replace(/ (\d+)$/, '\u00a0$1') : 'Выберите игру'}</h4>
+          {!game ? (
+            <p>Выберите игру и платформу для расчёта.</p>
+          ) : !choice ? (
             <p>Для расчёта укажите количество.</p>
           ) : !volume ? (
             <>
               <h5>Нужен индивидуальный сценарий</h5>
               <p>
-                {unit} · {order.count}. Обсудим сетку и продолжительность с организатором.
+                {unit} · {order.count}. Обсудим сетку и стоимость с организатором.
               </p>
             </>
           ) : (
@@ -259,19 +332,14 @@ function Workshop({ order, update, quote, example }) {
               {volume.preliminary && <p className="order-warning">Для 32 заявок сетка предварительная.</p>}
             </>
           )}
-          {choice && (
+          {volume && (
             <div className="order-price">
-              {quote.price ? (
-                <>
-                  <strong>{priceLabel(quote.price)}</strong>
-                  <small>{priceTerms(quote.price)}</small>
-                </>
-              ) : (
-                <>
-                  <strong>{amountLabels[quote.status]}</strong>
-                  <small>Передайте параметры организатору, чтобы уточнить смету.</small>
-                </>
-              )}
+              <strong>{priceStatus}</strong>
+              <small>
+                {quote.price
+                  ? priceTerms(quote.price)
+                  : 'Передайте параметры организатору, чтобы уточнить смету.'}
+              </small>
             </div>
           )}
         </div>
@@ -405,12 +473,14 @@ function RelatedServices({ service }) {
   );
 }
 export function TournamentOrder({ examples }) {
-  const [order, setOrder] = useState(initialOrder);
+  // Match the static markup on hydration, then quote only the order from the URL.
+  const [loadedOrder, setOrder] = useState(null);
+  const order = loadedOrder ?? initialOrder;
   const [notes, setNotes] = useState({});
   const box = useRef();
   const example = examples.find((t) => t.id === order.example);
   const choice = selection(order);
-  const quote = usePrice(choice);
+  const quote = usePrice(choice, loadedOrder !== null);
   const service = services[order.service];
   const note = notes[order.service] || '';
   const message = brief(order, note, quote.price, example);
@@ -489,11 +559,7 @@ export function TournamentOrder({ examples }) {
                 />
                 <p>Текст остаётся в этой вкладке. На сайте ЯКС он не сохраняется.</p>
               </div>
-              {message ? (
-                <MessagePreview message={message} service={service} />
-              ) : (
-                <p>Укажите количество, чтобы подготовить обращение.</p>
-              )}
+              <MessagePreview message={message} service={service} />
             </div>
           </>
         ) : (

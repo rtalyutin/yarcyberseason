@@ -2,6 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {
+  games,
+  gameLabel,
   estimate,
   initialOrder,
   selection,
@@ -14,12 +16,12 @@ import {
 } from '../src/lib/tournament-order.js';
 import { projectContent } from '../src/data/project-content.js';
 
-test('BIZ • 84 fixed rows transcribed from §7 independently of the shipped calculator, 252 modes', () => {
+test('BIZ • 156 independent volume rows, 468 combinations with venue modes', () => {
   const rows = readFileSync(new URL('./fixtures/ycs-volumes.csv', import.meta.url), 'utf8')
     .trim()
     .split('\n')
     .slice(1);
-  assert.equal(rows.length, 84);
+  assert.equal(rows.length, 156);
   const tested = new Set();
   for (const row of rows) {
     const [game, count, broadcast, people, platform, matches, days, playoffs, streamed] = row.split(',');
@@ -41,7 +43,7 @@ test('BIZ • 84 fixed rows transcribed from §7 independently of the shipped ca
       });
     }
   }
-  assert.equal(tested.size, 252);
+  assert.equal(tested.size, 468);
   assert.deepEqual(estimate(selection(initialOrder)), {
     people: 40,
     platform: 'ПК',
@@ -65,7 +67,7 @@ test('BIZ • the query contains public selectors only, no client message, recip
   assert.deepEqual(readOrder(address.search), initialOrder);
   assert.deepEqual(
     readOrder('?service=__proto__&count=-1&game=toString&broadcast=bad&mode=no&example=private'),
-    initialOrder,
+    { ...initialOrder, game: '', count: '' },
   );
   const message = brief(initialOrder, wishes);
   assert.ok(message.includes(wishes));
@@ -114,4 +116,81 @@ test('PRICE • exact formatting, no zero, expired or inverted estimate in the p
   const { amount, ...terms } = price;
   assert.equal(permittedQuote({ ...terms, status: 'range', lower: '1.01', upper: '1' }, now), null);
   assert.ok(permittedQuote({ ...terms, status: 'range', lower: '1.1', upper: '2' }, now));
+});
+
+test('BIZ • a shared game selects exactly one platform in the form, API and both outgoing drafts', () => {
+  const cases = {
+    fc: 'EA SPORTS FC · PlayStation',
+    'fc-xbox': 'EA SPORTS FC · Xbox',
+    'nhl-ps': 'NHL · PlayStation',
+    'nhl-xbox': 'NHL · Xbox',
+    'mk1-ps': 'Mortal Kombat 1 · PlayStation',
+    'mk1-xbox': 'Mortal Kombat 1 · Xbox',
+    sc2: 'StarCraft II · ПК',
+  };
+  assert.deepEqual(Object.keys(games), [
+    'cs2-5',
+    'cs2-2',
+    'dota2-5',
+    'dota2-mid',
+    'tanks-3',
+    ...Object.keys(cases),
+    'tekken',
+  ]);
+  assert.equal(new Set(Object.values(games).map(gameLabel)).size, 13);
+  assert.equal(readOrder('?game=fc').game, 'fc');
+  const example = { id: 'case-1', title: 'Пример', dates: { display: 'январь' } };
+  for (const [game, label] of Object.entries(cases)) {
+    assert.equal(gameLabel(games[game]), label);
+    const order = { ...initialOrder, game, example: example.id };
+    const address = new URL(orderHref(order), 'https://example.org');
+    assert.deepEqual(readOrder(address.search, [example]), order);
+    assert.deepEqual(selection(order), {
+      game,
+      count: 8,
+      mode: 'online',
+      broadcast: 'stream',
+      version: 'volumes-v1',
+    });
+    const text = brief(order, 'Запасной день', null, example);
+    assert.ok(text.includes(label + ' · Участников — 8.'));
+    assert.match(text, /Матчей — 23, игровых дней — 8, на площадке — 0, матчей в эфире — 8/);
+    assert.match(text, /Ориентир — Пример/);
+    assert.match(text, /Прошу уточнить стоимость/);
+    assert.doesNotMatch(text, /Игроков без запасных|Команд —|₽/);
+    const links = outgoing(text);
+    assert.equal(new URL(links.telegram).searchParams.get('text'), text);
+    assert.equal(new URL(links.mail).searchParams.get('body'), text);
+  }
+  assert.match(brief(initialOrder), /Команд — 8.\nОнлайн · С эфиром.\nИгроков без запасных — 40/);
+});
+
+test('BIZ • explicit link errors never silently become an order for CS2 or eight participants', () => {
+  assert.deepEqual(readOrder(''), initialOrder);
+  for (const game of ['', 'nhl', 'constructor', 'fc&game=fc', 'fc&game=nhl-xbox']) {
+    const order = readOrder('?game=' + game + '&count=16&mode=onsite&broadcast=none');
+    assert.deepEqual(order, { ...initialOrder, game: '', count: '16', mode: 'onsite', broadcast: 'none' });
+    assert.equal(selection(order), null);
+    const url = new URL(orderHref(order), 'https://example.org');
+    assert.deepEqual(url.searchParams.getAll('game'), ['']);
+    assert.deepEqual(readOrder(url.search), order);
+    assert.match(brief(order), /Прошу предложить/);
+    assert.doesNotMatch(brief(order), /CS2|PlayStation|Xbox|Матчей —|₽/);
+  }
+  for (const count of ['', '0', '-1', '08', '1.5', '1e2', '8&count=8', '9007199254740992']) {
+    const order = readOrder('?game=mk1-xbox&count=' + count);
+    assert.equal(order.count, '');
+    assert.equal(selection(order), null);
+    const url = new URL(orderHref(order), 'https://example.org');
+    assert.deepEqual(url.searchParams.getAll('count'), ['']);
+    assert.deepEqual(readOrder(url.search), order);
+    assert.match(brief(order), /Mortal Kombat 1 · Xbox/);
+    assert.doesNotMatch(brief(order), /Участников —|Матчей —|₽/);
+  }
+  for (const count of ['1', '9', '9007199254740991']) {
+    const order = readOrder('?game=sc2&count=' + count);
+    assert.equal(selection(order).count, Number(count));
+    assert.equal(estimate(selection(order)), null);
+    assert.ok(brief(order).includes('Участников — ' + count + '.'));
+  }
 });

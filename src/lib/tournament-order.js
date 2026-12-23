@@ -1,6 +1,13 @@
 import { volumeTable } from '../api/ycs/volumes.js';
 import { projectContent } from '../data/project-content.js';
 export const { games, sizes, modes, broadcasts, version } = volumeTable;
+// In a rollback the full dictionary still decodes shared links and messages.
+const legacyGames = new Set(['cs2-5', 'cs2-2', 'dota2-5', 'dota2-mid', 'tanks-3', 'fc', 'tekken']);
+export const availableGames =
+  typeof __YCS_EXTENDED_GAMES__ !== 'undefined' && !__YCS_EXTENDED_GAMES__
+    ? Object.fromEntries(Object.entries(games).filter(([id]) => legacyGames.has(id)))
+    : games;
+export const gameLabel = (game) => game.title + ' · ' + game.platform;
 export const exclusions = 'Призовой фонд, командировки и эксклюзивная аренда площадки оплачиваются отдельно';
 export const services = {
   staff: {
@@ -39,15 +46,19 @@ export const initialOrder = {
   example: '',
 };
 const valid = (map, value, fallback) => (Object.hasOwn(map, value) ? value : fallback);
+export const validCount = (value) => /^[1-9]\d*$/.test(value) && Number.isSafeInteger(Number(value));
 export function readOrder(search, examples = []) {
   const q = new URLSearchParams(search);
+  // Only an absent parameter means "use the default". Keep errors across reloads.
+  function single(name, accepts) {
+    const values = q.getAll(name);
+    if (!values.length) return initialOrder[name];
+    return values.length === 1 && accepts(values[0]) ? values[0] : '';
+  }
   return {
     service: valid(services, q.get('service'), initialOrder.service),
-    game: valid(games, q.get('game'), initialOrder.game),
-    count:
-      /^[1-9]\d*$/.test(q.get('count')) && Number.isSafeInteger(Number(q.get('count')))
-        ? q.get('count')
-        : initialOrder.count,
+    game: single('game', (id) => Object.hasOwn(games, id)),
+    count: single('count', validCount),
     mode: valid(modes, q.get('mode'), initialOrder.mode),
     broadcast: valid(broadcasts, q.get('broadcast'), initialOrder.broadcast),
     example: examples.find((item) => item.id === q.get('example'))?.id || '',
@@ -57,11 +68,11 @@ export function orderHref({ service, game, count, mode, broadcast, example }) {
   const params = new URLSearchParams();
   if (Object.hasOwn(services, service)) params.set('service', service);
   if (service === 'staff') {
-    if (Object.hasOwn(games, game)) params.set('game', game);
-    if (/^[1-9]\d*$/.test(count) && Number.isSafeInteger(Number(count))) params.set('count', count);
+    params.set('game', valid(games, game, ''));
+    params.set('count', validCount(count) ? count : '');
     if (Object.hasOwn(modes, mode)) params.set('mode', mode);
     if (Object.hasOwn(broadcasts, broadcast)) params.set('broadcast', broadcast);
-    if (/^[a-z0-9-]+$/.test(example)) params.set('example', example);
+    if (example && /^[a-z0-9-]+$/.test(example)) params.set('example', example);
   }
   return '/corporate' + (params.size ? '?' + params : '') + '#order';
 }
@@ -72,8 +83,7 @@ export function selection(order) {
     !Object.hasOwn(games, game) ||
     !Object.hasOwn(modes, mode) ||
     !Object.hasOwn(broadcasts, broadcast) ||
-    !/^[1-9]\d*$/.test(count) ||
-    !Number.isSafeInteger(Number(count))
+    !validCount(count)
   )
     return null;
   return { game, count: Number(count), mode, broadcast, version };
@@ -83,7 +93,7 @@ export function estimate(choice) {
     !choice ||
     choice.version !== version ||
     !Object.hasOwn(sizes, choice.count) ||
-    !Object.hasOwn(games, choice.game) ||
+    !Object.hasOwn(availableGames, choice.game) ||
     !Object.hasOwn(modes, choice.mode) ||
     !Object.hasOwn(broadcasts, choice.broadcast)
   )
@@ -172,21 +182,13 @@ export function brief(order, note = '', offer = null, example = null, now = Date
   const service = services[order.service];
   if (!service || !service.body) return '';
   const lines = ['Здравствуйте! Меня интересует услуга ЯКС «' + service.title + '».'];
-  if (order.service === 'staff') {
-    const c = selection(order);
-    if (!c) return '';
+  const c = selection(order);
+  if (c) {
     const game = games[c.game],
       volume = estimate(c);
     if (example) lines.push('Ориентир — ' + example.title + ' (' + example.dates.display + ').');
     lines.push(
-      game.title +
-        ' · ' +
-        game.platform +
-        ' · ' +
-        (game.roster === 1 ? 'Участников' : 'Команд') +
-        ' — ' +
-        c.count +
-        '.',
+      gameLabel(game) + ' · ' + (game.roster === 1 ? 'Участников' : 'Команд') + ' — ' + c.count + '.',
       modes[c.mode] + ' · ' + broadcasts[c.broadcast] + '.',
     );
     if (volume) {
@@ -208,7 +210,11 @@ export function brief(order, note = '', offer = null, example = null, now = Date
       lines.push(current ? priceTerms(current) : 'Прошу уточнить стоимость.');
     } else lines.push('Нужен индивидуальный сценарий и расчёт стоимости.');
     lines.push(exclusions + '.');
-  } else lines.push('Прошу предложить индивидуальный сценарий и стоимость.');
+  } else {
+    if (order.service === 'staff' && Object.hasOwn(games, order.game))
+      lines.push(gameLabel(games[order.game]) + '.');
+    lines.push('Прошу предложить индивидуальный сценарий и стоимость.');
+  }
   if (note.trim()) lines.push('', note.trim());
   return lines.join('\n');
 }

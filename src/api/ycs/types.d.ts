@@ -655,7 +655,7 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** @description PRICE. Stateless estimate in decimal RUB. No personal data, free text, expenses or negotiation parameters accepted. A missing tariff gives no price. */
+        /** @description PRICE. Stateless estimate in decimal RUB. The game code includes the platform. No personal data, free text, expenses or negotiation parameters accepted. Choices outside the tariff set return individual, even without a loaded price model. */
         post: operations["quote"];
         delete?: never;
         options?: never;
@@ -3693,7 +3693,7 @@ export interface components {
         };
         QuoteInput: {
             /** @enum {string} */
-            game: "cs2-5" | "cs2-2" | "dota2-5" | "dota2-mid" | "tanks-3" | "fc" | "tekken";
+            game: "cs2-5" | "cs2-2" | "dota2-5" | "dota2-mid" | "tanks-3" | "fc" | "fc-xbox" | "nhl-ps" | "nhl-xbox" | "mk1-ps" | "mk1-xbox" | "sc2" | "tekken";
             count: number;
             /** @enum {string} */
             mode: "online" | "playoffs" | "onsite";

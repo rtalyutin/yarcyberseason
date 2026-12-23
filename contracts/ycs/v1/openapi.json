@@ -33,6 +33,36 @@
         "roster": 1,
         "platform": "PlayStation"
       },
+      "fc-xbox": {
+        "title": "EA SPORTS FC",
+        "roster": 1,
+        "platform": "Xbox"
+      },
+      "nhl-ps": {
+        "title": "NHL",
+        "roster": 1,
+        "platform": "PlayStation"
+      },
+      "nhl-xbox": {
+        "title": "NHL",
+        "roster": 1,
+        "platform": "Xbox"
+      },
+      "mk1-ps": {
+        "title": "Mortal Kombat 1",
+        "roster": 1,
+        "platform": "PlayStation"
+      },
+      "mk1-xbox": {
+        "title": "Mortal Kombat 1",
+        "roster": 1,
+        "platform": "Xbox"
+      },
+      "sc2": {
+        "title": "StarCraft II",
+        "roster": 1,
+        "platform": "ПК"
+      },
       "tekken": {
         "title": "Tekken 8",
         "roster": 1,
@@ -78,7 +108,7 @@
   },
   "info": {
     "title": "ЯрКиберСезон",
-    "version": "1.6.0",
+    "version": "1.7.0",
     "description": "Moscow dates, ISO instants with offset. score is the published scoreboard value in both public and organizer views. sourceScore preserves the units in scoreKind. series is the confirmed map count and winnerSide is official. Null means unknown, [] means no published rows. Omitted optional fields are not supplied. Use nextCursor until null with unchanged filters. A revision conflict requires a complete fresh read. Private sessions are never sent on public paths. Legacy organizer errors retain the old envelope."
   },
   "paths": {
@@ -7075,7 +7105,7 @@
     "/api/ycs/v1/quote": {
       "post": {
         "operationId": "quote",
-        "description": "PRICE. Stateless estimate in decimal RUB. No personal data, free text, expenses or negotiation parameters accepted. A missing tariff gives no price.",
+        "description": "PRICE. Stateless estimate in decimal RUB. The game code includes the platform. No personal data, free text, expenses or negotiation parameters accepted. Choices outside the tariff set return individual, even without a loaded price model.",
         "security": [],
         "parameters": [],
         "requestBody": {
@@ -25173,6 +25203,12 @@
               "dota2-mid",
               "tanks-3",
               "fc",
+              "fc-xbox",
+              "nhl-ps",
+              "nhl-xbox",
+              "mk1-ps",
+              "mk1-xbox",
+              "sc2",
               "tekken"
             ]
           },

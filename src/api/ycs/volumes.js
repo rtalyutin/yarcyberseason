@@ -32,6 +32,36 @@ export const volumeTable = {
       "roster": 1,
       "platform": "PlayStation"
     },
+    "fc-xbox": {
+      "title": "EA SPORTS FC",
+      "roster": 1,
+      "platform": "Xbox"
+    },
+    "nhl-ps": {
+      "title": "NHL",
+      "roster": 1,
+      "platform": "PlayStation"
+    },
+    "nhl-xbox": {
+      "title": "NHL",
+      "roster": 1,
+      "platform": "Xbox"
+    },
+    "mk1-ps": {
+      "title": "Mortal Kombat 1",
+      "roster": 1,
+      "platform": "PlayStation"
+    },
+    "mk1-xbox": {
+      "title": "Mortal Kombat 1",
+      "roster": 1,
+      "platform": "Xbox"
+    },
+    "sc2": {
+      "title": "StarCraft II",
+      "roster": 1,
+      "platform": "ПК"
+    },
     "tekken": {
       "title": "Tekken 8",
       "roster": 1,

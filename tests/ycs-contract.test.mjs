@@ -87,7 +87,7 @@ test('v1 rejects technical decisions hiding played maps or contradicting the ser
 
 test('ARCH-04–05 • reproducible OpenAPI declarations, examples and private boundary', async () => {
   const lock = await verifyContract();
-  assert.equal(lock.version, '1.6.0');
+  assert.equal(lock.version, '1.7.0');
   const { client, calls } = mock();
   const token = 'e'.repeat(64);
   await client.public('catalog', { token });

@@ -162,6 +162,35 @@ async function pair(current, mode) {
           ).includes('%E2%82%BD'),
         );
       }
+      if (!legacy) {
+        // The expiry check above deliberately moved the browser past the price book's end.
+        await page.clock.setFixedTime(new Date(time));
+        const game = page.getByLabel('Игра и формат', { exact: true });
+        const individual = shown.filter({ hasText: 'Нужен индивидуальный расчёт' });
+        const start = quotes.length;
+        await page.goto(origin + '/corporate?service=staff&game=nhl-xbox&count=8#order');
+        await individual.waitFor();
+        assert.deepEqual(quotes.slice(start).map((q) => q.game), ['nhl-xbox']);
+        assert.equal(await game.locator('option').count(), 13);
+        assert.match(await preview.inputValue(), /NHL · Xbox · Участников — 8/);
+        await note.fill(marker);
+        await game.selectOption('fc');
+        await (ok ? price : unavailable).waitFor();
+        assert.match(await preview.inputValue(), /EA SPORTS FC · PlayStation/);
+        await game.selectOption('fc-xbox');
+        await individual.waitFor();
+        assert.equal(await note.inputValue(), marker);
+        assert.equal(new URL(page.url()).searchParams.get('game'), 'fc-xbox');
+        assert.equal(quotes.at(-1).game, 'fc-xbox');
+        assert.match(await preview.inputValue(), /EA SPORTS FC · Xbox · Участников — 8/);
+        assert.doesNotMatch(await preview.inputValue(), /PlayStation|₽/);
+        const beforeInvalid = quotes.length;
+        await page.goto(origin + '/corporate?game=fc&game=nhl-ps&count=0#order');
+        await page.locator('#order-game-hint').waitFor();
+        await page.locator('#order-count-error').waitFor();
+        assert.equal(quotes.length, beforeInvalid);
+        assert.doesNotMatch(await preview.inputValue(), /CS2|Участников —|Команд —|₽/);
+      }
       assert.ok(quotes.length > 0);
       for (const body of quotes)
         assert.deepEqual(Object.keys(body).sort(), ['broadcast', 'count', 'game', 'mode', 'version']);

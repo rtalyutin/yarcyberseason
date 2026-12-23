@@ -90,6 +90,7 @@
   color: #092b9a;
 }
 .order button:focus-visible,
+.order-field :is(select, input[type='number']):focus-visible,
 .order label input:focus-visible + span {
   z-index: 2;
   outline: 3px solid var(--blue);
@@ -106,6 +107,8 @@
   margin-top: 1.7rem;
 }
 .order-settings {
+  min-width: 0;
+  grid-template-columns: minmax(0, 1fr);
   display: grid;
   gap: 1.4rem;
   align-self: start;
@@ -149,6 +152,24 @@
   margin-top: 0.55rem;
   text-overflow: ellipsis;
 }
+.order-game-measure {
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  font: 400 1rem/1.4 var(--ycs-font-body);
+}
+.order-game-measure span {
+  display: inline-block;
+  white-space: nowrap;
+}
+.order-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
 .order-count {
   display: grid;
   grid-template-columns: minmax(5.3rem, 0.4fr) minmax(0, 1fr);
@@ -181,7 +202,8 @@
 }
 .order-options span {
   height: 100%;
-  white-space: nowrap;
+  white-space: normal;
+  text-wrap: balance;
 }
 .order-options input,
 .order-format input {
@@ -230,8 +252,13 @@
 .order-stats .order-small {
   margin: 0 2.9rem 0.62rem 0;
   font-size: 0.86rem;
-  font-weight: 660;
+  font-weight: 400;
   letter-spacing: 0.025em;
+  text-wrap: balance;
+}
+.order-small strong {
+  color: #fff;
+  font-weight: 700;
 }
 .order-stats dl {
   margin: 1rem 0;
@@ -430,7 +457,7 @@
   .order header,
   .order-board,
   .order-message {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
   .order header > p {
@@ -469,6 +496,7 @@
     gap: 0.52rem;
   }
   .order-options span {
+    padding-inline: 0.25rem;
     font-size: 0.91rem;
   }
   .order-exit :is(button, a) {

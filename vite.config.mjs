@@ -16,6 +16,7 @@ function publicSettings(mode) {
   return {
     __YCS_API_ORIGIN__: JSON.stringify(apiOrigin(values.VITE_YCS_ORGS_API_URL || undefined)),
     __YCS_QUOTE__: JSON.stringify(values.VITE_YCS_QUOTE === '1'),
+    __YCS_EXTENDED_GAMES__: JSON.stringify(values.VITE_YCS_EXTENDED_GAMES !== '0'),
   };
 }
 
